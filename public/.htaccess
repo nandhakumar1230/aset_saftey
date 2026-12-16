@@ -1,0 +1,92 @@
+# ==============================================================================
+# ASET College (asetsafety.ac.in) - cPanel Apache Configuration
+# Static Site Generation (.html) + PHP API Form Handlers
+# ==============================================================================
+
+Options -MultiViews
+RewriteEngine On
+RewriteBase /
+
+# ------------------------------------------------------------------------------
+# 1. Force HTTPS
+# ------------------------------------------------------------------------------
+RewriteCond %{HTTPS} !=on [NC]
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ------------------------------------------------------------------------------
+# 2. Form Submissions & API Routing
+# ------------------------------------------------------------------------------
+# Route multi-step form submissions to contact.php
+RewriteRule ^api/forms/([a-zA-Z0-9_-]+)/?$ /api/contact.php?form=$1 [QSA,L]
+
+# Route counselling enquiries to contact.php
+RewriteRule ^api/enquiry/?$ /api/contact.php?form=counselling [QSA,L]
+
+# Route analytics ping to 204 No Content
+RewriteRule ^api/t/?$ - [R=204,L]
+
+# Route search index to static JSON
+RewriteRule ^api/search-index/?$ /api/search-index.json [L]
+
+# Allow direct access to PHP scripts
+RewriteRule ^api/.*\.php$ - [END]
+
+# ------------------------------------------------------------------------------
+# 3. Permanent Redirects (SEO & Legacy URLs)
+# ------------------------------------------------------------------------------
+# Redirect legacy PNG/JPG image requests to WebP if the WebP file exists
+RewriteCond %{REQUEST_URI} ^/assets/img/(.+)\.(png|jpg|jpeg)$ [NC]
+RewriteCond %{DOCUMENT_ROOT}/assets/img/%1.webp -f
+RewriteRule ^assets/img/(.+)\.(png|jpg|jpeg)$ /assets/img/$1.webp [R=301,L]
+
+RewriteRule ^aviation/dgca-exam-preparation/?$ /aviation/dgca-ground-classes [R=301,L]
+RewriteRule ^blogs/?$ /blog [R=301,L]
+RewriteRule ^blogs/(.*)$ /blog/$1 [R=301,L]
+RewriteRule ^(home2|home3|old-home)/?$ / [R=301,L]
+
+# ------------------------------------------------------------------------------
+# 4. Clean HTML URL Resolution
+# ------------------------------------------------------------------------------
+# If requesting /about, serve /about.html if it exists
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+# If requesting /about, serve /about/index.html if it exists
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^(.+?)/?$ $1/index.html [L]
+
+# ------------------------------------------------------------------------------
+# 5. Serve Existing Files and Directories Directly
+# ------------------------------------------------------------------------------
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# ------------------------------------------------------------------------------
+# 6. Custom 404 Error Document
+# ------------------------------------------------------------------------------
+ErrorDocument 404 /404.html
+
+# ------------------------------------------------------------------------------
+# 7. Security Headers
+# ------------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 8. Browser Caching for Static Assets
+# ------------------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>

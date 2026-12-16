@@ -1,0 +1,39 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * ASET College - Database & SMTP Configuration for cPanel
+ *
+ * To connect to your cPanel database:
+ * 1. In cPanel -> MySQL Databases:
+ *    - Note your cPanel account username (e.g. "asetcpl").
+ *    - Create database: e.g. "asetcpl_safety" (cPanel prepends the prefix).
+ *    - Create MySQL user: e.g. "asetcpl_dbuser" and set a strong password.
+ *    - Add user to database with ALL PRIVILEGES.
+ * 2. In phpMyAdmin, import mysql/schema.sql into this database.
+ * 3. Copy this file to "db-config.php" in this same directory (public_html/api/db-config.php)
+ *    and fill in your credentials below.
+ */
+
+return [
+    // Database Connection
+    // On cPanel, 'localhost' uses the local UNIX socket (/var/lib/mysql/mysql.sock).
+    'host'     => 'localhost',
+    'port'     => 3306,
+    'user'     => 'your_cpanel_username_dbuser',
+    'password' => 'your_strong_mysql_password',
+    'database' => 'your_cpanel_username_dbname',
+
+    // Optional: SMTP Mail Configuration (if not using .env)
+    // GoDaddy blocks unauthenticated mail(). Use authenticated SMTP below:
+    'smtp'     => [
+        'host'       => 'smtp.gmail.com',         // or mail.asetsafety.ac.in (port 465)
+        'port'       => 587,                      // 587 for TLS, 465 for SSL
+        'secure'     => false,                    // true for SSL (port 465), false for TLS (port 587)
+        'user'       => 'admissions@asetsafety.ac.in',
+        'password'   => 'your_smtp_app_password',
+        'from_email' => 'admissions@asetsafety.ac.in',
+        'from_name'  => 'ASET College Admissions',
+        'alert_to'   => 'admissions@asetsafety.ac.in',
+    ],
+];

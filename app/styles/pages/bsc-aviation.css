@@ -1,0 +1,136 @@
+/* B.Sc. Aviation: course-specific sections. Shared aviation sections retain landing.css. */
+.css-home.bsc-aviation { color: #181818; overflow: clip; }
+.bsc-aviation .bsc-wrap { width: min(100% - 80px, 1200px); margin-inline: auto; }
+.bsc-aviation .bsc-hero { position: relative; padding: 150px 0 92px; min-height: min(820px, 100svh); display: flex; align-items: center; }
+.bsc-aviation .bsc-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg,rgba(255,255,255,.75),rgba(255,255,255,.28) 64%,rgba(255,255,255,.58)); }
+.bsc-aviation .bsc-hero__grid { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 380px; align-items: center; gap: clamp(48px,8vw,105px); }
+.bsc-aviation .bsc-kicker, .bsc-aviation .bsc-eyebrow { font: 700 12px/1.5 var(--f-display); letter-spacing: .16em; color: #b51e20; text-transform: uppercase; }
+.bsc-aviation .bsc-kicker { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 15px; border: 1px solid rgba(183,42,33,.18); border-radius: 100px; background: rgba(255,255,255,.8); box-shadow: 0 8px 24px rgba(50,25,20,.06); font-size: 13px; letter-spacing: .09em; }
+.bsc-aviation .bsc-kicker > span:first-child, .bsc-aviation .bsc-eyebrow::before { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: bsc-dot-pulse 1.8s ease-in-out infinite; }
+.bsc-aviation .bsc-eyebrow::before { content: ""; margin-right: 10px; vertical-align: middle; }
+@keyframes bsc-dot-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+.bsc-aviation .bsc-kicker__sep { color: #999; }
+.bsc-aviation .bsc-hero h1 { margin: 18px 0 0; font: 700 clamp(72px,8.5vw,116px)/.98 var(--f-cond); letter-spacing: -.025em; text-transform: uppercase; }
+.bsc-aviation .bsc-hero h1 span { display: block; color: #bd2d20; }
+.bsc-aviation .bsc-hero__headline { max-width: 610px; margin-top: 23px; font: 600 clamp(24px,2.5vw,34px)/1.2 var(--f-display); letter-spacing: -.035em; }
+.bsc-aviation .bsc-hero__intro { max-width: 540px; margin-top: 15px; font: 400 17px/1.65 var(--f-display); color: #4b4b4b; }
+.bsc-aviation .bsc-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.bsc-aviation .bsc-button { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 52px; padding: 0 20px; border-radius: 12px; font: 600 15px/1.2 var(--f-display); text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.bsc-aviation .bsc-button:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,.12); }
+.bsc-aviation .bsc-button--dark { background: #191919; color: white; }
+.bsc-aviation .bsc-button--light { background: rgba(255,255,255,.72); border: 1px solid rgba(0,0,0,.12); color: #1d1d1d; }
+.bsc-aviation .bsc-hero__note { display: flex; align-items: center; gap: 12px; margin-top: 38px; font: 400 13px/1.45 var(--f-display); color: #555; }
+.bsc-aviation .bsc-hero__note strong { color: #1d1d1d; font-weight: 600; }
+.bsc-aviation .bsc-hero__note-icon { display: grid; place-items: center; height: 42px; width: 42px; border-radius: 50%; background: #fff; border: 1px solid #e4e4e4; color: #b42620; }
+.bsc-aviation .bsc-hero__form { width: 100%; }
+.bsc-aviation .bsc-airlines { padding: 24px 0 32px; background: rgba(255,255,255,.92); border-block: 1px solid #e7e7e7; }
+.bsc-aviation .bsc-airlines__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.bsc-aviation .bsc-airlines__head p { font: 700 12px/1.4 var(--f-display); letter-spacing: .14em; color: #b51e20; }
+.bsc-aviation .bsc-airlines__head span { font: 500 14px/1.4 var(--f-display); color: #5b5b5b; }
+.bsc-aviation .bsc-airlines .lp-logos { padding: 12px 0 0; background: transparent; }
+.bsc-aviation .bsc-section { padding: clamp(76px,9vw,120px) 0; }
+.bsc-aviation .bsc-overview { background: rgba(250,250,249,.82); }
+.bsc-aviation .bsc-overview__grid { display: grid; grid-template-columns: .95fr 1fr; gap: clamp(40px,8vw,110px); }
+.bsc-aviation .bsc-section h2 { margin-top: 16px; font: 700 clamp(42px,4.8vw,62px)/1.07 var(--f-cond); letter-spacing: -.015em; text-transform: uppercase; }
+.bsc-aviation .bsc-section h2 em { font-style: normal; color: #b72a21; }
+.bsc-aviation .bsc-overview__content > p:not(.bsc-facts__note) { font: 400 17px/1.7 var(--f-display); color: #444; }
+.bsc-aviation .bsc-overview__content > p + p { margin-top: 14px; }
+.bsc-aviation .bsc-facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; border-top: 1px solid #d4d4d4; margin-top: 32px; padding-top: 24px; }
+.bsc-aviation .bsc-facts div { display: grid; gap: 7px; }
+.bsc-aviation .bsc-facts span { color: #747474; font: 700 11px/1.4 var(--f-display); letter-spacing: .1em; }
+.bsc-aviation .bsc-facts strong { color: #1d1d1d; font: 600 15px/1.4 var(--f-display); }
+.bsc-aviation .bsc-facts__note, .bsc-aviation .bsc-learning__note { margin-top: 18px; color: #666; font: 400 13px/1.5 var(--f-display); }
+.bsc-aviation .bsc-learning { background: #fff; }
+.bsc-aviation .bsc-section-head { max-width: 720px; margin: 0 auto 42px; text-align: center; }
+.bsc-aviation .bsc-section-head > p:last-child { max-width: 560px; margin: 16px auto 0; font: 400 16px/1.6 var(--f-display); color: #5c5c5c; }
+.bsc-aviation .bsc-learning__grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.bsc-aviation .bsc-learning__grid article { position: relative; min-height: 242px; padding: 28px; border-radius: 18px; background: #f6f6f5; border: 1px solid #ebebeb; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease, background .3s ease; }
+@media (hover: hover) {
+ .bsc-aviation .bsc-learning__grid article:hover { transform: translateY(-8px); background: #fff; border-color: rgba(183,42,33,.32); box-shadow: 0 18px 38px rgba(30,20,18,.11); }
+ .bsc-aviation .bsc-learning__grid article:hover svg { transform: rotate(-8deg) scale(1.12); }
+}
+.bsc-aviation .bsc-learning__grid svg { width: 27px; height: 27px; color: #b72a21; transition: transform .3s ease; }
+.bsc-aviation .bsc-learning__grid h3 { margin-top: 32px; font: 600 20px/1.25 var(--f-display); }
+.bsc-aviation .bsc-learning__grid p { margin-top: 10px; color: #5b5b5b; font: 400 15px/1.6 var(--f-display); }
+.bsc-aviation .bsc-learning__note { text-align: center; }
+.bsc-aviation .bsc-why { background: #171717; color: #fff; }
+.bsc-aviation .bsc-why__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(45px,9vw,120px); align-items: start; }
+.bsc-aviation .bsc-why .bsc-eyebrow--gold, .bsc-aviation .bsc-why h2 em { color: #e4bc67; }
+.bsc-aviation .bsc-why h2 em { background: linear-gradient(110deg,#d6a74d 15%,#fff1bf 36%,#e4bc67 50%,#d6a74d 75%); background-size: 240% auto; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: bsc-gold-shimmer 5s ease-in-out infinite; }
+@keyframes bsc-gold-shimmer { 0%, 100% { background-position: 100% center; } 50% { background-position: 0% center; } }
+@media (prefers-reduced-motion: reduce) {
+ .bsc-aviation .bsc-kicker > span:first-child, .bsc-aviation .bsc-eyebrow::before { animation: none; }
+ .bsc-aviation .bsc-why h2 em { animation: none; }
+ .bsc-aviation .bsc-learning__grid article, .bsc-aviation .bsc-learning__grid svg { transition: none; }
+}
+.bsc-aviation .bsc-why__intro > p:not(.bsc-eyebrow) { margin-top: 22px; max-width: 460px; color: #c6c6c6; font: 400 17px/1.65 var(--f-display); }
+.bsc-aviation .bsc-why__intro > a { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; color: #fff; text-decoration: none; font: 600 15px/1.4 var(--f-display); border-bottom: 1px solid #d4ab56; padding-bottom: 8px; }
+.bsc-aviation .bsc-why__points article { display: flex; gap: 19px; padding: 22px 0; border-bottom: 1px solid #424242; }
+.bsc-aviation .bsc-why__points article:first-child { padding-top: 0; }
+.bsc-aviation .bsc-why__points article > span { flex: 0 0 48px; height: 48px; display: grid; place-items: center; color: #e4bc67; border: 1px solid #66583b; border-radius: 13px; }
+.bsc-aviation .bsc-why__points svg { width: 22px; height: 22px; }
+.bsc-aviation .bsc-why__points h3 { font: 600 20px/1.3 var(--f-display); }
+.bsc-aviation .bsc-why__points p { margin-top: 6px; color: #bcbcbc; font: 400 15px/1.6 var(--f-display); }
+@media (max-width: 900px) {
+ .bsc-aviation .bsc-wrap { width: min(100% - 48px, 720px); }
+ .bsc-aviation .bsc-hero { padding: 140px 0 70px; min-height: 0; }
+ .bsc-aviation .bsc-hero__grid { grid-template-columns: minmax(0,1fr) 340px; gap: 30px; }
+ .bsc-aviation .bsc-hero h1 { font-size: clamp(64px,8vw,82px); }
+ .bsc-aviation .bsc-overview__grid, .bsc-aviation .bsc-why__grid { gap: 38px; }
+}
+@media (max-width: 700px) {
+ .bsc-aviation .bsc-wrap { width: calc(100% - 40px); }
+ .bsc-aviation .bsc-hero { padding: 120px 0 56px; }
+ .bsc-aviation .bsc-hero__grid, .bsc-aviation .bsc-overview__grid, .bsc-aviation .bsc-why__grid { grid-template-columns: 1fr; gap: 32px; }
+ .bsc-aviation .bsc-hero h1 { font-size: clamp(62px,15vw,84px); }
+ .bsc-aviation .bsc-hero__headline { font-size: 26px; }
+ .bsc-aviation .bsc-hero__intro { font-size: 16px; }
+ .bsc-aviation .bsc-hero__note { margin-top: 24px; }
+ .bsc-aviation .bsc-hero__form { max-width: 480px; }
+ .bsc-aviation .bsc-facts { grid-template-columns: 1fr 1fr; }
+ .bsc-aviation .bsc-learning__grid { grid-template-columns: 1fr; }
+ .bsc-aviation .bsc-learning__grid article { min-height: 0; }
+ .bsc-aviation .bsc-learning__grid h3 { margin-top: 24px; }
+}
+/* Longer course names use the same hero layout with type sized to fit. */
+.css-home.aviation-programme .bsc-hero h1 { font-size: clamp(48px, 5.5vw, 78px); overflow-wrap: anywhere; }
+@media (max-width: 700px) { .css-home.aviation-programme .bsc-hero h1 { font-size: clamp(43px, 10vw, 72px); } }
+/* Long programme names remain readable within the existing hero on all devices. */
+.css-home.department-programme .bsc-hero h1 { font-size: clamp(40px, 4.3vw, 66px); line-height: 1.04; }
+@media (max-width: 700px) { .css-home.department-programme .bsc-hero h1 { font-size: clamp(38px, 9vw, 58px); } }
+
+.bsc-aviation .bsc-course-link { margin-top: 16px; text-align: center; font: 600 15px/1.5 var(--f-display); }
+.bsc-aviation .bsc-course-link a { color: #a8221c; text-underline-offset: 4px; }
+
+/* Company logo strip sits in its own row, directly under the hero, and keeps scrolling. */
+.css-home.av-page .bsc-layout__main {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+.css-home.av-page .bsc-layout__main > .av-logo-bar {
+  display: block;
+  width: 100%;
+  flex: none;
+  position: relative;
+  z-index: 2;
+  clear: both;
+  margin: 0 0 18px;
+  padding: 16px 12px;
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px -24px rgba(0, 0, 0, 0.45);
+}
+.css-home.av-page .bsc-layout__main > .av-logo-bar .marquee__track {
+  animation: marquee var(--dur, 22s) linear infinite;
+}
+.css-home.av-page .bsc-layout__main > .bsc-overview {
+  width: 100%;
+  flex: none;
+  clear: both;
+  position: relative;
+  z-index: 1;
+  margin-top: 0;
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="952" viewBox="0 0 680 952">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efedeb"/><stop offset="1" stop-color="#dedad6"/></linearGradient>
+<pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="28" fill="#000" fill-opacity=".035"/></pattern></defs>
+<rect width="100%" height="100%" fill="url(#g)"/><rect width="100%" height="100%" fill="url(#p)"/>
+<g transform="translate(285.6 375.70000000000005) scale(4.533333333333333)" fill="none" stroke="#8c8682" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></g>
+<text x="50%" y="555.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="31.62" font-weight="500" fill="#8c8682">Studio session</text>
+<text x="50%" y="606.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="24.48" fill="#8c8682" fill-opacity=".7">680 × 952</text>
+</svg>

@@ -1,0 +1,80 @@
+/** Faculty list (`/faculty-name-list`). Source: the live asetcollege.ac.in page at the same address, copied as listed
+ * (S No order, names and designations as written there). */
+
+export const meta = {
+  title: "Faculty Name List | ASET College",
+  description: "The faculty of ASET College: the name and designation of each member of the teaching staff.",
+};
+
+export const hero = {
+  eyebrow: ["About ASET", "Faculty"],
+  title: ["Faculty", "Name List"],
+  lede: "The teaching staff of ASET College, with each member's designation.",
+  primary: { label: "See the list", href: "#faculty" },
+  secondary: { label: "About ASET", href: "/about" },
+};
+
+export const faculty: { name: string; designation: string }[] = [
+  { name: "Dr. NV Suresh", designation: "Professor and Vice Principal" },
+  { name: "Dr. N Gajalakshmi", designation: "Associate Professor" },
+  { name: "Dr. AKASH R", designation: "ASSISTANT PROFESSOR" },
+  { name: "Dr. P. Kamalakkannan", designation: "ASSISTANT PROFESSOR" },
+  { name: "Dr.NISHANTH MUNUSAMY", designation: "ASSISTANT PROFESSOR" },
+  { name: "DR.S.TAMILSELVAN", designation: "ASSISTANT PROFESSOR" },
+  { name: "Dr. JEEVITHA", designation: "ASSISTANT PROFESSOR" },
+  { name: "Dr. Athina Selva Prabha", designation: "ASSISTANT PROFESSOR" },
+  { name: "Dr. Rakesh.D", designation: "ASSISTANT PROFESSOR" },
+  { name: "S. MARY JEEVITHA", designation: "ASSISTANT PROFESSOR" },
+  { name: "MANO NANDHINI M", designation: "ASSISTANT PROFESSOR" },
+  { name: "T K PREM KUMAR", designation: "Part-Time Faculty" },
+  { name: "PRAVEENKUMAR R", designation: "ASSISTANT PROFESSOR" },
+  { name: "Mrs. Rubiyajothi S", designation: "ASSISTANT PROFESSOR" },
+  { name: "Thamizhselvan.R", designation: "ASSISTANT PROFESSOR" },
+  { name: "C SUDAN", designation: "ASSISTANT PROFESSOR" },
+  { name: "Mrs Sruthi Thandavarayan", designation: "ASSISTANT PROFESSOR" },
+  {
+    name: "J.ADHIKESAVAN",
+    designation: "ASSISTANT PROFESSOR & PLACEMENT COORDINATOR",
+  },
+  {
+    name: "ARUNKUMAR SIVAKOZHUNDU",
+    designation: "ASSISTANT PROFESSOR & PLACEMENT COORDINATOR",
+  },
+  {
+    name: "Sivakumar Thangaraju",
+    designation: "ASSISTANT PROFESOR AND PLACEMENT DIRECTOR",
+  },
+  { name: "Vishali P", designation: "ASSISTANT PROFESSOR" },
+  { name: "MUSHRINA BEGUM L", designation: "TEACHING ASSISTANT" },
+  { name: "VINOTHINI M", designation: "ASSISTANT PROFESSOR" },
+  { name: "P.VIMALRAJ", designation: "ASSISTANT PROFESSOR" },
+  { name: "Subin Samuel .A", designation: "TEACHING ASSISTANT" },
+  { name: "Earnest Durai", designation: "Part-Time Faculty" },
+  { name: "RAJKUMAR BHARATHY N", designation: "ASSISTANT PROFESSOR" },
+  { name: "Badru Nisha Qureshi", designation: "ASSISTANT PROFESSOR" },
+  { name: "POTHEESWARAN E", designation: "TEACHING ASSISTANT" },
+  { name: "Kishore CS", designation: "TEACHING ASSISTANT" },
+  { name: "Dinesh S", designation: "ASSISTANT PROFESSOR" },
+  { name: "DINESH ASHWIN R", designation: "ASSISTANT PROFESSOR" },
+  { name: "Akila V", designation: "ASSISTANT PROFESSOR" },
+  { name: "Asma K", designation: "ASSISTANT PROFESSOR" },
+  { name: "Sabitha Begam T", designation: "ASSISTANT PROFESSOR" },
+  { name: "Joshan Sanjay. K", designation: "ASSISTANT PROFESSOR" },
+  { name: "Pravin vasanth", designation: "ASSISTANT PROFESSOR" },
+  { name: "Ashwanth M", designation: "ASSISTANT PROFESSOR" },
+  { name: "LOGESHWARAN V", designation: "ASSISTANT PROFESSOR" },
+  { name: "Darshna G", designation: "ASSISTANT PROFESSOR" },
+  { name: "Deepika P", designation: "ASSISTANT PROFESSOR" },
+  { name: "MOHANAALAXMI G", designation: "ASSISTANT PROFESSOR" },
+  { name: "SASIKUMAR.V", designation: "ASSISTANT PROFESSOR" },
+  {
+    name: "DHILIPKUMAR Y",
+    designation: "ASSISTANT PROFESSOR & PHYSICAL EDUCATION DIRECTOR",
+  },
+  { name: "M Muralidharan k", designation: "ASSISTANT PROFESSOR" },
+  { name: "Ramesh P", designation: "ASSISTANT PROFESSOR" },
+  { name: "Kenneth Shami Nigli", designation: "ASSISTANT PROFESSOR" },
+  { name: "Kishore. S", designation: "ASSISTANT PROFESSOR" },
+  { name: "C SUDAN", designation: "ASSISTANT PROFESSOR" },
+  { name: "Prof. Santhosh Kumar K", designation: "Professor and Principal" },
+];

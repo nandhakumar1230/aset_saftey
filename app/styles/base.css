@@ -1,0 +1,51 @@
+/* Reset + global type */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--f-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+main { overflow-x: clip; }
+img, svg, video, iframe { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: var(--cursor-link); }
+input, textarea, select { font: inherit; color: inherit; }
+h1, h2, h3, h4, h5, h6, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a[href], summary, select, label[for], [role="button"], [data-clickable] { cursor: var(--cursor-link); }
+input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea, [contenteditable="true"] { cursor: text; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+
+/* Font helpers */
+.f-display { font-family: var(--f-display); }
+.f-cond { font-family: var(--f-cond); }
+.f-serif { font-family: var(--f-serif); }
+.f-poppins { font-family: var(--f-poppins); }
+.f-geist { font-family: var(--f-geist); }
+.f-satoshi { font-family: var(--f-satoshi); }
+.f-flex { font-family: var(--f-flex); }
+.f-brico { font-family: var(--f-brico); }
+.upper { text-transform: uppercase; }
+.red { color: var(--red); }
+.hl-red { background: var(--red); color: #fff; padding: 0 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hl-gold { background: var(--gold-soft); color: #fff; padding: 0 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Layout helpers */
+.container { width: 100%; max-width: calc(var(--max) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.container--wide { max-width: calc(var(--max-wide) + var(--gutter) * 2); }
+.container--narrow { max-width: calc(1040px + var(--gutter) * 2); }
+.section { position: relative; padding-block: 120px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 809.98px) {
+  .section { padding-block: 72px; }
+}

@@ -1,0 +1,92 @@
+/* Design tokens — measured from the reference site. */
+:root {
+  /* The browser's own pointers everywhere (arrow, hand over anything clickable); only the department
+     course pages swap the hand for their themed pointer (below). */
+  --cursor: auto;
+  --cursor-link: pointer;
+
+  /* Brand */
+  --red: #d71920;
+  --red-600: #b5141a;
+  --red-soft: #ff2244;
+  --gold: #e3af20;
+  --gold-soft: #e7cd4f;
+  --green: #0d883c;
+  --green-wa: #25d366;
+  --blue: #0099ff;
+  --indigo: #4a6cf7;
+
+  /* Neutrals */
+  --ink: #0f0f0f;
+  --ink-90: rgba(15, 15, 15, 0.9);
+  --ink-2: #1a1a1b;
+  --ink-3: #1c1c1c;
+  --charcoal: #303030;
+  --charcoal-2: #333333;
+  --text: #3b3838;
+  --text-2: #555555;
+  --muted: #5c5c5c;
+  --muted-2: #666666;
+  --grey: #888888;
+  --grey-2: #8f8f8f;
+  --grey-3: #b5b5b5;
+  --grey-4: #bbbbbb;
+  --line: #dadada;
+  --line-2: #d4d4d4;
+  --line-soft: rgba(0, 0, 0, 0.08);
+  --surface: #f5f5f5;
+  --surface-2: #f4f4f4;
+  --surface-3: #f5f7f9;
+  --surface-4: #fbfcfe;
+  --paper: #ffffff;
+  --cream: #faf6f3;
+  --navy: #191b2e;
+
+  /* Type families */
+  --f-sans: "ASET Inter", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-display: "Inter Display", "Inter", system-ui, sans-serif;
+  --f-cond: var(--font-antonio), "Antonio", "Oswald", Impact, sans-serif;
+  --f-serif: var(--font-noto-serif), "Noto Serif", Georgia, serif;
+  --f-poppins: "Poppins", system-ui, sans-serif;
+  --f-geist: "Geist", system-ui, sans-serif;
+  --f-satoshi: "Satoshi", "ASET Inter", sans-serif;
+  --f-flex: "Google Sans Flex", "ASET Inter", sans-serif;
+  --f-brico: "Bricolage Grotesque", "ASET Inter", sans-serif;
+
+  /* Radii */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --r-2xl: 28px;
+  --r-3xl: 32px;
+  --r-pill: 999px;
+
+  /* Layout */
+  --max: 1200px;
+  --max-wide: 1300px;
+  --gutter: 40px;
+  --nav-top: 26px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Shadows */
+  --sh-card: 0 1px 2px rgba(0, 0, 0, 0.06), 0 10px 30px rgba(0, 0, 0, 0.06);
+  --sh-float: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+/* Department pointers, chosen by the page's hero scene (works before any script runs). */
+html:has(.lp-scene[data-scene="flight"]) { --cursor-link: url("/assets/cursor/plane-link.svg") 3 3, pointer; }
+html:has(.lp-scene[data-scene="port"]) { --cursor-link: url("/assets/cursor/ship-link.svg") 3 3, pointer; }
+html:has(.lp-scene[data-scene="fire"]) { --cursor-link: url("/assets/cursor/flame-link.svg") 3 3, pointer; }
+html:has(.lp-scene[data-scene="data"]) { --cursor-link: url("/assets/cursor/nib-link.svg") 3 3, pointer; }
+html:has(.lp-scene[data-scene="commerce"]) { --cursor-link: url("/assets/cursor/rupee-link.svg") 6 6, pointer; }
+html:has(.lp-scene[data-scene="hospitality"]) { --cursor-link: url("/assets/cursor/cloche-link.svg") 5 5, pointer; }
+
+
+@media (max-width: 809.98px) {
+  :root { --gutter: 20px; --nav-top: 20px; }
+}

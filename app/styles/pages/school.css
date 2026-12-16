@@ -1,0 +1,249 @@
+/* School of Commerce and Hotel Management sections (components/SchoolSections.tsx), plus the variants of the
+   shared programmes table and call to action they use. Scoped like landing.css; same breakpoints:
+   desktop >= 1200px, tablet 810-1199.98px, mobile <= 809.98px.
+   Every section shares one content width (--sc-w) and one spacing scale (--sc-pad: 96 / 72 / 56, split
+   evenly above and below, so consecutive sections sit one step apart). Hidden start states (the ticks) are
+   gated on :root.js, so the content shows if scripts never run. */
+@keyframes scTick { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes scGlow { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-8%, 6%) scale(1.12); } }
+
+:where(.css-home) {
+  --sc-w: 1200px;
+  --sc-pad: 96px;
+  --sc-gutter: 40px;
+
+  /* ---------- Section frame ---------- */
+  .sc-intro, .sc-flagship, .sc-numbered, .sc-cards, .sc-check, .sc-ladder {
+    box-sizing: content-box; max-width: var(--sc-w); margin: 0 auto; padding: calc(var(--sc-pad) / 2) var(--sc-gutter);
+  }
+  .sc-intro { padding-top: var(--sc-pad); }
+
+  /* ---------- Shared card (pillars, labs, placement banner): full-width red top edge ---------- */
+  .sc-card {
+    position: relative; overflow: hidden; padding: 30px 24px 26px; border-radius: 20px; background: #fff;
+    border: 1px solid rgba(28, 28, 28, 0.07); box-shadow: 0 22px 44px -32px rgba(0, 0, 0, 0.45);
+    transition: opacity 0.9s var(--ease), transform 0.6s var(--spring), box-shadow 0.35s var(--ease);
+  }
+  .sc-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--red); }
+  .sc-card.is-in:hover { transform: translateY(-5px); box-shadow: 0 30px 50px -30px rgba(215, 25, 32, 0.45); }
+  .sc-card__icon {
+    display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: rgba(215, 25, 32, 0.08); color: var(--red);
+    transition: background 0.3s, color 0.3s, transform 0.5s var(--spring);
+  }
+  .sc-card__icon svg { width: 28px; height: 28px; }
+  .sc-card:hover .sc-card__icon { background: var(--red); color: #fff; transform: rotate(-8deg) scale(1.06); }
+  .sc-card h3 { margin-top: 18px; font-family: var(--f-display); font-weight: 700; font-size: 19px; line-height: 25px; color: #1c1c1c; }
+  .sc-card p { margin-top: 8px; font-size: 15px; line-height: 23px; color: #555; }
+
+  /* ---------- Intro ---------- */
+  .sc-intro__lead { max-width: 880px; margin: 30px auto 0; text-align: center; }
+  .sc-intro__lead h3 { font-family: var(--f-display); font-weight: 700; font-size: 24px; line-height: 32px; color: #1c1c1c; }
+  .sc-intro__lead h3::after { content: ""; display: block; width: 72px; height: 3px; margin: 16px auto 0; border-radius: 3px; background: var(--red); }
+  .sc-intro__lead p { margin-top: 18px; font-family: var(--f-display); font-size: 18px; line-height: 29px; color: #3b3838; }
+  .sc-pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 48px; }
+
+  /* ---------- Flagship ---------- */
+  .sc-flagship { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: stretch; gap: 22px; }
+  .sc-flagship__card {
+    position: relative; overflow: hidden; isolation: isolate; padding: 56px 52px; border-radius: 30px; background: #111214; color: #fff;
+    box-shadow: 0 40px 80px -44px rgba(0, 0, 0, 0.8);
+  }
+  .sc-flagship__card::before {
+    content: ""; position: absolute; right: -20%; top: -40%; z-index: -1; width: 80%; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle, rgba(215, 25, 32, 0.55), rgba(215, 25, 32, 0) 65%); animation: scGlow 9s ease-in-out infinite;
+  }
+  .sc-flagship__name { display: flex; align-items: center; gap: 18px; margin-top: 14px; font-family: var(--f-cond); font-weight: 700; font-size: 88px; line-height: 0.95; letter-spacing: 1px; }
+  .sc-flagship__star { font-size: 0.42em; color: #ffc94a; }
+  .sc-flagship__path { margin-top: 12px; font-family: var(--f-display); font-weight: 600; font-size: 24px; color: #ff8a8e; }
+  .sc-flagship__text { margin-top: 18px; max-width: 600px; font-family: var(--f-display); font-size: 17px; line-height: 27px; color: #c8c9cc; }
+  .sc-flagship__who { padding: 40px 34px; border-radius: 30px; background: #fff; border: 1px solid rgba(28, 28, 28, 0.08); box-shadow: 0 26px 50px -36px rgba(0, 0, 0, 0.45); }
+  .sc-flagship__who h3 { font-family: var(--f-display); font-weight: 700; font-size: 26px; line-height: 32px; color: #1c1c1c; }
+  .sc-flagship__who ul { display: grid; gap: 16px; margin-top: 22px; }
+  .sc-flagship__who li { position: relative; padding-left: 26px; font-size: 16px; line-height: 25px; color: #3b3838; }
+  .sc-flagship__who li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(215, 25, 32, 0.15); }
+
+  /* ---------- Numbered points ---------- */
+  .sc-numbered__list { display: grid; margin-top: 40px; border-top: 1px solid rgba(28, 28, 28, 0.1); }
+  .sc-numbered__list li { display: flex; align-items: baseline; gap: 26px; padding: 22px 8px; border-bottom: 1px solid rgba(28, 28, 28, 0.1); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), background 0.3s; }
+  .sc-numbered__list li:hover { background: rgba(215, 25, 32, 0.035); }
+  .sc-numbered__n { flex: none; width: 52px; font-family: var(--f-cond); font-weight: 700; font-size: 38px; line-height: 1; color: var(--red); }
+  /* One column with text (Commerce): title and text side by side on wide screens. */
+  .sc-numbered__body { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: baseline; gap: 6px 40px; flex: 1; }
+  .sc-numbered__body strong { font-family: var(--f-display); font-weight: 700; font-size: 20px; line-height: 27px; color: #1c1c1c; }
+  .sc-numbered__body span { font-size: 16px; line-height: 25px; color: #555; }
+  .sc-numbered__note { margin-top: 18px; font-size: 14px; line-height: 21px; color: #6b6b6b; }
+  .sc-numbered--two .sc-numbered__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .sc-numbered--two .sc-numbered__list li { align-items: center; gap: 18px; padding: 16px 8px; }
+  .sc-numbered--two .sc-numbered__n { width: 36px; font-size: 26px; }
+  .sc-numbered--two .sc-numbered__body { grid-template-columns: minmax(0, 1fr); }
+  .sc-numbered--two .sc-numbered__body strong { font-weight: 600; font-size: 18px; line-height: 25px; }
+
+  /* ---------- Icon card grid (labs) ---------- */
+  .sc-cards__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
+
+  /* ---------- Checklist ---------- */
+  .sc-check__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; margin-top: 40px; }
+  .sc-check__list li {
+    display: flex; align-items: center; gap: 16px; padding: 18px 22px; border-radius: 16px; background: #fff;
+    border: 1px solid rgba(28, 28, 28, 0.07); font-family: var(--f-display); font-weight: 600; font-size: 18px; line-height: 24px; color: #1c1c1c;
+  }
+  .sc-check__list svg {
+    flex: none; width: 34px; height: 34px; padding: 6px; border-radius: 50%; background: var(--red);
+    fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24;
+  }
+  /* The tick draws itself in when the item reveals; without scripts it is simply there. */
+  :root.js & .sc-check__list svg { stroke-dashoffset: 24; }
+  :root.js & .sc-check__list li.is-in svg { animation: scTick 0.5s var(--ease) calc(var(--d, 0ms) + 0.25s) forwards; }
+
+  /* ---------- Career ladder and placement banner ---------- */
+  .sc-ladder__cols { display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr); align-items: start; margin-top: 44px; }
+  /* A small step up from the first job to the roles it leads to. */
+  .sc-ladder__col { margin-top: 40px; padding: 34px 32px; border-radius: 26px; background: #fff; border: 1px solid rgba(28, 28, 28, 0.08); box-shadow: 0 26px 50px -36px rgba(0, 0, 0, 0.4); }
+  .sc-ladder__col--up { margin-top: 0; background: #111214; color: #fff; border-color: transparent; }
+  .sc-ladder__label { font-family: var(--f-display); font-weight: 700; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); }
+  .sc-ladder__col--up .sc-ladder__label { color: #ff6b70; }
+  .sc-ladder__col ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .sc-ladder__col li { padding: 9px 15px; border-radius: 99px; background: #f3f3f4; font-family: var(--f-display); font-weight: 600; font-size: 15px; line-height: 20px; color: #1c1c1c; }
+  .sc-ladder__col--up li { background: rgba(255, 255, 255, 0.1); color: #fff; }
+  .sc-ladder__note { margin-top: 20px; font-size: 14px; line-height: 21px; color: #9fa1a6; }
+  .sc-ladder__arrow { display: grid; place-items: center; align-self: center; color: var(--red); }
+  .sc-ladder__arrow svg { width: 52px; height: 52px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .sc-banner { margin-top: 24px; padding: 30px 32px 28px; }
+  .sc-banner .sc-banner__text { margin-top: 12px; font-family: var(--f-display); font-size: 20px; line-height: 29px; color: #1c1c1c; }
+
+  /* ---------- Programmes table variants (only these pages use them) ---------- */
+  .lp-courses--wide, .lp-courses--plain { padding: calc(var(--sc-pad) / 2) var(--sc-gutter); }
+  .lp-courses--wide .lp-table, .lp-courses--plain .lp-table { max-width: var(--sc-w); }
+  .lp-courses--plain .lp-table { --cols: minmax(0, 1fr) 200px 340px; }
+  .lp-courses--plain .lp-table__dur { white-space: pre-line; }
+  .lp-courses--plain .lp-table__req { gap: 2px; }
+  .lp-courses--plain .lp-table__req > span:not(:first-of-type) { font-family: var(--f-display); font-size: 14px; line-height: 19px; opacity: 0.92; }
+  .lp-courses--wide .lp-table { --cols: 230px 190px minmax(0, 1fr) 230px; }
+  .lp-courses--wide:not(.lp-courses--plain) .lp-table { --cols: 230px 180px minmax(0, 1fr) 210px 64px; }
+  .lp-courses--wide .lp-table__head > span {
+    padding: 0 20px; font-family: var(--f-display); font-weight: 700; font-size: 13px; letter-spacing: 2.4px; text-transform: uppercase; white-space: nowrap; color: #ffd76e;
+  }
+  .lp-courses--wide .lp-table__head > span + span { border-left: 2px solid rgba(255, 255, 255, 0.16); }
+  .lp-courses--wide .lp-table__head { padding-inline: 0; }
+  .lp-courses--wide .lp-table__row > span { padding: 14px 20px; }
+  .lp-courses--wide .lp-table__name { font-size: 26px; }
+  .lp-table__flag { display: block; margin-top: 2px; font-family: var(--f-display); font-weight: 700; font-size: 12px !important; letter-spacing: 1.6px; text-transform: uppercase; color: #ffd76e; }
+  .lp-table__path { justify-content: center; border-left: 2px solid rgba(255, 255, 255, 0.85); font-size: 22px; }
+  .lp-table__what { justify-content: center; border-left: 2px solid rgba(255, 255, 255, 0.85); font-family: var(--f-display); font-weight: 500; font-size: 15px; line-height: 21px; text-shadow: none; }
+  .lp-courses--wide .lp-table__req { gap: 2px; font-size: 18px; line-height: 22px; }
+  .lp-courses--wide .lp-table__req > span:not(:first-of-type) { font-family: var(--f-display); font-size: 14px; line-height: 19px; opacity: 0.92; }
+  .lp-table__row.is-flagship { background: linear-gradient(180deg, #2b2c31 0%, #17181b 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 32px -16px rgba(0, 0, 0, 0.6), 0 2px 0 #000; }
+  /* Rows with no page to link to (the MBA paths): no empty arrow cell; duration and eligibility run to the
+     row's end, padded so their text stays centred under the column. */
+  .lp-courses--wide .lp-table__row:has(> .lp-table__more:empty) > .lp-table__req { grid-column: 4 / -1; padding-right: calc(20px + 64px); }
+  .lp-courses--wide .lp-table__more:empty { display: none; }
+
+  /* ---------- A long figure (₹2.64–20 LPA) stays on one line ---------- */
+  .lp-stat.lp-stat--long .hw-stat__num { font-size: 42px; white-space: nowrap; }
+  @media (max-width: 809.98px) { .lp-stat.lp-stat--long .hw-stat__num { font-size: 34px; } }
+
+  /* ---------- Call to action without admission steps ---------- */
+  .lp-admission > .lp-cta:first-child { margin-top: 0; }
+  .lp-cta .lp-cta__line { margin-top: 4px; font-weight: 600; color: #fff; }
+  .lp-cta .lp-cta__line + .lp-cta__line { margin-top: 2px; }
+  /* The highlighted word keeps its pill on every line it wraps to. */
+  .lp-cta h3 mark { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  /* ---------- Tablet ---------- */
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    --sc-pad: 72px;
+    --sc-gutter: 30px;
+    .sc-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* Flagship card and "who is it for" side by side, both shorter. */
+    .sc-flagship { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 18px; }
+    .sc-flagship__card { padding: 40px 34px; }
+    .sc-flagship__name { gap: 12px; font-size: 60px; }
+    .sc-flagship__path { font-size: 21px; }
+    .sc-flagship__text { font-size: 16px; line-height: 25px; }
+    .sc-flagship__who { padding: 32px 26px; }
+    .sc-flagship__who h3 { font-size: 22px; line-height: 28px; }
+    .sc-flagship__who li { font-size: 15px; line-height: 23px; }
+    .sc-numbered__body { grid-template-columns: minmax(0, 1fr); }
+    .sc-numbered--two .sc-numbered__list { column-gap: 32px; }
+    .sc-cards__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .sc-cards .sc-card { padding: 26px 20px 22px; }
+    .sc-ladder__cols { grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); }
+    .sc-ladder__col { padding: 28px 24px; }
+    .sc-ladder__arrow svg { width: 44px; height: 44px; }
+    .lp-courses--plain .lp-table { --cols: minmax(0, 1fr) 160px 260px; }
+    .lp-courses--wide .lp-table { --cols: 170px 150px minmax(0, 1fr) 190px; }
+    .lp-courses--wide:not(.lp-courses--plain) .lp-table { --cols: 160px 140px minmax(0, 1fr) 190px 56px; }
+    .lp-courses--wide .lp-table__head > span { padding: 0 14px; font-size: 12px; letter-spacing: 1.2px; }
+    .lp-courses--wide .lp-table__row > span { padding: 12px 14px; }
+    .lp-courses--wide .lp-table__row:has(> .lp-table__more:empty) > .lp-table__req { padding-right: calc(14px + 56px); }
+    .lp-courses--wide .lp-table__name { font-size: 22px; }
+    .lp-table__path { font-size: 19px; }
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 809.98px) {
+    --sc-pad: 64px; /* 32px above and below each section, the same rhythm as the other course pages */
+    --sc-gutter: 20px;
+    .sc-intro__lead h3 { font-size: 21px; line-height: 28px; }
+    .sc-intro__lead p { font-size: 16px; line-height: 26px; }
+    .sc-pillars, .sc-cards__grid, .sc-check__list { grid-template-columns: minmax(0, 1fr); }
+    .sc-pillars { gap: 12px; margin-top: 32px; }
+    .sc-card { padding: 26px 20px 22px; }
+    .sc-flagship { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .sc-flagship__card { padding: 36px 26px; border-radius: 24px; }
+    .sc-flagship__name { gap: 12px; font-size: 58px; }
+    .sc-flagship__path { font-size: 20px; }
+    .sc-flagship__text { font-size: 16px; line-height: 25px; }
+    .sc-flagship__who { padding: 28px 22px; border-radius: 24px; }
+    .sc-flagship__who h3 { font-size: 22px; line-height: 28px; }
+    .sc-numbered__body { grid-template-columns: minmax(0, 1fr); }
+    .sc-numbered--two .sc-numbered__list { grid-template-columns: minmax(0, 1fr); }
+    .sc-numbered__list li { gap: 16px; padding: 16px 4px; }
+    .sc-numbered--two .sc-numbered__list li { padding: 12px 4px; }
+    .sc-numbered__n { width: 40px; font-size: 30px; }
+    .sc-numbered--two .sc-numbered__n { width: 32px; font-size: 22px; }
+    .sc-numbered__body strong { font-size: 18px; line-height: 24px; }
+    .sc-numbered--two .sc-numbered__body strong { font-size: 16px; line-height: 22px; }
+    .sc-numbered__body span { font-size: 15px; line-height: 23px; }
+    .sc-cards__grid { gap: 12px; margin-top: 32px; }
+    .sc-check__list { gap: 10px; margin-top: 30px; }
+    .sc-check__list li { padding: 14px 16px; font-size: 16px; }
+    .sc-ladder__cols { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
+    .sc-ladder__col { margin-top: 0; padding: 26px 22px; border-radius: 22px; }
+    .sc-ladder__arrow { padding: 12px 0; transform: rotate(-45deg); }
+    .sc-ladder__arrow svg { width: 40px; height: 40px; }
+    .sc-ladder__col li { font-size: 14px; }
+    .sc-banner { padding: 26px 20px 22px; }
+    .sc-banner .sc-banner__text { font-size: 17px; line-height: 25px; }
+    .lp-courses--wide .lp-table__head { display: none; }
+    .lp-table__path, .lp-table__what { border-left: 0; }
+    .lp-table__what { padding-top: 0 !important; }
+    .lp-courses--wide .lp-table__name { font-size: 24px; }
+    /* Shorter cards: no "Degree + path" when it repeats the name, duration and eligibility on one line. */
+    .lp-table__path[data-same] { display: none; }
+    .lp-courses--wide .lp-table__row { gap: 10px; }
+    /* Cards: the row's own padding is the only inset (the desktop cell padding doubled it). */
+    .lp-courses--wide .lp-table__row > span { padding: 0; }
+    .lp-courses--wide .lp-table__row > .lp-table__name { padding-right: 40px; }
+    .lp-courses--wide .lp-table__req { flex-flow: row wrap; justify-content: flex-start; align-items: baseline; column-gap: 0; }
+    .lp-courses--wide .lp-table__req > .lp-table__key { flex-basis: 100%; }
+    .lp-courses--wide .lp-table__req > span { font-family: var(--f-display); font-size: 15px !important; line-height: 21px !important; }
+    .lp-courses--wide .lp-table__req > span + span::before { content: "\00a0·\00a0"; }
+    .lp-courses--wide .lp-table__row:has(> .lp-table__more:empty) > .lp-table__req { grid-column: auto; padding-right: 0; }
+    .lp-cta .lp-cta__line { font-size: 14px; }
+    .lp-cta h3 { overflow-wrap: anywhere; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sc-flagship__card::before { animation: none; }
+    :root.js & .sc-check__list svg { stroke-dashoffset: 0; }
+  }
+}
+
+/* Hotel Management: the long place line ("IN CHENNAI & COIMBATORE") is set smaller, so the title stays
+   within three lines and the buttons sit in the first view. */
+html:has(.lp-scene[data-scene="hospitality"]) .lp-hero__line--red { font-size: 0.7em; line-height: 1.25; }
+/* Commerce on phones: a size step down so "CMA / CS / ACCA" keeps its ₹ badge on the same line. */
+@media (max-width: 809.98px) {
+  /* Sized to the screen so "CS / ACCA + B.COM" and its badge fit inside the 20px gutter even at 360px. */
+  html:has(.lp-scene[data-scene="commerce"]) .lp-hero__title { font-size: clamp(28px, calc((100vw - 92px) / 9), 36px); line-height: 1.2; letter-spacing: -0.6px; }
+}

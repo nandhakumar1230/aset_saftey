@@ -1,0 +1,682 @@
+[
+  {
+    "source": "/assets/img/alt-avatar-2.png",
+    "destination": "/assets/img/alt-avatar-2.webp"
+  },
+  {
+    "source": "/assets/img/alt-avatar-1.png",
+    "destination": "/assets/img/alt-avatar-1.webp"
+  },
+  {
+    "source": "/assets/img/alt-avatar-3.png",
+    "destination": "/assets/img/alt-avatar-3.webp"
+  },
+  {
+    "source": "/assets/img/alt-cmp-yes.png",
+    "destination": "/assets/img/alt-cmp-yes.webp"
+  },
+  {
+    "source": "/assets/img/alt-avatar-4.png",
+    "destination": "/assets/img/alt-avatar-4.webp"
+  },
+  {
+    "source": "/assets/img/alt-h2-card-back.jpg",
+    "destination": "/assets/img/alt-h2-card-back.webp"
+  },
+  {
+    "source": "/assets/img/alt-educa-plane.jpg",
+    "destination": "/assets/img/alt-educa-plane.webp"
+  },
+  {
+    "source": "/assets/img/alt-h2-card-back2.jpg",
+    "destination": "/assets/img/alt-h2-card-back2.webp"
+  },
+  {
+    "source": "/assets/img/alt-h2-bg.jpg",
+    "destination": "/assets/img/alt-h2-bg.webp"
+  },
+  {
+    "source": "/assets/img/av-airport-model.jpg",
+    "destination": "/assets/img/av-airport-model.webp"
+  },
+  {
+    "source": "/assets/img/alt-proc-vision.png",
+    "destination": "/assets/img/alt-proc-vision.webp"
+  },
+  {
+    "source": "/assets/img/alt-proc-mission.png",
+    "destination": "/assets/img/alt-proc-mission.webp"
+  },
+  {
+    "source": "/assets/img/alt-proc-direction.png",
+    "destination": "/assets/img/alt-proc-direction.webp"
+  },
+  {
+    "source": "/assets/img/alt-old-card-front.jpg",
+    "destination": "/assets/img/alt-old-card-front.webp"
+  },
+  {
+    "source": "/assets/img/alt-work-photo.jpg",
+    "destination": "/assets/img/alt-work-photo.webp"
+  },
+  {
+    "source": "/assets/img/alt-why-photo.jpg",
+    "destination": "/assets/img/alt-why-photo.webp"
+  },
+  {
+    "source": "/assets/img/alt-intern-photo.jpg",
+    "destination": "/assets/img/alt-intern-photo.webp"
+  },
+  {
+    "source": "/assets/img/av-engine.jpg",
+    "destination": "/assets/img/av-engine.webp"
+  },
+  {
+    "source": "/assets/img/av-crew-walk.jpg",
+    "destination": "/assets/img/av-crew-walk.webp"
+  },
+  {
+    "source": "/assets/img/av-alumni-sainath.png",
+    "destination": "/assets/img/av-alumni-sainath.webp"
+  },
+  {
+    "source": "/assets/img/av-partner-air-india-sats.png",
+    "destination": "/assets/img/av-partner-air-india-sats.webp"
+  },
+  {
+    "source": "/assets/img/av-group.jpg",
+    "destination": "/assets/img/av-group.webp"
+  },
+  {
+    "source": "/assets/img/av-pilot.jpg",
+    "destination": "/assets/img/av-pilot.webp"
+  },
+  {
+    "source": "/assets/img/av-campus.jpg",
+    "destination": "/assets/img/av-campus.webp"
+  },
+  {
+    "source": "/assets/img/brand-logo.png",
+    "destination": "/assets/img/brand-logo.webp"
+  },
+  {
+    "source": "/assets/img/contact-cta-2.jpg",
+    "destination": "/assets/img/contact-cta-2.webp"
+  },
+  {
+    "source": "/assets/img/contact-cta-1.png",
+    "destination": "/assets/img/contact-cta-1.webp"
+  },
+  {
+    "source": "/assets/img/footer-logo.png",
+    "destination": "/assets/img/footer-logo.webp"
+  },
+  {
+    "source": "/assets/img/contact-hero-1.jpg",
+    "destination": "/assets/img/contact-hero-1.webp"
+  },
+  {
+    "source": "/assets/img/contact-hero-3.jpg",
+    "destination": "/assets/img/contact-hero-3.webp"
+  },
+  {
+    "source": "/assets/img/contact-hero-2.jpg",
+    "destination": "/assets/img/contact-hero-2.webp"
+  },
+  {
+    "source": "/assets/img/contact-hero-2-mobile.jpg",
+    "destination": "/assets/img/contact-hero-2-mobile.webp"
+  },
+  {
+    "source": "/assets/img/contact-seal.png",
+    "destination": "/assets/img/contact-seal.webp"
+  },
+  {
+    "source": "/assets/img/contact-poster.jpg",
+    "destination": "/assets/img/contact-poster.webp"
+  },
+  {
+    "source": "/assets/img/fs-logo-casagrand.png",
+    "destination": "/assets/img/fs-logo-casagrand.webp"
+  },
+  {
+    "source": "/assets/img/fs-dubai-alumni.jpg",
+    "destination": "/assets/img/fs-dubai-alumni.webp"
+  },
+  {
+    "source": "/assets/img/fs-lab.jpg",
+    "destination": "/assets/img/fs-lab.webp"
+  },
+  {
+    "source": "/assets/img/fs-alumni-santhosh.png",
+    "destination": "/assets/img/fs-alumni-santhosh.webp"
+  },
+  {
+    "source": "/assets/img/fs-fire-drill.jpg",
+    "destination": "/assets/img/fs-fire-drill.webp"
+  },
+  {
+    "source": "/assets/img/fs-alumni-aashil.png",
+    "destination": "/assets/img/fs-alumni-aashil.webp"
+  },
+  {
+    "source": "/assets/img/fs-alumni-chidambaram.png",
+    "destination": "/assets/img/fs-alumni-chidambaram.webp"
+  },
+  {
+    "source": "/assets/img/fs-alumni-jaiganesh.png",
+    "destination": "/assets/img/fs-alumni-jaiganesh.webp"
+  },
+  {
+    "source": "/assets/img/fs-logo-dlf.png",
+    "destination": "/assets/img/fs-logo-dlf.webp"
+  },
+  {
+    "source": "/assets/img/fs-logo-tenneco.png",
+    "destination": "/assets/img/fs-logo-tenneco.webp"
+  },
+  {
+    "source": "/assets/img/fs-logo-ttf.png",
+    "destination": "/assets/img/fs-logo-ttf.webp"
+  },
+  {
+    "source": "/assets/img/fs-logo-swastik.png",
+    "destination": "/assets/img/fs-logo-swastik.webp"
+  },
+  {
+    "source": "/assets/img/fs-logo-zoho.png",
+    "destination": "/assets/img/fs-logo-zoho.webp"
+  },
+  {
+    "source": "/assets/img/fs-logo-spr.png",
+    "destination": "/assets/img/fs-logo-spr.webp"
+  },
+  {
+    "source": "/assets/img/fs-mou-savefast.png",
+    "destination": "/assets/img/fs-mou-savefast.webp"
+  },
+  {
+    "source": "/assets/img/fs-mou-mmu.png",
+    "destination": "/assets/img/fs-mou-mmu.webp"
+  },
+  {
+    "source": "/assets/img/home-adm-2.jpg",
+    "destination": "/assets/img/home-adm-2.webp"
+  },
+  {
+    "source": "/assets/img/home-adm-3.jpg",
+    "destination": "/assets/img/home-adm-3.webp"
+  },
+  {
+    "source": "/assets/img/home-adm-1.jpg",
+    "destination": "/assets/img/home-adm-1.webp"
+  },
+  {
+    "source": "/assets/img/home-adm-4.jpg",
+    "destination": "/assets/img/home-adm-4.webp"
+  },
+  {
+    "source": "/assets/img/fs-team.jpg",
+    "destination": "/assets/img/fs-team.webp"
+  },
+  {
+    "source": "/assets/img/fs-truck-brand-hq.png",
+    "destination": "/assets/img/fs-truck-brand-hq.webp"
+  },
+  {
+    "source": "/assets/img/fs-truck-brand.png",
+    "destination": "/assets/img/fs-truck-brand.webp"
+  },
+  {
+    "source": "/assets/img/home-course-analytics.jpg",
+    "destination": "/assets/img/home-course-analytics.webp"
+  },
+  {
+    "source": "/assets/img/home-adm-6.jpg",
+    "destination": "/assets/img/home-adm-6.webp"
+  },
+  {
+    "source": "/assets/img/home-avatar-1.png",
+    "destination": "/assets/img/home-avatar-1.webp"
+  },
+  {
+    "source": "/assets/img/home-avatar-3.png",
+    "destination": "/assets/img/home-avatar-3.webp"
+  },
+  {
+    "source": "/assets/img/home-avatar-2.png",
+    "destination": "/assets/img/home-avatar-2.webp"
+  },
+  {
+    "source": "/assets/img/home-avatar-4.png",
+    "destination": "/assets/img/home-avatar-4.webp"
+  },
+  {
+    "source": "/assets/img/home-adm-5.png",
+    "destination": "/assets/img/home-adm-5.webp"
+  },
+  {
+    "source": "/assets/img/home-adm-7.png",
+    "destination": "/assets/img/home-adm-7.webp"
+  },
+  {
+    "source": "/assets/img/home-course-aviation.jpg",
+    "destination": "/assets/img/home-course-aviation.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-01.png",
+    "destination": "/assets/img/home-mou-01.webp"
+  },
+  {
+    "source": "/assets/img/home-course-fire.jpg",
+    "destination": "/assets/img/home-course-fire.webp"
+  },
+  {
+    "source": "/assets/img/home-course-commerce.jpg",
+    "destination": "/assets/img/home-course-commerce.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-02.png",
+    "destination": "/assets/img/home-mou-02.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-03.png",
+    "destination": "/assets/img/home-mou-03.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-04.png",
+    "destination": "/assets/img/home-mou-04.webp"
+  },
+  {
+    "source": "/assets/img/home-hero-campus.jpg",
+    "destination": "/assets/img/home-hero-campus.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-09.png",
+    "destination": "/assets/img/home-mou-09.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-10.png",
+    "destination": "/assets/img/home-mou-10.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-08.png",
+    "destination": "/assets/img/home-mou-08.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-05.png",
+    "destination": "/assets/img/home-mou-05.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-11.png",
+    "destination": "/assets/img/home-mou-11.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-12.png",
+    "destination": "/assets/img/home-mou-12.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-06.png",
+    "destination": "/assets/img/home-mou-06.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-07.png",
+    "destination": "/assets/img/home-mou-07.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-14.png",
+    "destination": "/assets/img/home-mou-14.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-19.png",
+    "destination": "/assets/img/home-mou-19.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-16.png",
+    "destination": "/assets/img/home-mou-16.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-17.png",
+    "destination": "/assets/img/home-mou-17.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-18.png",
+    "destination": "/assets/img/home-mou-18.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-13.png",
+    "destination": "/assets/img/home-mou-13.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-20.png",
+    "destination": "/assets/img/home-mou-20.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-15.png",
+    "destination": "/assets/img/home-mou-15.webp"
+  },
+  {
+    "source": "/assets/img/home-partner-4.jpg",
+    "destination": "/assets/img/home-partner-4.webp"
+  },
+  {
+    "source": "/assets/img/home-plane.png",
+    "destination": "/assets/img/home-plane.webp"
+  },
+  {
+    "source": "/assets/img/home-partner-5.png",
+    "destination": "/assets/img/home-partner-5.webp"
+  },
+  {
+    "source": "/assets/img/home-partner-1.png",
+    "destination": "/assets/img/home-partner-1.webp"
+  },
+  {
+    "source": "/assets/img/home-partner-3.png",
+    "destination": "/assets/img/home-partner-3.webp"
+  },
+  {
+    "source": "/assets/img/home-partner-2.png",
+    "destination": "/assets/img/home-partner-2.webp"
+  },
+  {
+    "source": "/assets/img/home-mou-21.png",
+    "destination": "/assets/img/home-mou-21.webp"
+  },
+  {
+    "source": "/assets/img/home-partner-hover.jpg",
+    "destination": "/assets/img/home-partner-hover.webp"
+  },
+  {
+    "source": "/assets/img/home-reel-5.jpg",
+    "destination": "/assets/img/home-reel-5.webp"
+  },
+  {
+    "source": "/assets/img/home-reel-1.jpg",
+    "destination": "/assets/img/home-reel-1.webp"
+  },
+  {
+    "source": "/assets/img/home-reel-2.jpg",
+    "destination": "/assets/img/home-reel-2.webp"
+  },
+  {
+    "source": "/assets/img/home-reel-4.jpg",
+    "destination": "/assets/img/home-reel-4.webp"
+  },
+  {
+    "source": "/assets/img/home-reel-3.jpg",
+    "destination": "/assets/img/home-reel-3.webp"
+  },
+  {
+    "source": "/assets/img/home-reel-6.jpg",
+    "destination": "/assets/img/home-reel-6.webp"
+  },
+  {
+    "source": "/assets/img/home-story-2.jpg",
+    "destination": "/assets/img/home-story-2.webp"
+  },
+  {
+    "source": "/assets/img/home-story-1.jpg",
+    "destination": "/assets/img/home-story-1.webp"
+  },
+  {
+    "source": "/assets/img/home-vision-3.png",
+    "destination": "/assets/img/home-vision-3.webp"
+  },
+  {
+    "source": "/assets/img/home-voice-2.jpg",
+    "destination": "/assets/img/home-voice-2.webp"
+  },
+  {
+    "source": "/assets/img/home-voice-1.jpg",
+    "destination": "/assets/img/home-voice-1.webp"
+  },
+  {
+    "source": "/assets/img/home-vision-1.png",
+    "destination": "/assets/img/home-vision-1.webp"
+  },
+  {
+    "source": "/assets/img/home-vision-2.png",
+    "destination": "/assets/img/home-vision-2.webp"
+  },
+  {
+    "source": "/assets/img/home-story-4.jpg",
+    "destination": "/assets/img/home-story-4.webp"
+  },
+  {
+    "source": "/assets/img/home-why-students.jpg",
+    "destination": "/assets/img/home-why-students.webp"
+  },
+  {
+    "source": "/assets/img/home-story-3.jpg",
+    "destination": "/assets/img/home-story-3.webp"
+  },
+  {
+    "source": "/assets/img/lg-logo-delhivery.png",
+    "destination": "/assets/img/lg-logo-delhivery.webp"
+  },
+  {
+    "source": "/assets/img/lg-logo-ntc.png",
+    "destination": "/assets/img/lg-logo-ntc.webp"
+  },
+  {
+    "source": "/assets/img/lg-alumni-shajahan.png",
+    "destination": "/assets/img/lg-alumni-shajahan.webp"
+  },
+  {
+    "source": "/assets/img/lg-alumni-kousalya.png",
+    "destination": "/assets/img/lg-alumni-kousalya.webp"
+  },
+  {
+    "source": "/assets/img/lg-classroom.jpg",
+    "destination": "/assets/img/lg-classroom.webp"
+  },
+  {
+    "source": "/assets/img/lg-inti-mou.jpg",
+    "destination": "/assets/img/lg-inti-mou.webp"
+  },
+  {
+    "source": "/assets/img/lp-airline-airindia-sats.png",
+    "destination": "/assets/img/lp-airline-airindia-sats.webp"
+  },
+  {
+    "source": "/assets/img/lg-port-visit.jpg",
+    "destination": "/assets/img/lg-port-visit.webp"
+  },
+  {
+    "source": "/assets/img/lg-mou-narayana.png",
+    "destination": "/assets/img/lg-mou-narayana.webp"
+  },
+  {
+    "source": "/assets/img/lg-partnerships.jpg",
+    "destination": "/assets/img/lg-partnerships.webp"
+  },
+  {
+    "source": "/assets/img/lg-warehouse-visit.jpg",
+    "destination": "/assets/img/lg-warehouse-visit.webp"
+  },
+  {
+    "source": "/assets/img/lg-mou-lnt-edutech.png",
+    "destination": "/assets/img/lg-mou-lnt-edutech.webp"
+  },
+  {
+    "source": "/assets/img/lg-mou-nitttr.png",
+    "destination": "/assets/img/lg-mou-nitttr.webp"
+  },
+  {
+    "source": "/assets/img/lp-logistics-msc.png",
+    "destination": "/assets/img/lp-logistics-msc.webp"
+  },
+  {
+    "source": "/assets/img/lp-logistics-dhl.png",
+    "destination": "/assets/img/lp-logistics-dhl.webp"
+  },
+  {
+    "source": "/assets/img/lp-airline-spicejet.png",
+    "destination": "/assets/img/lp-airline-spicejet.webp"
+  },
+  {
+    "source": "/assets/img/lp-logistics-maersk.png",
+    "destination": "/assets/img/lp-logistics-maersk.webp"
+  },
+  {
+    "source": "/assets/img/lp-airline-akasa.png",
+    "destination": "/assets/img/lp-airline-akasa.webp"
+  },
+  {
+    "source": "/assets/img/lp-logistics-samsung.png",
+    "destination": "/assets/img/lp-logistics-samsung.webp"
+  },
+  {
+    "source": "/assets/img/lp-airline-indigo.png",
+    "destination": "/assets/img/lp-airline-indigo.webp"
+  },
+  {
+    "source": "/assets/img/lp-logistics-dbschenker.png",
+    "destination": "/assets/img/lp-logistics-dbschenker.webp"
+  },
+  {
+    "source": "/assets/img/lp-logistics-tvs.png",
+    "destination": "/assets/img/lp-logistics-tvs.webp"
+  },
+  {
+    "source": "/assets/img/lp-why-exchange-1.jpg",
+    "destination": "/assets/img/lp-why-exchange-1.webp"
+  },
+  {
+    "source": "/assets/img/lp-why-practical-3.jpg",
+    "destination": "/assets/img/lp-why-practical-3.webp"
+  },
+  {
+    "source": "/assets/img/lp-why-practical-2.jpg",
+    "destination": "/assets/img/lp-why-practical-2.webp"
+  },
+  {
+    "source": "/assets/img/lp-why-visits-1.jpg",
+    "destination": "/assets/img/lp-why-visits-1.webp"
+  },
+  {
+    "source": "/assets/img/lp-why-practical-1.jpg",
+    "destination": "/assets/img/lp-why-practical-1.webp"
+  },
+  {
+    "source": "/assets/img/lp-why-exchange-2.jpg",
+    "destination": "/assets/img/lp-why-exchange-2.webp"
+  },
+  {
+    "source": "/assets/img/lp-why-exchange-3.jpg",
+    "destination": "/assets/img/lp-why-exchange-3.webp"
+  },
+  {
+    "source": "/assets/img/mg-ca-class.jpg",
+    "destination": "/assets/img/mg-ca-class.webp"
+  },
+  {
+    "source": "/assets/img/mg-international.jpg",
+    "destination": "/assets/img/mg-international.webp"
+  },
+  {
+    "source": "/assets/img/mg-laptop.jpg",
+    "destination": "/assets/img/mg-laptop.webp"
+  },
+  {
+    "source": "/assets/img/mg-corporate.jpg",
+    "destination": "/assets/img/mg-corporate.webp"
+  },
+  {
+    "source": "/assets/img/mg-analytics.jpg",
+    "destination": "/assets/img/mg-analytics.webp"
+  },
+  {
+    "source": "/assets/img/lp-why-visits-2.jpg",
+    "destination": "/assets/img/lp-why-visits-2.webp"
+  },
+  {
+    "source": "/assets/img/lp-why-visits-3.jpg",
+    "destination": "/assets/img/lp-why-visits-3.webp"
+  },
+  {
+    "source": "/assets/img/mg-bcom.jpg",
+    "destination": "/assets/img/mg-bcom.webp"
+  },
+  {
+    "source": "/assets/img/mg-logo-worktual.png",
+    "destination": "/assets/img/mg-logo-worktual.webp"
+  },
+  {
+    "source": "/assets/img/misc-t2-faces.png",
+    "destination": "/assets/img/misc-t2-faces.webp"
+  },
+  {
+    "source": "/assets/img/mg-logo-continent.png",
+    "destination": "/assets/img/mg-logo-continent.webp"
+  },
+  {
+    "source": "/assets/img/mg-logo-sas.png",
+    "destination": "/assets/img/mg-logo-sas.webp"
+  },
+  {
+    "source": "/assets/img/mg-logo-kpmg.png",
+    "destination": "/assets/img/mg-logo-kpmg.webp"
+  },
+  {
+    "source": "/assets/img/mg-logo-cocacola.png",
+    "destination": "/assets/img/mg-logo-cocacola.webp"
+  },
+  {
+    "source": "/assets/img/mg-logo-zing.png",
+    "destination": "/assets/img/mg-logo-zing.webp"
+  },
+  {
+    "source": "/assets/img/misc-cmp-wave.jpg",
+    "destination": "/assets/img/misc-cmp-wave.webp"
+  },
+  {
+    "source": "/assets/img/misc-t2-grid.png",
+    "destination": "/assets/img/misc-t2-grid.webp"
+  },
+  {
+    "source": "/assets/img/t1-avatar-3.jpg",
+    "destination": "/assets/img/t1-avatar-3.webp"
+  },
+  {
+    "source": "/assets/img/t1-avatar-1.jpg",
+    "destination": "/assets/img/t1-avatar-1.webp"
+  },
+  {
+    "source": "/assets/img/t1-avatar-2.jpg",
+    "destination": "/assets/img/t1-avatar-2.webp"
+  },
+  {
+    "source": "/assets/img/t3-face-2.png",
+    "destination": "/assets/img/t3-face-2.webp"
+  },
+  {
+    "source": "/assets/img/t3-face-3.png",
+    "destination": "/assets/img/t3-face-3.webp"
+  },
+  {
+    "source": "/assets/img/t3-face-4.png",
+    "destination": "/assets/img/t3-face-4.webp"
+  },
+  {
+    "source": "/assets/img/t3-face-1.png",
+    "destination": "/assets/img/t3-face-1.webp"
+  },
+  {
+    "source": "/assets/img/t2-student-1.jpg",
+    "destination": "/assets/img/t2-student-1.webp"
+  },
+  {
+    "source": "/assets/img/t2-lab.jpg",
+    "destination": "/assets/img/t2-lab.webp"
+  },
+  {
+    "source": "/assets/img/t2-student-2.jpg",
+    "destination": "/assets/img/t2-student-2.webp"
+  },
+  {
+    "source": "/assets/img/whatsapp.png",
+    "destination": "/assets/img/whatsapp.webp"
+  }
+]

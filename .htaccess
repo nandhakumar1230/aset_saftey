@@ -1,0 +1,85 @@
+# ==============================================================================
+# ASET College (asetsafety.ac.in) - Apache / LiteSpeed Configuration
+# Reverse Proxy & Passenger Configuration for Next.js SSR Application
+# ==============================================================================
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # ----------------------------------------------------------------------------
+  # 1. Force HTTPS
+  # ----------------------------------------------------------------------------
+  RewriteCond %{HTTPS} !=on [NC]
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # ----------------------------------------------------------------------------
+  # 2. WebSocket Support (for Next.js HMR and live connections)
+  # ----------------------------------------------------------------------------
+  RewriteCond %{HTTP:Upgrade} =websocket [NC]
+  RewriteCond %{HTTP:Connection} =Upgrade [NC]
+  RewriteRule ^(.*)$ ws://127.0.0.1:3000/$1 [P,L]
+
+  # ----------------------------------------------------------------------------
+  # 3. Direct Static Asset Serving (Optimize performance & offload Node.js)
+  # ----------------------------------------------------------------------------
+  # If file exists in public/ folder, serve it directly
+  RewriteCond %{DOCUMENT_ROOT}/public/$1 -f
+  RewriteRule ^(.*)$ /public/$1 [L]
+
+  # If file exists in .next/static/ folder, serve it directly with caching
+  RewriteCond %{DOCUMENT_ROOT}/.next/static/$1 -f
+  RewriteRule ^_next/static/(.*)$ /.next/static/$1 [L]
+
+  # ----------------------------------------------------------------------------
+  # 4. Reverse Proxy to Next.js Application (Default port 3000)
+  # ----------------------------------------------------------------------------
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.*)$ http://127.0.0.1:3000/$1 [P,L]
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 5. Reverse Proxy Headers & Host Preservation
+# ------------------------------------------------------------------------------
+<IfModule mod_proxy.c>
+  ProxyPreserveHost On
+  ProxyRequests Off
+  ProxyTimeout 300
+  ProxyPassReverse / http://127.0.0.1:3000/
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 6. Security Headers
+# ------------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 7. Static Asset Caching
+# ------------------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 8. (Alternative) Phusion Passenger Configuration
+# If your cPanel host uses Phusion Passenger ("Setup Node.js App"),
+# uncomment the directives below and comment out the mod_proxy section above:
+# ------------------------------------------------------------------------------
+# PassengerAppRoot /path/to/your/app
+# PassengerBaseURI /
+# PassengerNodejs /path/to/node/bin/node
+# PassengerAppType node
+# PassengerStartupFile server.js

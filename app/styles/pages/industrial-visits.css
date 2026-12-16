@@ -1,0 +1,12 @@
+/* Illustrative destination cards, scoped to the Industrial Visits section. */
+:where(.css-about) {
+  .iv-places__caption { margin: -12px 0 22px; text-align: center; color: #706c6b; font-size: 13px; line-height: 1.5; }
+  .iv-places__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+  .iv-places__card { min-width: 0; overflow: hidden; border: 1px solid var(--ab-line); border-radius: 8px; background: #fff; }
+  .iv-places__image { width: 100%; aspect-ratio: 9 / 8; background-image: url("/assets/img/industrial-visits-illustrations.webp"); background-size: 400% 300%; background-position: var(--image-x) var(--image-y); background-repeat: no-repeat; }
+  .iv-places__body { display: flex; align-items: center; gap: 12px; min-height: 82px; padding: 16px; }
+  .iv-places__body h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ab-ink); }
+  @media (max-width: 960px) { .iv-places__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .iv-places__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .iv-places__body { padding: 12px; gap: 8px; } .iv-places__body h3 { font-size: 14px; } .iv-places__body .pl-icon { width: 34px; height: 34px; } .iv-places__body .pl-icon svg { width: 18px; height: 18px; } }
+  @media (max-width: 360px) { .iv-places__grid { grid-template-columns: 1fr; } }
+}

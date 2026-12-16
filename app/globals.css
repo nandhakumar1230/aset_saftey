@@ -1,0 +1,5 @@
+/* Global design system. Page-specific styles live in ./styles/pages and are imported by each page. */
+@import "./styles/fonts.css";
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/components.css";

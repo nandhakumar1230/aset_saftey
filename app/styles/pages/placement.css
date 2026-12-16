@@ -1,0 +1,163 @@
+/* Placement section (/about/placement and /placement/*): blocks added to the About family. Scoped to
+   :where(.css-about) like about.css, and imported only by the placement pages. */
+
+:where(.css-about) {
+  /* ---------- Poster split ---------- */
+  .pl-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .pl-poster { overflow: hidden; border-radius: 6px; box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.45); }
+  .pl-poster img { display: block; width: 100%; height: auto; }
+
+  /* ---------- Lead and notes around grids ---------- */
+  .pl-lead { max-width: var(--ab-measure); margin: -16px auto 28px; text-align: center; font-weight: 600; font-size: 17px; color: var(--ab-ink); }
+  .pl-note { max-width: var(--ab-measure); margin: 36px auto 0; text-align: center; font-size: 17px; line-height: 1.7; color: var(--ab-text); }
+  .pl-after { margin-top: 48px; }
+  .pl-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; margin-top: 24px; }
+
+  /* ---------- Icon grid tiles ---------- */
+  .pl-grid { display: grid; gap: 12px; }
+  .pl-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pl-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pl-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pl-tile { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 16px 18px; border: 1px solid var(--ab-line); border-radius: 4px; background: #fff; font-weight: 500; font-size: 15px; line-height: 1.45; color: var(--ab-ink); transition: border-color 0.3s, transform 0.4s var(--ease); }
+  .pl-tile:hover { border-color: var(--red); transform: translateY(-2px); }
+  .ab-section--tint .pl-tile { background: #fff; }
+  .pl-tile__n { flex: none; min-width: 34px; font-family: var(--ab-serif); font-size: 24px; line-height: 1; color: var(--red); }
+  .pl-icon { display: grid; flex: none; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(215, 25, 32, 0.08); color: var(--red); transition: background 0.3s, color 0.3s; }
+  .pl-icon svg { width: 22px; height: 22px; }
+  .pl-tile:hover .pl-icon { background: var(--red); color: #fff; }
+
+  /* ---------- Steps ---------- */
+  .pl-steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; counter-reset: s; }
+  .pl-steps::before { content: ""; position: absolute; left: 16%; right: 16%; top: 23px; height: 2px; background: rgba(215, 25, 32, 0.3); }
+  .pl-steps li { position: relative; padding: 0 8px; text-align: center; }
+  .pl-steps__dot { position: relative; display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 18px; border-radius: 50%; background: var(--red); color: #fff; font-family: var(--ab-serif); font-size: 20px; box-shadow: 0 0 0 6px var(--ab-tint); }
+  .pl-steps .ab-eyebrow { justify-content: center; margin-bottom: 6px; }
+  .pl-steps .ab-card__text { max-width: 40ch; margin-inline: auto; }
+
+  /* ---------- Bands and callouts ---------- */
+  .pl-band { margin-top: 56px; }
+  .pl-band .ab-dark__title { font-size: 26px; }
+  .pl-callout { max-width: 900px; margin: 48px auto 0; padding: 34px 40px; border-top: 3px solid var(--red); background: #fff; font-size: 17px; line-height: 1.75; color: var(--ab-text); }
+  .pl-callout p { max-width: var(--ab-measure); margin-inline: auto; }
+  .pl-callout p + p { margin-top: 16px; }
+  .pl-flow .ab-head { margin-bottom: 32px; }
+
+  /* ---------- Organisation chips ---------- */
+  .pl-orgs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 40px; }
+  .pl-orgs li { padding: 12px 22px; border: 1px solid rgba(0, 0, 0, 0.14); border-radius: 999px; background: #fff; font-weight: 600; font-size: 15px; }
+
+  /* ---------- Captioned photo cards in the carousel ---------- */
+  .pl-photo { margin: 0; }
+  .pl-photo figcaption { position: absolute; inset: auto 0 0; padding: 28px 14px 12px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.72)); color: #fff; font-size: 13px; line-height: 1.35; }
+
+  /* ---------- Related-pages rail ---------- */
+  .pl-rail { background: #fff; }
+  .pl-rail__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .pl-rail__card { position: relative; display: grid; grid-template-rows: auto auto 1fr; gap: 10px; height: 100%; padding: 22px 22px 46px; border: 1px solid var(--ab-line); border-top: 3px solid var(--red); background: var(--ab-card); transition: background 0.3s, transform 0.4s var(--ease), box-shadow 0.4s var(--ease); }
+  .pl-rail__card:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.3); }
+  .pl-rail__label { font-weight: 600; font-size: 17px; color: var(--ab-ink); }
+  .pl-rail__blurb { font-size: 14px; line-height: 1.55; color: var(--ab-muted); }
+  .pl-rail__go { position: absolute; left: 22px; bottom: 16px; font-weight: 600; color: var(--red); transition: transform 0.3s var(--ease); }
+  .pl-rail__card:hover .pl-rail__go { transform: translateX(4px); }
+
+  /* ---------- Testimonial wall ---------- */
+  .pl-wall__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 20px; }
+  .pl-wall__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .pl-wall__chips button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border: 1px solid rgba(0, 0, 0, 0.16); border-radius: 999px; background: #fff; font-weight: 500; font-size: 14px; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+  .pl-wall__chips button.is-active { border-color: var(--red); background: var(--red); color: #fff; }
+  .pl-wall__n { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: rgba(0, 0, 0, 0.07); font-size: 12px; }
+  .is-active .pl-wall__n { background: rgba(0, 0, 0, 0.22); }
+  .pl-wall__search { position: relative; display: block; width: min(360px, 100%); }
+  .pl-wall__search svg { position: absolute; left: 14px; top: 50%; width: 16px; height: 16px; fill: none; stroke: var(--ab-muted); stroke-width: 2; stroke-linecap: round; translate: 0 -50%; pointer-events: none; }
+  .pl-wall__search input { width: 100%; height: 46px; padding: 0 14px 0 40px; border: 1px solid rgba(0, 0, 0, 0.18); border-radius: 999px; outline: 0; background: #fff; font-size: 15px; }
+  .pl-wall__search input:focus { border-color: var(--red); }
+  .pl-wall__status { margin: 18px 0 24px; text-align: center; font-size: 14px; color: var(--ab-muted); }
+  .pl-wall__grid { columns: 3; column-gap: 16px; }
+  .pl-wall__cols { display: flex; align-items: flex-start; gap: 16px; }
+  .pl-wall__col { flex: 1 1 0; min-width: 0; }
+  .pl-tcard { break-inside: avoid; margin-bottom: 16px; padding: 24px; border-top: 3px solid var(--red); background: var(--ab-card); }
+  .pl-tcard__head { display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: center; margin-bottom: 16px; }
+  .pl-tcard__photo { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; background: #e6e6e6; }
+  .pl-tcard__name { font-weight: 700; font-size: 17px; line-height: 1.3; }
+  .pl-tcard__meta { display: grid; gap: 2px; margin-top: 6px; font-size: 13px; line-height: 1.4; }
+  .pl-tcard__meta div { display: flex; gap: 6px; }
+  .pl-tcard__meta dt { flex: none; color: var(--ab-muted); }
+  .pl-tcard__meta dt::after { content: ":"; }
+  .pl-tcard__meta dd { margin: 0; font-weight: 600; color: var(--ab-ink); }
+  .pl-tcard__quote { position: relative; margin: 0; padding-left: 18px; border-left: 2px solid rgba(215, 25, 32, 0.4); font-family: var(--ab-serif); font-size: 16px; line-height: 1.65; color: var(--ab-ink); }
+  .pl-wall__empty { padding: 32px 0; text-align: center; color: var(--ab-muted); }
+  .pl-wall__empty button { min-height: 44px; font-weight: 600; color: var(--red-600); text-decoration: underline; }
+
+  /* ---------- Video groups ---------- */
+  .pl-vgroup + .pl-vgroup { margin-top: 40px; }
+  .pl-vgroup__title { margin-bottom: 18px; text-align: center; font-weight: 600; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--red-600); }
+}
+
+@media (max-width: 1199.98px) {
+  :where(.css-about) {
+    .pl-grid--4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pl-split { gap: 36px; }
+    .pl-wall__grid { columns: 2; }
+  }
+}
+@media (max-width: 1023.98px) {
+  :where(.css-about) {
+    .pl-grid--4, .pl-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}
+@media (max-width: 809.98px) {
+  :where(.css-about) {
+    .pl-split { grid-template-columns: 1fr; gap: 28px; }
+    .pl-poster { order: -1; }
+    .pl-grid--4, .pl-grid--3, .pl-grid--2 { grid-template-columns: 1fr; }
+    .pl-tile { min-height: 0; }
+    .pl-steps { grid-template-columns: 1fr; gap: 32px; }
+    .pl-steps::before { left: 50%; right: auto; top: 24px; bottom: 24px; width: 2px; height: auto; }
+    .pl-steps li { padding: 0; background: var(--ab-tint); }
+    .pl-band .ab-dark__title { font-size: 21px; }
+    .pl-callout { padding: 24px 20px; font-size: 16px; }
+    .pl-lead, .pl-note { font-size: 16px; }
+    .pl-wall__grid { columns: 1; }
+    .pl-tcard { padding: 20px; }
+    .pl-tcard__head { grid-template-columns: 64px 1fr; }
+    .pl-tcard__photo { width: 64px; height: 64px; }
+    .pl-rail__list { grid-template-columns: 1fr; }
+  }
+}
+
+/* ---------- Phone polish (Oct 30) ---------- */
+@media (max-width: 809.98px) {
+  :where(.css-about) {
+    /* Steps: a left-hand timeline (dot, then label, title and text), so the long texts read left-aligned. */
+    .pl-steps { gap: 28px; }
+    .pl-steps::before { left: 23px; top: 24px; bottom: 24px; }
+    .pl-steps li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 16px; padding: 0; background: none; text-align: left; }
+    .pl-steps__dot { grid-row: 1 / span 3; margin: 0; }
+    .pl-steps .ab-eyebrow { justify-content: flex-start; align-self: end; margin: 4px 0 4px; }
+    .pl-steps .ab-card__text { max-width: none; margin-inline: 0; }
+    /* Long notes after a grid are prose: left-aligned. */
+    .pl-note { text-align: left; }
+    .pl-lead { margin-top: -8px; }
+    /* Testimonial filters: an even two-by-two grid instead of ragged centred rows. */
+    .pl-wall__bar { gap: 14px; }
+    .pl-wall__chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 8px; }
+    .pl-wall__chips button { justify-content: center; min-height: 48px; padding: 8px 10px; border-radius: 24px; line-height: 1.25; text-align: center; }
+    .pl-wall__search { width: 100%; }
+    .pl-wall__search input { font-size: 16px; }
+    .pl-tcard__meta { font-size: 13.5px; }
+    .pl-tcard__quote { padding-left: 14px; }
+    .pl-photo figcaption { font-size: 14px; }
+    .pl-orgs { gap: 8px; }
+    .pl-orgs li { padding: 10px 18px; font-size: 14px; }
+    .pl-callout { text-align: left; }
+    .pl-band .ab-dark__title { font-size: 19px; line-height: 1.45; }
+  }
+}
+/* Large phones and small tablets (600–809px): tiles and related cards two to a row, the poster at a readable size. */
+@media (min-width: 600px) and (max-width: 809.98px) {
+  :where(.css-about) {
+    .pl-grid--2, .pl-grid--3, .pl-grid--4, .pl-rail__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    :is(.pl-grid, .pl-rail__list) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .pl-poster { width: 100%; max-width: 560px; margin-inline: auto; }
+  }
+}

@@ -1,0 +1,34 @@
+.bsc-aviation.bsc-seo .bsc-layout{width:min(100% - 32px,1520px);margin-inline:auto;padding-block:120px 28px;display:grid;grid-template-columns:285px minmax(0,1fr);gap:16px;align-items:start}
+.bsc-aviation.bsc-seo .bsc-layout__main{min-width:0}
+.bsc-aviation.bsc-seo .bsc-layout__main .bsc-section{padding:28px 32px}
+.bsc-aviation.bsc-seo .bsc-layout__main .bsc-wrap{width:100%;margin-inline:0}
+.bsc-aviation.bsc-seo .bsc-side{position:sticky;top:96px}
+.bsc-aviation.bsc-seo .bsc-side__card{padding:20px 18px;border:1px solid #e6e6e6;border-radius:18px;background:#fff;box-shadow:0 12px 32px rgba(24,24,24,.05)}
+.bsc-aviation.bsc-seo .dept-side__eyebrow{margin:0 0 12px;font:700 13px/1.4 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:#b51e20}
+.bsc-aviation.bsc-seo .dept-side__list,.bsc-aviation.bsc-seo .dept-side__sub{list-style:none;margin:0;padding:0}
+.bsc-aviation.bsc-seo .dept-side__list{display:grid;gap:4px}
+.bsc-aviation.bsc-seo .dept-side__dept{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:9px 12px;border:0;border-radius:10px;background:transparent;text-align:left;font:600 15.5px/1.35 var(--f-display);color:#1d1d1d;text-decoration:none;cursor:pointer}
+.bsc-aviation.bsc-seo .dept-side__dept:hover,.bsc-aviation.bsc-seo .dept-side__group.is-open>.dept-side__dept{background:#fff6f5;color:#b51e20}
+.bsc-aviation.bsc-seo .dept-side__chev{width:14px;height:14px;flex:none;transition:transform .2s ease}
+.bsc-aviation.bsc-seo .dept-side__group.is-open .dept-side__chev{transform:rotate(90deg)}
+.bsc-aviation.bsc-seo .dept-side__sub{display:none;margin:4px 0 8px 12px;padding-left:10px;border-left:1px solid #e5e5e5;gap:3px}
+.bsc-aviation.bsc-seo .dept-side__group.is-open>.dept-side__sub{display:grid}
+.bsc-aviation.bsc-seo .dept-side__sub a{display:block;padding:6px 10px;border-radius:8px;font:400 14px/1.4 var(--f-display);color:#4b4b4b;text-decoration:none}
+.bsc-aviation.bsc-seo .dept-side__sub a:hover{background:#f6f6f5;color:#1d1d1d}
+.bsc-aviation.bsc-seo .dept-side__sub a.is-current{background:#171717;color:#fff;font-weight:600}
+.bsc-aviation.bsc-seo .bsc-side-m{display:none;margin:0 0 16px;border:1px solid #e6e6e6;border-radius:14px;background:#fff}
+.bsc-aviation.bsc-seo .bsc-side-m summary{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font:700 13px/1.3 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:#1d1d1d;cursor:pointer;list-style:none}
+.bsc-aviation.bsc-seo .bsc-side-m summary::-webkit-details-marker{display:none}
+.bsc-aviation.bsc-seo .bsc-side-m summary::after{content:"+";font-size:20px;font-weight:400;color:#b51e20}
+.bsc-aviation.bsc-seo .bsc-side-m[open] summary::after{content:"\2212"}
+.bsc-aviation.bsc-seo .bsc-side-m nav{padding:0 14px 14px}
+@media (max-width:980px){
+.bsc-aviation.bsc-seo .bsc-layout{width:min(100% - 32px,920px);grid-template-columns:1fr;gap:0}
+.bsc-aviation.bsc-seo .bsc-side{display:none}
+.bsc-aviation.bsc-seo .bsc-side-m{display:block}
+}
+.bsc-aviation.bsc-seo .bsc-layout__main .bsc-hero{padding:20px 32px 36px;min-height:0}
+.bsc-aviation.bsc-seo .bsc-layout__main .bsc-hero__grid{gap:clamp(28px,3.5vw,56px)}
+@media (max-width:800px){.bsc-aviation.bsc-seo .bsc-layout__main .bsc-hero{padding:16px 18px 28px}}
+.bsc-aviation.bsc-seo .bsc-layout__main .bsc-hero .bsc-wrap{width:100%}
+@media (max-width:980px){.bsc-aviation.bsc-seo .bsc-layout{padding-top:108px}}
