@@ -107,32 +107,30 @@ export function SiteHero() {
             </div>
             <h1 className="hw-title">
               <span className="hw-title__line">
-                <span>BUILD YOUR</span>
+                <span className="aset">ASET IS A ONLY AVIATION COLLEGE</span>
                 <TrendBadge />
               </span>{" "}
-              <span className="hw-title__rest">CAREER WITH INDUSTRY READY EDUCATION</span>
+              <span className="hw-title__rest aset-1">IN TAMIL NADU WITH ITS OWN FLYING TRAINING ORGANISATION (FTO) </span>
             </h1>
             <p className="hw-lede">
               <strong>
-                Choose career-focused courses in Aviation, Fire &amp; Industrial Safety, Logistics &amp; Shipping, Business
-                Analytics and Management at ASET College
+               Explore career-focused programmes in Aviation, Fire & Industrial Safety, Logistics & Shipping, Business Analytics and Management at ASET College
               </strong>
             </p>
             <p className="hw-lede hw-lede--second">
               <strong>
-                Learn through practical training, industry exposure, internships and career-focused education designed to
-                prepare you for the real world.
+               ASET is Tamil Nadu’s only college with its own Flying Training Organisation (FTO), offering students practical aviation exposure and industry-oriented training. 
               </strong>
             </p>
             <div className="hw-btns">
               <Link className="hw-btn hw-btn--solid" href="#programmes">
                 <span className="hw-btn__fill" aria-hidden="true" />
-                <span className="hw-btn__label">Find your program</span>
+                <span className="hw-btn__label">View Our Courses</span>
                 <ArrowIcon />
               </Link>
               <a className="hw-btn hw-btn--outline" href="/brochures/aset-2026.pdf" target="_blank" rel="noopener">
                 <span className="hw-btn__fill" aria-hidden="true" />
-                <span className="hw-btn__label">Brochure</span>
+                <span className="hw-btn__label">Get Brochure</span>
               </a>
             </div>
           </div>
@@ -191,7 +189,7 @@ export function SiteHero() {
           <div className="hw-about__text">
             <h2 className="hw-h2">About ASET</h2>
             <h3 className="hw-about__claim">
-              Recognized as iNDIA’S <mark className="hw-mark hw-mark--red">NO 1 INSTITUTION</mark> FOR INNOVATIVE COURSE
+              Recognized as iNDIA’S <mark className="hw-mark hw-mark--red">NO 1 INSTITUTION</mark> FOR INNOVATIVE COURSES
             </h3>
             <h3 className="hw-about__claim hw-about__claim--award">
               <mark className="hw-mark hw-mark--gold">

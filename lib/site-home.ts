@@ -153,21 +153,20 @@ export const COURSES: SiteCourse[] = [
 // force the same early breaks on smaller screens).
 export const ABOUT_PARAGRAPHS = [
   [
-    "ASET College is a career-focused institution offering industry-aligned undergraduate,",
-    "postgraduate and professional programs in Aviation, Fire & Industrial Safety, Logistics &",
-    "Shipping, Business Analytics, Management and Artificial Intelligence.",
+    "ASET College of Science & Technology is an established, career-focused institution offering undergraduate, postgraduate and professional programmes in Aviation, Fire & Industrial Safety, Shipping & Logistics, Commerce, Management Studies and other professional fields. Its academic approach combines structured education with practical learning and professional skill development.",
+   
   ],
   [
-    "With campuses in Chennai and Coimbatore, ASET focuses on combining academic learning",
-    "with practical exposure, industry interaction, internships and career development.",
+    "ASET is Tamil Nadu’s only college with its own Flying Training Organisation (FTO), located at Thoothukudi, with three ASET-owned aircraft for practical flight training. ASET also serves as a Board Member of the Directorate General of Civil Aviation (DGCA), reflecting its engagement with the aviation sector.",
+    
   ],
   [
-    "Our programs are designed to help students build the knowledge, technical skills and",
-    "professional confidence required to succeed in today's competitive industries.",
+    "With over 13 years of academic experience, ASET supports student development through experienced faculty, industry collaborations, practical exposure and professional skill-building activities across its campuses.",
+    
   ],
   [
-    "ASET College is academically supported by Alagappa University, helping students pursue",
-    "career-oriented higher education with a strong academic foundation.",
+    "ASET College is academically supported by Alagappa University, providing students with a foundation for higher education and career-oriented learning.",
+   
   ],
 ];
 

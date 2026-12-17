@@ -49,3 +49,12 @@ input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [
 @media (max-width: 809.98px) {
   .section { padding-block: 72px; }
 }
+.aset{
+  margin-top:123px !important;
+  font-size:45px !important;
+}
+
+.aset-1{
+  margin-top:100px !important;
+  font-size:45px !important;
+}

@@ -2,38 +2,38 @@ import { site } from "@/lib/site";
 
 const HOME_FAQS: [string, string][] = [
   [
-    "What courses does ASET College offer?",
-    "ASET College offers Pilot training, undergraduate, postgraduate and professional programs in Aviation, Airline & Airport Management, Fire & Industrial Safety, Logistics & Shipping, Business Analytics and CA, CMA, CS, ACCA with B.Com.",
+    "What courses does ASET College of Science & Technology offer?",
+    "ASET College of Science & Technology offers undergraduate, postgraduate and professional programmes in Aviation, Pilot Training, Fire & Industrial Safety, Shipping & Logistics, Commerce, Hotel Management and Management Studies.",
   ],
   [
-    "Which aviation courses are available at ASET College?",
-    "ASET offers programs related to Pilot training, Aviation, Airline & Airport Management at undergraduate and postgraduate levels.",
+    "Which aviation and pilot training courses are available at ASET College?",
+    "ASET offers aviation programmes including B.Sc Aviation, BBA Airline & Airport Management, MBA Airline & Airport Management, Commercial Pilot Licence (CPL) training and DGCA Ground Classes. Students can explore the available programmes, eligibility criteria and admission requirements.",
   ],
   [
-    "Is ASET College a good aviation institute in Chennai and Coimbatore?",
-    "ASET focuses on industry-oriented aviation education, practical exposure and career development for students interested in aviation and airport-related careers.",
+    "Does ASET have its own Flying Training Organisation (FTO) in Tamil Nadu?",
+    "Yes. ASET College of Science & Technology is the only college in Tamil Nadu with its own approved Flying Training Organisation (FTO). Located at Thoothukudi, ASET's flying school provides aspiring pilots with access to dedicated flight training facilities and practical aviation learning.",
   ],
   [
-    "Does ASET offer fire and safety courses in Chennai and Coimbatore?",
-    "Yes. ASET offers programs focused on Fire & Industrial Safety, including undergraduate, postgraduate and professional-level options.",
+    "How many aircraft are available for practical flight training at ASET?",
+    "ASET's Flying Training Organisation (FTO) at Thoothukudi has three aircraft available for practical flight training. These aircraft provide aspiring pilots with opportunities to gain hands-on flight experience as part of their pilot training.",
   ],
-  ["Does ASET offer logistics courses in Chennai and Coimbatore?", "Yes. ASET offers programs in Logistics & Shipping, including BBA and MBA-level programs."],
+  ["What Fire and Industrial Safety courses does ASET College offer?", "ASET offers programmes in Fire & Industrial Safety, including Certificate Courses, Diploma, B.Sc Fire & Industrial Safety Management, PG Diploma, M.Sc Industrial Safety & Hygiene and MBA Environment & Industrial Safety."],
   [
-    "Does ASET offer an MBA in Logistics and Supply Chain Management?",
-    "ASET offers an MBA in Logistics & Shipping, with learning focused on logistics, shipping and supply chain-related areas.",
+    "What Shipping and Logistics courses are available at ASET?",
+    "ASET offers BBA Shipping & Logistics, MBA Shipping & Logistics and Diploma in Shipping & Logistics. These programmes introduce students to shipping operations, logistics management and supply chain concepts.",
   ],
   [
-    "Does ASET offer an MBA in Business Analytics?",
-    "Yes. ASET offers a two-year MBA in Business Analytics focused on analytics, business intelligence, practical projects and industry exposure.",
+    "Does ASET offer MBA programmes in Business Analytics and Logistics?",
+    "Yes. ASET offers MBA programmes in Business Analytics and Shipping & Logistics, along with specialisations in Finance, Marketing, Human Resources, Operations and other management disciplines.",
   ],
-  ["Does ASET College have campuses in Chennai and Coimbatore?", "Yes. ASET has campuses in Chennai and Coimbatore."],
+  ["Where are ASET College campuses located?", "ASET College of Science & Technology has campuses in Chennai and Coimbatore, Tamil Nadu. Its Flying Training Organisation (FTO) and flying school are located at Thoothukudi, providing a dedicated facility for practical flight training."],
   [
     "Is ASET College associated with Alagappa University?",
-    "Yes, ASET is academically approved in association with Alagappa University.",
+    "ASET College's published institutional information identifies its association with Alagappa University. Students can contact the admissions team to confirm the applicable university affiliation and approval details for their selected programme.",
   ],
   [
-    "How can I apply to ASET College?",
-    "Students can contact the admissions team or submit an online admission enquiry to learn about eligibility, course availability, fees and admission procedures.",
+    "How can students apply for admission to ASET College?",
+    "Students can apply through the official ASET College website or contact the admissions team at +91 91594 99973 for information about available courses, eligibility criteria, admission procedures, fees and required documents.",
   ],
 ];
 

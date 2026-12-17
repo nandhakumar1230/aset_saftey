@@ -59,8 +59,8 @@ export default function AboutPage() {
             </ul>
 
             <h3>Industry Exposure &amp; Career Opportunities</h3>
-            <p>At ASET, education goes beyond classrooms. We provide students with industry exposure, internship opportunities, practical training and 100% placement support to help them confidently transition into professional careers.</p>
-            <p>Our students have access to career opportunities across leading organisations, including:</p>
+            <p>ASET College of Science & Technology combines academic learning with practical training and industry exposure. Chennai campus students benefit from monthly industrial visits, expert-led seminars, technical workshops and internship opportunities.</p>
+            <p>The institution facilitates 100% internship opportunities and provides 100% placement assistance, supported by final-year placement drives and professional development activities. Its industry collaborations include an MoU with the Airports Authority of India (AAI) for internship and industry exposure, and a student exchange MoU with NITTTR for academic development.</p>
             <div className="ab-why-industries">
               {o.why.opportunities.map((industry) => (
                 <div key={industry.title}>
@@ -139,7 +139,7 @@ export default function AboutPage() {
 
       <section className="ab-section" aria-labelledby="choose-title">
         <div className="ab-wrap">
-          <Head title="Why Students Choose ASET" id="choose-title" eyebrow="Why ASET" />
+          <Head title="Why Students Choose ASET College of Science & Technology" id="choose-title" eyebrow="Why ASET" />
           <Cards cards={o.whyChoose} />
         </div>
       </section>

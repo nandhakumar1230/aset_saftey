@@ -9,9 +9,9 @@ export const meta = {
 };
 
 export const hero = {
-  eyebrow: ["13 years of excellence", "Chennai & Coimbatore"],
-  title: ["Skill-Based Education for Careers in", "Aviation, Pilot Training, Fire & Safety,", "Logistics and Business"],
-  lede: "ASET College of Science & Technology is a career-focused institution in Chennai and Coimbatore, approved by Alagappa University, with programmes in aviation, industrial safety, shipping and logistics, commerce, hotel management and management studies, and our own flying school at Thoothukudi.",
+  eyebrow: ["13+ YEARS OF ACADEMIC EXPERIENCE", "Chennai & Coimbatore"],
+  title: ["ASET IS TAMIL NADU’S ONLY AVIATION COLLEGE WITH ITS OWN FLYING TRAINING ORGANISATION (FTO)"],
+  lede: "ASET College of Science & Technology, with campuses in Chennai, offers programmes in Aviation, Pilot Training, Fire & Industrial Safety, Shipping & Logistics, Commerce and Management Studies. ASET is the only college in Tamil Nadu with its own Flying Training Organisation (FTO), featuring three aircraft for practical flight training at its Thoothukudi flying school.",
   primary: { label: "Apply Now", href: "#counselling" },
   secondary: { label: "Explore Courses", href: "#careers" },
 };
@@ -21,44 +21,47 @@ export const stats: Stat[] = [
   { value: "5000", suffix: "+", label: "Alumni in India and abroad" },
   { value: "99", suffix: "%", label: "Placement records" },
   { value: "200", suffix: "+", label: "MoUs and tie-ups" },
+  { value: "200", suffix: "Lacs", label: "Highest Package " },
 ];
 
 export const why = {
-  title: "Why ASET College is One of South India’s Top Institutions",
+  title: "Why Choose ASET College of Science & Technology – Chennai?",
   paras: [
-    "ASET College of Science & Technology is one of Tamil Nadu’s leading institutions for non-conventional and professional education, approved by Alagappa University (AU/DCP/799/897). With over 13 years of academic excellence, ASET is committed to delivering quality education, industry-relevant training and career-focused learning that prepares students for real-world success.",
-    "Our academic journey combines strong educational foundations with practical learning, industry-standard training and professional development. ASET offers specialised programmes in Aviation, Logistics & Shipping, Industrial Safety, and CA/CMA/CS/ACCA integrated with B.Com Studies, catering to the evolving demands of the global employment market.",
+    "ASET College of Science & Technology is an established educational institution with its Chennai campus located at Kuthambakkam, Tamil Nadu. The institution offers academic programmes across professional fields, including Aviation, Fire & Industrial Safety, Shipping & Logistics, Commerce, Management Studies and Hospitality. Its academic approach focuses on building subject knowledge, practical understanding and professional competencies through structured learning and student development initiatives. The institution approved by Alagappa University (AU/DCP/799/897) .",
+    "At ASET, academic learning is supported by practical exposure, industry interaction and professional development activities. Students have opportunities to participate in industrial visits, technical workshops, expert-led seminars and internship-related activities. Aviation education is further supported by the institution's dedicated approved Flying Training Organisation (FTO) at Thoothukudi, which has three aircraft available for practical flight training. Through these academic and practical learning initiatives, ASET aims to prepare students with the knowledge and skills relevant to their chosen professional fields.",
   ],
   recognition: [
-    "13+ Years of academic excellence",
-    "5,000+ Alumni across industries",
-    "100+ University Gold Medalists and Rank Holders",
-    "Programmes supported by 200+ MoUs and industry associations",
-    "Recognised qualifications through Alagappa University",
-    "Alagappa University accredited with A++ Grade by NAAC",
+    "13+ Years of academic experience in professional and higher education",
+    "5,000+ Alumni across India and international destinations.",
+    "100+ University Rank Holders across various academic disciplines.",
+    "200+ MoUs and Tie-ups with academic institutions and industry organisations.",
+    "Alagappa University Recognition under reference number AU/DCP/799/897.",
+    "QS I-GAUGE Accreditation recognising ASET College's institutional quality initiatives.",
+     "NAAC A++ Grade: Alagappa University is accredited with an A++ grade by NAAC.",
   ],
   opportunities: [
-    { title: "Aviation & Airlines", names: "Emirates | Qatar Airways | Singapore Airlines | Air India | IndiGo | Lufthansa" },
-    { title: "Logistics & Supply Chain", names: "DHL | Blue Dart | Flipkart | Air Cargo AAI | NTC" },
-    { title: "Corporate & Other Industries", names: "Zoho | SPR City | Casa Grande | Coca-Cola" },
+    { title: "Aviation & Airlines", names: "Emirates | Qatar Airways | Singapore Airlines | Air India | IndiGo | Lufthansa | SpiceJet | Gulf Air" },
+    { title: "Logistics & Supply Chain", names: "DHL | Blue Dart | Flipkart | Maersk | CMA CGM | DP World | Hyundai Glovis | Air Cargo AAI | NTC" },
+    { title: "Corporate & Other Industries", names: "Zoho | Tata | Amazon | Voltech | SPR City | Casa Grande | Coca-Cola" },
   ],
   differences: [
-    "**100% Placement Support** – Dedicated career guidance and placement assistance.",
-    "**Internship Opportunities** – Industry exposure and practical workplace experience.",
-    "**Dedicated Flying School** – Specialised aviation training through our dedicated flying school at Thoothukudi.",
-    "**Quality Education** – Strong academic foundations and professional qualifications.",
-    "**Practical Learning** – Hands-on experience beyond conventional classroom teaching.",
-    "**Industry-Standard Training** – Curriculum and training aligned with industry expectations.",
-    "**Real-World Readiness** – Building professional skills, confidence and employability.",
+    "**Dedicated Approved FTO** – ASET's own Flying Training Organisation at Thoothukudi.",
+    "**Three Aircraft for Flight Training** – Dedicated aircraft for practical pilot training.",
+    "**Free In-Flight Training** – Available to eligible aviation students.",
+    "**CPL Training Facilit** – Commercial Pilot Licence training through M.R. ASET Aviation Pvt. Ltd.",
+   
+    "**Professional Language Training** – Corporate English, spoken Hindi and German classes.",
+     "**Practical Learning Facilities** – Well-equipped laboratories, specialised equipment and industry-relevant learning resources that support practical training across academic departments.",
+    "**Industry-Oriented Academic Programmes** – Professional courses designed to develop specialised knowledge and practical competencies.",
   ],
   closing: [
-    "With a strong academic foundation, extensive industry connections and a growing alumni network, ASET continues to empower students to pursue rewarding careers in India and abroad.",
-    "From aviation and logistics to industrial safety and professional commerce qualifications, ASET is where education meets industry, and ambition becomes achievement.",
+    "At ASET College of Science & Technology, we believe education should open pathways to knowledge, personal growth and professional opportunities. Our commitment extends beyond academic qualifications to nurturing responsible, capable and confident individuals prepared to contribute to their chosen fields.",
+    "With a focus on continuous development and student potential, ASET strives to create meaningful educational experiences that support every student's journey towards a fulfilling future.",
     "ASET College of Science & Technology – Learn. Lead. Succeed.",
-    "As a leading **fire and safety institute in Chennai and Coimbatore**, and a trusted choice for Logistics & Shipping, Industrial safety, CA/CMA/CS/ACCA + B.Com and MBA programs, ASET welcomes students from Chennai, Coimbatore, Pondicherry and across Tamil Nadu.",
+   
   ],
   vision:
-    "To establish a Centre of Excellence that meets global standards in education and innovation, and to empower students through quality education, helping them realise their fullest potential.",
+    "To establish a Centre of Excellence that upholds global standards in education and innovation, while empowering students through quality education to realise their full potential.",
 };
 
 export type Leader = {
@@ -146,58 +149,45 @@ export const careerPaths: (Omit<CareerPath, "href"> & { dept: string })[] = [
     n: "01",
     name: "Aviation & Pilot Training",
     dept: "Aviation",
-    text: "ASET is a leading **aviation institute in Chennai** and Coimbatore. Our **aviation management courses in Chennai and Coimbatore** combine classroom learning with an official MoU with the Airport Authority of India for internships, in-flight training, and visits to Chennai International Airport, ISRO and Air Traffic Control. Whether you are comparing **aviation course colleges in Chennai and Coimbatore** or **aviation course colleges in Coimbatore**, you will find a programme for every goal, including an **MBA in aviation management** and a full pilot pathway with our own flying school (MR ASET AVIATION) at Thoothukudi (see the Pilot Training section). Graduates are placed with airlines such as SpiceJet, IndiGo and Akasa Air.",
+    text: "ASET College of Science & Technology offers Aviation and Pilot Training programmes at its Chennai campus, combining academic education with industry exposure and practical aviation training. The programmes include B.Sc. Aviation, BBA Airline & Airport Management, MBA Airline & Airport Management, Commercial Pilot Licence (CPL) training and DGCA Ground Classes.The department's industry engagement includes an MoU with the Airports Authority of India (AAI), providing opportunities for internships and practical exposure. Students also benefit from aviation-related visits and learning activities involving Chennai International Airport, ISRO and Air Traffic Control.For aspiring pilots, ASET provides a connected training pathway through its dedicated approved Flying Training Organisation (FTO), M.R. ASET Aviation Pvt. Ltd., at Thoothukudi. The facility has three aircraft for practical flight training, supporting eligible students in their pilot-training journey.",
     programmes: ["B.Sc Aviation", "BBA Airline & Airport Management", "MBA Airline & Airport Management", "Commercial Pilot License (CPL)", "DGCA Ground Classes"],
   },
   {
     n: "02",
     name: "Industrial Safety",
     dept: "Fire & Industrial Safety",
-    text: "Looking for a **fire and safety course in Chennai and Coimbatore**? ASET offers a complete pathway of **fire and safety courses** in Chennai and Coimbatore, from certificate to postgraduate level, with industrial visits, workshops and seminars. Our **fire and safety course in Chennai and Coimbatore with placement** support prepares freshers for safety roles in construction, manufacturing, oil & gas, shipping and aviation. Short international certifications and Lead Auditor courses run for 15 days to one week.",
+    text: "ASET College of Science & Technology offers Fire & Industrial Safety programmes at its Chennai campus, including Certificate and Diploma courses, B.Sc. Fire & Industrial Safety Management, Lateral Entry, PG Diploma, M.Sc. Industrial Safety & Hygiene and MBA Environment & Industrial Safety.The programmes combine academic learning with industrial visits, workshops and seminars. Students can also pursue professional certifications such as NEBOSH, HABC, AOSH, IOSH and Lead Auditor courses.These qualifications provide learning pathways towards careers in workplace safety, occupational health and industrial risk management across various sectors.",
     programmes: ["Certificate", "Diploma in Fire & Industrial Safety", "B.Sc Fire & Industrial Safety Management (and Lateral Entry)", "PG Diploma", "M.Sc Industrial Safety & Hygiene", "MBA Environment & Industrial Safety"],
   },
   {
     n: "03",
     name: "Shipping & Logistics",
     dept: "Logistics & Shipping",
-    text: "Global supply chains need trained professionals. As a **logistics college in Chennai and Coimbatore**, ASET offers **BBA Shipping & Logistics** and **MBA Shipping & Logistics** programmes backed by tie-ups with the Logistics Sector Skill Council and recruiters such as DHL, Flipkart and Maersk.",
+    text: "Global supply chains require skilled professionals. ASET College of Science & Technology offers BBA, MBA and Diploma programmes in Shipping & Logistics at its Chennai campus, supported by industry-oriented learning and collaborations with the Logistics Sector Skill Council. For the past six years, ASET students in Shipping & Logistics have secured university-level gold medals at Alagappa University, reflecting their academic achievements. Students also gain exposure to career opportunities with organisations such as DHL, Flipkart and Maersk.",
     programmes: ["BBA Shipping & Logistics", "MBA Shipping & Logistics", "Diploma in Shipping & Logistics", "Professional Diploma in Logistics / Aviation Management"],
   },
   {
     n: "04",
     name: "Management Studies",
     dept: "Management Studies",
-    text: "Our management programmes are built around real projects and corporate exposure. The **MBA in Business Analytics** is supported by collaborations with SAS and KPMG, and our MBA specialisations cover HR, Marketing, Systems, Operations, Finance, Logistics & Shipping and Data Analytics.",
+    text: "ASET College of Science & Technology offers MBA specialisations in Human Resource Management, Marketing, Systems, Operations, Finance, Logistics & Shipping and Data Analytics, along with MBA Business Analytics and B.Com in Banking, Financial Services and Insurance (BFSI). The programmes focus on developing managerial, analytical and business skills through industry-oriented learning. The MBA in Business Analytics is supported by collaborations with SAS and KPMG, providing students with opportunities to build knowledge relevant to today's business environment.",
     programmes: ["MBA (HR, Marketing, Systems, Operations, Finance, L&S, DA)", "MBA Business Analytics", "B.Com in BFSI"],
   },
   {
     n: "05",
     name: "ASET School of Commerce",
     dept: "School of Commerce",
-    text: "Study your degree and a professional qualification together. ASET School of Commerce offers **CA / CMA / CS / ACCA + B.Com**, so students build accounting, finance and compliance skills with no extra courses needed to start a professional career.",
+    text: "ASET School of Commerce offers integrated CA, CMA, CS and ACCA programmes alongside B.Com, enabling students to pursue an undergraduate degree while preparing for a recognised professional qualification. The programmes focus on developing knowledge in accounting, finance, taxation, auditing and corporate practices, helping students build a strong academic foundation for careers in commerce and finance.",
     programmes: ["CA + B.Com", "CMA + B.Com", "CS + B.Com", "ACCA + B.Com"],
   },
-  {
-    n: "06",
-    name: "Hotel Management",
-    dept: "Hotel Management",
-    // ⚑ in the wireframe (career packages).
-    text: "Catering & Hotel Administration joins the ASET family. Turn people skills into a global career in star hotels, resorts, restaurants, tourism, cruise lines, airline catering and events. Students train hands-on in a training kitchen, front office lab, training bar, training restaurant, bakery & confectionery, housekeeping lab and training guest room, supported by internships, language and soft skills training, industrial visits, and grooming and professional development kits. Top recruiting hotel and cruise brands include Marriott, Taj, Sheraton, Fairmont, Royal Caribbean, MSC and Costa, with career packages ranging from ₹2.64 LPA to ₹20 LPA.",
-    programmes: [
-      "B.Sc Catering & Hotel Administration (3 years, 12th Std)",
-      "B.Sc Catering & Hotel Administration, Lateral Entry (2 years, DOTE 3-year Diploma)",
-      "MBA Hospitality Management (2 years, any UG degree)",
-      "Craft Course in Baking & Cake Art (3 months, 10th Std)",
-      "Professional Diploma in Aviation & Hospitality Management (6 months, 10th Std)",
-    ],
-  },
+
 ];
 
 export const pilot = {
   title: "Pilot Training with ASET Flying School, Thoothukudi",
   eyebrow: "Your pathway from student to pilot",
-  heading: "Study theory in Chennai and Coimbatore. Train to fly in Thoothukudi.",
-  text: "ASET runs its own flying school at Thoothukudi, so aspiring pilots can complete their theory papers at our Chennai and Coimbatore campuses and take their flight training at our flying school, all within one institution.",
+  heading: "Study Aviation Theory in Chennai. Train to Fly in Thoothukudi.",
+  text: "ASET College of Science & Technology combines pilot theory classes at its Chennai campus with practical flight training at M.R. ASET Aviation Pvt. Ltd., Thoothukudi. Its approved Flying Training Organisation (FTO), equipped with three aircraft, provides aspiring pilots with a dedicated training pathway towards a Commercial Pilot Licence (CPL).",
   steps: [
     { n: "01", title: "Theory in Chennai", text: "DGCA ground classes, RTR exam and DGCA exam preparation at the Chennai campus. 6 months. Eligibility: PCM in HSC." },
     { n: "02", title: "Fly in Thoothukudi", text: "Hands-on flight training at ASET Flying School, with pilot pathway modules for CPL, PPL, ATPL and Radio Telephony. CPL programme: 18 months. Eligibility: PCM in HSC." },
@@ -206,24 +196,24 @@ export const pilot = {
   ],
   degree: {
     eyebrow: "Prefer a degree first? B.Sc Aviation at ASET",
-    text: "Students who pursue **B.Sc Aviation** visit our flying school at Thoothukudi for **industrial visits and hands-on aircraft maintenance** training. They also benefit from international student exchange programmes to Malaysia, Singapore, Dubai and Thailand.",
+    text: "Students pursuing B.Sc. Aviation at ASET's Chennai campus gain practical exposure through visits to the Thoothukudi Flying School, including industrial visits and hands-on aircraft maintenance training. Students can also benefit from international student exchange opportunities involving Malaysia, Singapore, Dubai and Thailand.",
   },
   bullets: [
-    "**One institution, end to end:** theory, flying practice and career support, with no need to hunt for separate schools.",
-    "**Open to you:** the pilot pathway and B.Sc Aviation are available to students from Chennai, Coimbatore and across Tamil Nadu, with hostel and transport facilities.",
+    "**Practical Aviation Exposure:** Opportunities to experience flying school facilities and aircraft maintenance activities at Thoothukudi.",
+    "**International Learning:** Student exchange opportunities that broaden academic and cultural perspectives.",
   ],
 };
 
 export const whyChoose: Card[] = [
-  { title: "First of Its Kind", text: "South India’s first institute offering a recognised Non-Conventional Programme." },
-  { title: "Industry Mentors", text: "Expert mentors from industry and academia guide projects and career choices." },
-  { title: "Hands-On Learning", text: "Industrial visits, workshops, seminars and internships turn theory into practical skill." },
-  { title: "Placement Support", text: "Continuous career support, with 99% placement records and recruiters across aviation, logistics, e-commerce and manufacturing." },
-  { title: "Global Exposure", text: "Collaborations with universities in Malaysia, Thailand, Indonesia and London, plus student exchange programmes." },
-  { title: "Proven Academics", text: "100+ rank holders in the last 10 years and university gold medals since our early batches." },
-  { title: "Campus & Facilities", text: "A multi-cultural, green campus with modern classrooms, hostel and transport facilities." },
-  { title: "Easy Education Loans", text: "Support with education loans so finances do not stand between you and your career." },
-  { title: "5000+ Alumni Network", text: "Graduates working across India and abroad, supporting the next generation of ASET students." },
+  { title: "Industry-Relevant Education", text: "Academic programmes designed to connect subject knowledge with professional requirements across different industries. " },
+  { title: "Industry Interaction", text: "Monthly industrial visits, expert-led seminars and technical workshops that introduce students to workplace practices. " },
+  { title: " Practical Learning Facilities", text: "Department-specific laboratories and facilities for hands-on learning. " },
+  { title: " Internship Opportunities", text: "Internship facilitation and industry exposure to help students gain practical experience during their studies." },
+  { title: "Dedicated Placement Assistance", text: "Career guidance, placement preparation and final-year placement drives." },
+  { title: "Academic Achievements", text: "Over 100 university rank holders and gold medallists, reflecting students' academic achievements across programmes. " },
+  { title: "International Exposure", text: "Academic collaborations and student exchange opportunities across countries. " },
+  { title: "Student Development", text: "Bridge courses, language training, outbound activities and student programmes." },
+  { title: "Established Alumni Network", text: "A network of over 5,000 alumni working across different industries in India and abroad. " },
 ];
 
 export const partnerships: Card[] = [
