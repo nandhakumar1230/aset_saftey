@@ -191,7 +191,7 @@ const fromDatabase = cache(async (): Promise<ArticleCard[] | null> => {
     const cards = await cachedCards();
     return cards.length ? cards : null;
   } catch (e) {
-    console.error("[blog] MySQL read failed, using posts.json:", e instanceof Error ? e.message : e);
+    console.warn("[blog] MySQL read failed, using posts.json:", e instanceof Error ? e.message : e);
     return null;
   }
 });
@@ -208,7 +208,7 @@ export const getArticle = cache(async (slug: string): Promise<Article | null> =>
     try {
       return await cachedArticle(slug);
     } catch (e) {
-      console.error("[blog] MySQL read failed, using posts.json:", e instanceof Error ? e.message : e);
+      console.warn("[blog] MySQL read failed, using posts.json:", e instanceof Error ? e.message : e);
     }
   }
   const p = legacyPosts.find((x) => x.slug === slug);

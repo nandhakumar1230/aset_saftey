@@ -16,6 +16,7 @@ import { ALUMNI } from "@/lib/placement/testimonials";
 import * as admission from "@/lib/site-pages/admission";
 import * as contact from "@/lib/site-pages/contact";
 import * as privacy from "@/lib/site-pages/privacy";
+import * as rankHolders from "@/lib/site-pages/rank-holders";
 import * as student from "@/lib/site-pages/student";
 import { FAQS } from "@/lib/site-home";
 
@@ -67,6 +68,7 @@ export function buildSearchIndex(posts: ArticleCard[]): SearchEntry[] {
     { title: "Mode of Fee Payment", url: "/admission/fee-payment", snippet: admission.fee.meta.description, data: admission.fee },
     { title: "Apply Online", url: "/admission/apply", snippet: admission.apply.meta.description, data: admission.apply },
     { title: "Student Events", url: "/student/events", snippet: student.events.meta.description, data: student.events },
+    { title: "University Rank Holders", url: "/student/university-rank-holders", snippet: rankHolders.meta.description, data: rankHolders },
     { title: "Alumni", url: "/student/alumni", snippet: student.alumni.meta.description, data: student.alumni },
     { title: "News & Events", url: "/student/news", snippet: "International partnerships, summits and milestones from ASET College.", data: news },
     { title: "Blog", url: "/blog", snippet: "Career guides, industry trends and campus stories from ASET College.", data: [] },

@@ -342,6 +342,39 @@
   .fm-done__tick svg { width: 34px; height: 34px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; animation: fmTick 0.6s var(--ease) 0.2s both; }
   .fm-done__title { font-family: var(--ab-serif); font-weight: 500; font-size: 32px; line-height: 1.2; outline: 0; }
   .fm-done__text { max-width: 52ch; margin: 12px auto 26px; font-size: 16px; line-height: 1.65; color: var(--ab-text); }
+
+  /* ---------- University Rank Holders ---------- */
+  .rk-posters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+  .rk-poster { display: flex; min-width: 0; }
+  .rk-poster__trigger { display: flex; flex-direction: column; width: 100%; padding: 0; border: 0; border-top: 3px solid var(--red); border-radius: 0 0 4px 4px; background: #fff; text-align: left; cursor: pointer; box-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.3); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); overflow: hidden; }
+  .rk-poster__trigger:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -26px rgba(0, 0, 0, 0.38); }
+  .rk-poster__trigger:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .rk-poster__img { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; background: #f3f1ee; overflow: hidden; }
+  .rk-poster__img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
+  .rk-poster__trigger:hover .rk-poster__img img { transform: scale(1.03); }
+  .rk-poster__zoom { position: absolute; right: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(17, 24, 39, 0.84); font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; opacity: 0; transform: translateY(4px); transition: opacity 0.25s, transform 0.25s; }
+  .rk-poster__trigger:hover .rk-poster__zoom, .rk-poster__trigger:focus-visible .rk-poster__zoom { opacity: 1; transform: none; }
+  .rk-poster__body { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 18px 18px 20px; }
+  .rk-poster__kicker { font-weight: 600; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red-600); }
+  .rk-poster__name { font-family: var(--ab-serif); font-weight: 500; font-size: 22px; line-height: 1.2; color: var(--ab-ink); }
+  .rk-poster__prog { flex: 1; font-size: 14px; line-height: 1.5; color: var(--ab-text); }
+  .rk-poster__medal { display: inline-flex; align-items: center; align-self: flex-start; gap: 6px; margin-top: 6px; padding: 4px 10px; border: 1px solid rgba(180, 130, 15, 0.28); border-radius: 999px; background: #fdf6e3; font-weight: 600; font-size: 12px; color: #8a5a00; }
+  .rk-box { z-index: 500; }
+  .rk-box figcaption { flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+
+  .rk-tabs { margin-bottom: 32px; }
+  .rk-tabs button { cursor: pointer; }
+  .rk-batches { display: grid; gap: 28px; }
+  .rk-batch { width: 100%; padding: 0; border-top: 3px solid var(--red); background: var(--ab-card); box-shadow: 0 18px 42px -34px rgba(0, 0, 0, 0.35); overflow: hidden; }
+  .rk-batch__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 28px 18px; border-bottom: 1px solid var(--ab-line); background: #fff; text-align: left; }
+  .rk-batch__eyebrow { font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red-600); }
+  .rk-batch__title { margin-top: 4px; font-family: var(--ab-serif); font-weight: 500; font-size: 23px; line-height: 1.25; color: var(--ab-ink); }
+  .rk-batch__badge { display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px; background: rgba(215, 25, 32, 0.08); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red-600); }
+  .rk-table-wrap { padding: 4px 28px 14px; background: #fff; }
+  .rk-batch tbody th.ab-staff__name { font-weight: 500; font-size: 18px; letter-spacing: 0.02em; text-transform: none; color: var(--ab-ink); }
+  .rk-sno { width: 4.5em; font-family: var(--ab-serif); font-size: 16px; color: var(--red-600); font-variant-numeric: tabular-nums; }
+  .rk-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 1px solid rgba(180, 130, 15, 0.28); border-radius: 999px; background: #fdf6e3; font-weight: 600; font-size: 12.5px; letter-spacing: 0.02em; text-transform: none; color: #8a5a00; }
+  .rk-course { font-weight: 600; font-size: 14px; letter-spacing: 0.06em; color: var(--ab-ink); }
 }
 
 /* JavaScript on: one step at a time, the JS buttons; off: every step, the native submit, no copy buttons. */
@@ -371,6 +404,7 @@
     .sp-legal { grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
     .sp-pay { grid-template-columns: 1fr; }
     .sp-upi img { max-width: 260px; }
+    .rk-posters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 }
 @media (max-width: 1023.98px) {
@@ -445,6 +479,13 @@
     .fm-nav .ab-btn { width: 100%; }
     .fm-nav .ab-btn--line:first-child:not(:last-child) { margin-right: 0; }
     .fm-done__title { font-size: 26px; }
+    .rk-posters { grid-template-columns: 1fr; gap: 18px; }
+    .rk-batch__head { padding: 18px 18px 14px; }
+    .rk-batch__title { font-size: 20px; }
+    .rk-table-wrap { padding: 4px 18px 10px; }
+    .rk-batch tr { grid-template-columns: 2.5em minmax(0, 1fr); gap: 4px 10px; padding: 14px 0; }
+    .rk-batch .rk-sno { grid-row: 1 / span 3; width: auto; }
+    .rk-batch td:not(.rk-sno) { grid-column: 2; }
   }
 }
 

@@ -87,8 +87,75 @@ export function splitLead(post: { blocks: Block[] }) {
   return { image, dek, body };
 }
 
-/** Table of contents: the body's h2 and h3. */
-export const toc = (blocks: Block[]) => blocks.filter((b): b is Extract<Block, { t: "h2" | "h3" }> => b.t === "h2" || b.t === "h3");
+type HeadingBlock = Extract<Block, { t: "h2" | "h3" }>;
+
+export type FaqItem = { id: string; q: string; blocks: Block[] };
+
+export type BodySegment =
+  | { kind: "block"; block: Block }
+  | { kind: "faq"; id: string; titleHtml: string; items: FaqItem[] };
+
+/** Table of contents: the body's h2 and non-FAQ h3 headings. */
+export const toc = (blocks: Block[]): HeadingBlock[] => {
+  const out: HeadingBlock[] = [];
+  for (const seg of segmentBody(blocks)) {
+    if (seg.kind === "faq") {
+      out.push({ t: "h2", id: seg.id, html: seg.titleHtml });
+    } else if (seg.block.t === "h2" || seg.block.t === "h3") {
+      out.push(seg.block);
+    }
+  }
+  return out;
+};
+
+const isFaqTitle = (html: string) => /^frequently asked questions\b/i.test(stripTags(html).trim());
+
+/** Groups an FAQ `h2` ("Frequently Asked Questions...") and its `h3` Q&A items into an accordion segment. */
+export function segmentBody(blocks: Block[]): BodySegment[] {
+  const segments: BodySegment[] = [];
+  for (let i = 0; i < blocks.length; ) {
+    const b = blocks[i];
+    if (b.t !== "h2" || !isFaqTitle(b.html)) {
+      segments.push({ kind: "block", block: b });
+      i++;
+      continue;
+    }
+
+    // Collect blocks up to the next top-level section heading.
+    let end = i + 1;
+    while (end < blocks.length && blocks[end].t !== "h2") end++;
+
+    const section = blocks.slice(i + 1, end);
+    const items: FaqItem[] = [];
+    const lead: Block[] = [];
+    let current: FaqItem | null = null;
+
+    for (const child of section) {
+      if (child.t === "h3") {
+        current = {
+          id: child.id,
+          q: stripTags(child.html).trim().replace(/^\d+\.\s*/, ""),
+          blocks: [],
+        };
+        items.push(current);
+      } else if (current) {
+        current.blocks.push(child);
+      } else {
+        lead.push(child);
+      }
+    }
+
+    if (items.length === 0) {
+      segments.push({ kind: "block", block: b });
+      for (const child of section) segments.push({ kind: "block", block: child });
+    } else {
+      for (const child of lead) segments.push({ kind: "block", block: child });
+      segments.push({ kind: "faq", id: b.id, titleHtml: b.html, items });
+    }
+    i = end;
+  }
+  return segments;
+}
 
 export const stripTags = (html: string) =>
   html
