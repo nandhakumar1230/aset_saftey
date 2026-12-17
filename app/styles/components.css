@@ -212,6 +212,9 @@ a:hover > .roll::after, a:focus-visible > .roll::after { transform: translateY(-
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 40px -6px rgba(215, 25, 32, 0.11);
   -webkit-backdrop-filter: blur(48px); backdrop-filter: blur(48px);
 }
+.footer-card--with-location {
+  grid-template-columns: minmax(0, 1fr) 165px 245px 165px 130px;
+}
 .footer-logo { display: flex; align-items: center; height: 57px; }
 .footer-brand { display: block; }
 .footer-logo img { width: 166px; height: 57px; object-fit: contain; }
@@ -257,10 +260,11 @@ a:hover > .roll::after, a:focus-visible > .roll::after { transform: translateY(-
   .site-footer [data-fa] { opacity: 1; transform: none; transition: none; }
 }
 
-/* Tablet: the brand across the top, then all three link columns; the copyright row stays inside the card. */
+/* Tablet: the brand across the top, then link columns; the copyright row stays inside the card. */
 @media (min-width: 810px) and (max-width: 1199.98px) {
   .site-footer { padding: 60px 35px 50px; }
   .footer-card { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; padding: 56px 48px 36px; }
+  .footer-card--with-location { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; }
   .footer-brand p { max-width: 520px; }
   .footer-credit svg { width: 14px; height: 14px; }
@@ -277,6 +281,7 @@ a:hover > .roll::after, a:focus-visible > .roll::after { transform: translateY(-
   .footer-col a { font-size: 14px; line-height: 19px; }
   .footer-col--connect { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; row-gap: 14px; }
   .footer-col--connect .footer-col__title { grid-column: 1 / -1; }
+  .footer-col--location { grid-column: 1 / -1; }
   .footer-rule { margin: 0 -8px; }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 9px; margin-top: -16px; padding-bottom: 8px; font-size: 11px; line-height: 14px; letter-spacing: 0.6px; }
   .footer-credit { margin-left: -2px; gap: 7px; font-size: 11px; line-height: 13.2px; letter-spacing: 0.66px; }

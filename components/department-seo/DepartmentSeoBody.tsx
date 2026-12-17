@@ -196,7 +196,8 @@ export function DepartmentSeoBody({ html }: { html: string }) {
           .then((result) => {
             if (!result.ok || !result.body || !result.body.ok) throw new Error((result.body && result.body.message) || "We couldn't save your request. Please try again.");
             const text = `Hello ASET admissions, I would like free counselling.\nName: ${payload.name}\nMobile: ${payload.mobile}\nCourse: ${payload.course}\nCampus: ${payload.campus}`;
-            form.innerHTML = `<div class="lp-form__thanks" role="status"><h2 class="lp-form__title">Thank you!</h2><p class="lp-form__sub">Our admissions team will call you back within one working day.</p><a class="lp-form__wa" href="https://wa.me/919159499973?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Send these details on WhatsApp</a></div>`;
+            const waNumber = payload.campus === "Coimbatore" ? "919159499975" : "919159499973";
+            form.innerHTML = `<div class="lp-form__thanks" role="status"><h2 class="lp-form__title">Thank you!</h2><p class="lp-form__sub">Our admissions team will call you back within one working day.</p><a class="lp-form__wa" href="https://wa.me/${waNumber}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Send these details on WhatsApp</a></div>`;
           })
           .catch((err: Error) => {
             showError(err.message || "We couldn't save your request. Please try again.");

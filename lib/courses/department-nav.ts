@@ -63,3 +63,30 @@ export const DEPARTMENT_NAV: DepartmentNavItem[] = [
   },
   { label: "Hotel Management", href: "/hotel-management" },
 ];
+
+const HOTEL_MANAGEMENT_COIMBATORE_ITEMS: DepartmentNavLink[] = [
+  { label: "B.Sc. Catering & Hotel Administration", href: "/bsc-catering-hotel-administration-coimbatore" },
+  {
+    label: "B.Sc. Catering & Hotel Administration (Lateral Entry)",
+    href: "/bsc-catering-hotel-administration-lateral-entry-coimbatore",
+  },
+  { label: "MBA Hospitality Management", href: "/mba-hospitality-management-coimbatore" },
+  {
+    label: "Professional Diploma in Aviation & Hospitality Management",
+    href: "/professional-diploma-aviation-hospitality-management-coimbatore",
+  },
+];
+
+/** Coimbatore-specific department navigation, including Hotel Management submenus only for Coimbatore. */
+export const COIMBATORE_DEPARTMENT_NAV: DepartmentNavItem[] = DEPARTMENT_NAV.map((dept) => {
+  if (dept.href === "/hotel-management") {
+    return { ...dept, items: HOTEL_MANAGEMENT_COIMBATORE_ITEMS };
+  }
+  return {
+    ...dept,
+    items: dept.items?.map((item) => ({
+      ...item,
+      href: item.href.replace(/-chennai$/, "-coimbatore"),
+    })),
+  };
+});

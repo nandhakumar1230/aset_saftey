@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
 import { ABOUT, ADMISSION, DEPARTMENTS, PLACEMENT, STUDENT } from "@/lib/courses";
-import { DEPARTMENT_NAV } from "@/lib/courses/department-nav";
+import { COIMBATORE_DEPARTMENT_NAV, DEPARTMENT_NAV } from "@/lib/courses/department-nav";
 import { site } from "@/lib/site";
 
 // About, Admission, Departments, Student and Placement open menus (the last three after asetsafety.ac.in's
@@ -91,6 +91,7 @@ export function Header() {
     close();
   };
   const onCourse = COURSE_PATHS.has(pathname);
+  const departmentNav = pathname?.endsWith("-coimbatore") ? COIMBATORE_DEPARTMENT_NAV : DEPARTMENT_NAV;
   const nav = NAV(onCourse);
 
   return (
@@ -121,7 +122,7 @@ export function Header() {
                 )}
                 {item.label === "Departments" ? (
                   <div className="nav-drop has-submenus">
-                    {DEPARTMENT_NAV.map((dept) =>
+                    {departmentNav.map((dept) =>
                       dept.items ? (
                         <div className="nav-sub" key={dept.href}>
                           <Link className="nav-sub__link" href={dept.href} prefetch={false} onClick={choose(item.label)}>

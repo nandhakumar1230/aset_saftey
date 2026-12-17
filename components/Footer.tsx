@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FooterMotion } from "./FooterMotion";
 import { DEPARTMENTS, JOURNAL } from "@/lib/courses";
 import { site } from "@/lib/site";
@@ -21,8 +24,12 @@ const CONNECT = [
   { label: "YouTube", href: site.social.youtube },
   { label: site.email, href: `mailto:${site.email}` },
 ];
+const LOCATION = [{ label: "Coimbatore", href: "/bsc-aviation-training-coimbatore" }];
 
 export function Footer() {
+  const pathname = usePathname();
+  const showLocation = !(pathname?.endsWith("-coimbatore") ?? false);
+
   return (
     <footer className="site-footer">
       <div className="footer-blobs" aria-hidden="true">
@@ -30,7 +37,7 @@ export function Footer() {
         <span />
         <span />
       </div>
-      <div className="footer-card">
+      <div className={`footer-card${showLocation ? " footer-card--with-location" : ""}`}>
         <a className="footer-brand" href="#counselling" data-fa="left">
           <span className="footer-logo">
             <img src="/assets/img/footer-logo.webp" alt="" width={83} height={29} />
@@ -78,6 +85,16 @@ export function Footer() {
             </a>
           ))}
         </div>
+        {showLocation && (
+          <div className="footer-col footer-col--location" data-fa="right">
+            <h2 className="footer-col__title">Location</h2>
+            {LOCATION.map((l) => (
+              <Link key={l.href} href={l.href} prefetch={false}>
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        )}
         <div className="footer-rule" data-fa="rule" />
         <div className="footer-bottom">
           <p data-fa="left">

@@ -1,4 +1,6 @@
 /* Generated from the public department programme pages. Do not edit by hand. */
+import { buildCoimbatoreSeoPages } from "./coimbatore";
+
 export type DepartmentSeoEntry = {
   route: string;
   seoPath: string;
@@ -7,6 +9,7 @@ export type DepartmentSeoEntry = {
   description: string;
   bodyClass: string;
   file: string;
+  location?: "chennai" | "coimbatore";
   jsonLd: Record<string, unknown> | null;
 };
 
@@ -804,7 +807,10 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
   }
 ];
 
+export const departmentSeoCoimbatorePages: DepartmentSeoEntry[] = buildCoimbatoreSeoPages(departmentSeoPages);
+export const allDepartmentSeoPages: DepartmentSeoEntry[] = [...departmentSeoPages, ...departmentSeoCoimbatorePages];
+
 export const departmentSeoByRoute = new Map(departmentSeoPages.map((page) => [page.route, page]));
 export const departmentSeoBySlug = new Map(
-  departmentSeoPages.flatMap((page) => page.aliases.filter((href) => !href.slice(1).includes("/")).map((href) => [href.slice(1), page] as const)),
+  allDepartmentSeoPages.flatMap((page) => page.aliases.filter((href) => !href.slice(1).includes("/")).map((href) => [href.slice(1), page] as const)),
 );
