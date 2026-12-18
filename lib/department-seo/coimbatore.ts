@@ -129,7 +129,10 @@ export const COIMBATORE_SEO_BY_ROUTE: Record<string, CoimbatoreOverride> = {
     file: "fire-safety__diploma-course-fire-industrial-safety-coimbatore.html",
   },
 
-  "/management/mba-human-resource-management": { seoPath: "/mba-human-resource-management-coimbatore" },
+  "/management/mba-human-resource-management": {
+    seoPath: "/mba-human-resource-management-coimbatore",
+    file: "management__mba-human-resource-management-coimbatore.html",
+  },
   "/management/mba-marketing": { seoPath: "/mba-marketing-coimbatore" },
   "/management/mba-systems": { seoPath: "/mba-systems-coimbatore" },
   "/management/mba-operations": { seoPath: "/mba-operations-coimbatore" },
