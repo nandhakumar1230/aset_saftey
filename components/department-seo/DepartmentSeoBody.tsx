@@ -29,26 +29,6 @@ export function DepartmentSeoBody({ html }: { html: string }) {
       cleanups.push(() => list.removeEventListener("click", onClick));
     });
 
-    root.querySelectorAll("[data-accordion]").forEach((list) => {
-      const onClick = (event: Event) => {
-        const button = (event.target as Element).closest(".acc-head");
-        if (!button || !list.contains(button)) return;
-        const item = button.parentElement;
-        if (!item) return;
-        const willOpen = !item.classList.contains("is-open");
-        if (list.hasAttribute("data-single")) {
-          list.querySelectorAll(".acc-item.is-open, .faq__item.is-open").forEach((open) => {
-            open.classList.remove("is-open");
-            open.querySelector(".acc-head")?.setAttribute("aria-expanded", "false");
-          });
-        }
-        item.classList.toggle("is-open", willOpen);
-        button.setAttribute("aria-expanded", willOpen ? "true" : "false");
-      };
-      list.addEventListener("click", onClick);
-      cleanups.push(() => list.removeEventListener("click", onClick));
-    });
-
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     root.querySelectorAll(".bsc-section").forEach((sec) => {
       const nodes = sec.querySelectorAll(".bsc-section-head, .hr-prose > p, .av-ticks > li, .hr-table, .lp-campuses");

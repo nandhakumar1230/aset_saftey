@@ -39,6 +39,7 @@ export const STUDENT: MenuLink[] = [
   { label: "Examination Cell", href: "/about/examination" },
   { label: "Student Events", href: "/student/events" },
   { label: "University Rank Holders", href: "/student/university-rank-holders" },
+  { label: "Achievements", href: "/student/achievements" },
   { label: "Alumni", href: "/student/alumni" },
   { label: "News & Events", href: "/student/news" },
 ];

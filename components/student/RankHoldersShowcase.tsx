@@ -2,63 +2,27 @@
 
 import { optimizedImageWidth } from "@/lib/optimized-image-widths";
 import type { RankBatch, RankPoster } from "@/lib/site-pages/rank-holders";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useState } from "react";
+import { StudentLightboxPortal, useStudentLightbox, type LightboxSlide } from "./MediaLightbox";
 
 /**
- * 2026 Alagappa University Gold Medalist posters in a four-card grid. Clicking any card opens its full-size
- * poster in a keyboard-accessible lightbox (Escape closes, Arrow keys step, focus returns to the card).
+ * 2026 Gold Medalist posters in a four-card grid. Clicking any card opens its full-size poster in a
+ * keyboard-accessible lightbox.
  */
 export function RankPostersGallery({ posters }: { posters: RankPoster[] }) {
-  const [open, setOpen] = useState<number | null>(null);
-  const triggers = useRef<(HTMLButtonElement | null)[]>([]);
-  const closeBtn = useRef<HTMLButtonElement>(null);
-  const last = useRef<number | null>(null);
-
-  const close = useCallback(() => {
-    setOpen((cur) => {
-      last.current = cur;
-      return null;
-    });
-  }, []);
-
-  const step = useCallback(
-    (delta: number) => setOpen((cur) => (cur === null ? null : (cur + delta + posters.length) % posters.length)),
-    [posters.length],
-  );
-
-  useEffect(() => {
-    if (open === null) {
-      if (last.current !== null) triggers.current[last.current]?.focus();
-      return;
-    }
-    closeBtn.current?.focus();
-    const targets = [
-      document.getElementById("main"),
-      document.querySelector<HTMLElement>("[data-nav]"),
-      document.querySelector<HTMLElement>("footer"),
-    ].filter((el): el is HTMLElement => Boolean(el));
-    targets.forEach((el) => {
-      el.inert = true;
-    });
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      else if (e.key === "ArrowRight") step(1);
-      else if (e.key === "ArrowLeft") step(-1);
-    };
-    addEventListener("keydown", onKey);
-    return () => {
-      targets.forEach((el) => {
-        el.inert = false;
-      });
-      document.body.style.overflow = prevOverflow;
-      removeEventListener("keydown", onKey);
-    };
-  }, [open, close, step]);
-
+  const { open, setOpen, triggers, closeBtn, close, step } = useStudentLightbox(posters.length);
   const current = open === null ? null : posters[open];
+  const slide: LightboxSlide | null = current
+    ? {
+        src: `/assets/img/${current.img}.webp`,
+        w: current.w,
+        h: current.h,
+        alt: current.alt,
+        label: `${current.name} - ${current.honour}`,
+        heading: current.name,
+        subtext: `${current.programme} · ${current.batch} (${current.honour})`,
+      }
+    : null;
 
   return (
     <>
@@ -100,38 +64,7 @@ export function RankPostersGallery({ posters }: { posters: RankPoster[] }) {
         ))}
       </ul>
 
-      {current &&
-        createPortal(
-          <div className="css-about ab-portal">
-            <div
-              className="ab-lightbox rk-box"
-              role="dialog"
-              aria-modal="true"
-              aria-label={`${current.name} - ${current.honour}`}
-              onClick={(e) => e.target === e.currentTarget && close()}
-            >
-              <figure>
-                <img src={`/assets/img/${current.img}.webp`} width={current.w} height={current.h} alt={current.alt} />
-                <figcaption>
-                  <strong>{current.name}</strong>
-                  <span>
-                    {current.programme} · {current.batch} ({current.honour})
-                  </span>
-                </figcaption>
-              </figure>
-              <button type="button" ref={closeBtn} className="ab-lightbox__btn ab-lightbox__close" onClick={close} aria-label="Close">
-                ×
-              </button>
-              <button type="button" className="ab-lightbox__btn ab-lightbox__prev" onClick={() => step(-1)} aria-label="Previous poster">
-                ‹
-              </button>
-              <button type="button" className="ab-lightbox__btn ab-lightbox__next" onClick={() => step(1)} aria-label="Next poster">
-                ›
-              </button>
-            </div>
-          </div>,
-          document.body,
-        )}
+      <StudentLightboxPortal slide={slide} closeBtn={closeBtn} onClose={close} onStep={step} prevLabel="Previous poster" nextLabel="Next poster" />
     </>
   );
 }
