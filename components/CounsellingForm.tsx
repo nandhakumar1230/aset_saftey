@@ -93,7 +93,7 @@ export function CounsellingForm({ courses, campuses }: { courses: readonly strin
               </select>
             </Field>
             <Field id="cf-campus" error={errors.campus} select>
-              <select {...fieldProps("campus")} defaultValue="" aria-label="Preferred campus">
+              <select {...fieldProps("campus")} defaultValue={campuses.length === 1 ? campuses[0] : ""} aria-label="Preferred campus">
                 <option value="" disabled>
                   Preferred campus
                 </option>

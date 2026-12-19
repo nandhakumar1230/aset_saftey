@@ -10,12 +10,19 @@ import page_7 from "./aviation__mba-airline-airport-management";
 import page_8 from "./aviation__pilot-training-coimbatore";
 import page_9 from "./aviation__pilot-training";
 import page_10 from "./commerce__acca-bcom";
+import page_64 from "./commerce__acca-bcom-coimbatore";
 import page_11 from "./commerce__aset-catalyst";
+import page_62 from "./commerce__aset-catalyst-coimbatore";
 import page_12 from "./commerce__aset-nexus";
+import page_65 from "./commerce__aset-nexus-coimbatore";
 import page_13 from "./commerce__aset-trinity";
+import page_60 from "./commerce__aset-trinity-coimbatore";
 import page_14 from "./commerce__aset-vantage";
+import page_66 from "./commerce__aset-vantage-coimbatore";
 import page_15 from "./commerce__aset-vertex";
+import page_61 from "./commerce__aset-vertex-coimbatore";
 import page_16 from "./commerce__cs-bcom";
+import page_63 from "./commerce__cs-bcom-coimbatore";
 import page_17 from "./fire-safety__bsc-fire-industrial-safety-coimbatore";
 import page_18 from "./fire-safety__bsc-fire-industrial-safety-lateral-entry-coimbatore";
 import page_19 from "./fire-safety__bsc-fire-industrial-safety-lateral-entry";
@@ -46,13 +53,18 @@ import page_43 from "./logistics__diploma-shipping-logistics";
 import page_44 from "./logistics__mba-shipping-logistics-coimbatore";
 import page_45 from "./logistics__mba-shipping-logistics";
 import page_46 from "./management__mba-business-analytics";
+import page_59 from "./management__mba-business-analytics-coimbatore";
 import page_47 from "./management__mba-finance";
+import page_58 from "./management__mba-finance-coimbatore";
 import page_48 from "./management__mba-human-resource-management-coimbatore";
 import page_49 from "./management__mba-human-resource-management";
 import page_50 from "./management__mba-management-specialisations";
 import page_51 from "./management__mba-marketing";
+import page_55 from "./management__mba-marketing-coimbatore";
 import page_52 from "./management__mba-operations";
+import page_57 from "./management__mba-operations-coimbatore";
 import page_53 from "./management__mba-systems";
+import page_56 from "./management__mba-systems-coimbatore";
 import page_54 from "./management__professional-diploma-management";
 
 export const departmentSeoTsxModules: Record<string, DepartmentSeoModule> = {
@@ -67,12 +79,19 @@ export const departmentSeoTsxModules: Record<string, DepartmentSeoModule> = {
   "aviation__pilot-training-coimbatore.html": page_8,
   "aviation__pilot-training.html": page_9,
   "commerce__acca-bcom.html": page_10,
+  "commerce__acca-bcom-coimbatore.html": page_64,
   "commerce__aset-catalyst.html": page_11,
+  "commerce__aset-catalyst-coimbatore.html": page_62,
   "commerce__aset-nexus.html": page_12,
+  "commerce__aset-nexus-coimbatore.html": page_65,
   "commerce__aset-trinity.html": page_13,
+  "commerce__aset-trinity-coimbatore.html": page_60,
   "commerce__aset-vantage.html": page_14,
+  "commerce__aset-vantage-coimbatore.html": page_66,
   "commerce__aset-vertex.html": page_15,
+  "commerce__aset-vertex-coimbatore.html": page_61,
   "commerce__cs-bcom.html": page_16,
+  "commerce__cs-bcom-coimbatore.html": page_63,
   "fire-safety__bsc-fire-industrial-safety-coimbatore.html": page_17,
   "fire-safety__bsc-fire-industrial-safety-lateral-entry-coimbatore.html": page_18,
   "fire-safety__bsc-fire-industrial-safety-lateral-entry.html": page_19,
@@ -103,12 +122,17 @@ export const departmentSeoTsxModules: Record<string, DepartmentSeoModule> = {
   "logistics__mba-shipping-logistics-coimbatore.html": page_44,
   "logistics__mba-shipping-logistics.html": page_45,
   "management__mba-business-analytics.html": page_46,
+  "management__mba-business-analytics-coimbatore.html": page_59,
   "management__mba-finance.html": page_47,
+  "management__mba-finance-coimbatore.html": page_58,
   "management__mba-human-resource-management-coimbatore.html": page_48,
   "management__mba-human-resource-management.html": page_49,
   "management__mba-management-specialisations.html": page_50,
   "management__mba-marketing.html": page_51,
+  "management__mba-marketing-coimbatore.html": page_55,
   "management__mba-operations.html": page_52,
+  "management__mba-operations-coimbatore.html": page_57,
   "management__mba-systems.html": page_53,
+  "management__mba-systems-coimbatore.html": page_56,
   "management__professional-diploma-management.html": page_54,
 };

@@ -104,7 +104,7 @@ export function LandingHero({ course }: { course: Pick<Course, "hero" | "program
           )}
         </div>
         <div className="lp-hero__form lp-in" style={{ "--d": 3 } as CSSProperties}>
-          <CounsellingForm courses={course.programmes.items.map((p) => p.full)} campuses={site.campuses} />
+          <CounsellingForm courses={course.programmes.items.map((p) => p.full)} campuses={hero.campuses ?? site.campuses} />
         </div>
       </div>
       <ScrollCue />

@@ -53,24 +53,21 @@
 .bsc-aviation .bsc-learning__grid h3 { margin-top: 32px; font: 600 20px/1.25 var(--f-display); }
 .bsc-aviation .bsc-learning__grid p { margin-top: 10px; color: #5b5b5b; font: 400 15px/1.6 var(--f-display); }
 .bsc-aviation .bsc-learning__note { text-align: center; }
-.bsc-aviation .bsc-why { background: #171717; color: #fff; }
+.bsc-aviation .bsc-why { background: #ffffff; color: #181818; border-block: 1px solid #eeeeee; }
 .bsc-aviation .bsc-why__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(45px,9vw,120px); align-items: start; }
-.bsc-aviation .bsc-why .bsc-eyebrow--gold, .bsc-aviation .bsc-why h2 em { color: #e4bc67; }
-.bsc-aviation .bsc-why h2 em { background: linear-gradient(110deg,#d6a74d 15%,#fff1bf 36%,#e4bc67 50%,#d6a74d 75%); background-size: 240% auto; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: bsc-gold-shimmer 5s ease-in-out infinite; }
-@keyframes bsc-gold-shimmer { 0%, 100% { background-position: 100% center; } 50% { background-position: 0% center; } }
+.bsc-aviation .bsc-why .bsc-eyebrow--gold, .bsc-aviation .bsc-why h2 em { color: #b72a21; }
 @media (prefers-reduced-motion: reduce) {
  .bsc-aviation .bsc-kicker > span:first-child, .bsc-aviation .bsc-eyebrow::before { animation: none; }
- .bsc-aviation .bsc-why h2 em { animation: none; }
  .bsc-aviation .bsc-learning__grid article, .bsc-aviation .bsc-learning__grid svg { transition: none; }
 }
-.bsc-aviation .bsc-why__intro > p:not(.bsc-eyebrow) { margin-top: 22px; max-width: 460px; color: #c6c6c6; font: 400 17px/1.65 var(--f-display); }
-.bsc-aviation .bsc-why__intro > a { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; color: #fff; text-decoration: none; font: 600 15px/1.4 var(--f-display); border-bottom: 1px solid #d4ab56; padding-bottom: 8px; }
-.bsc-aviation .bsc-why__points article { display: flex; gap: 19px; padding: 22px 0; border-bottom: 1px solid #424242; }
+.bsc-aviation .bsc-why__intro > p:not(.bsc-eyebrow) { margin-top: 22px; max-width: 460px; color: #4b4b4b; font: 400 17px/1.65 var(--f-display); }
+.bsc-aviation .bsc-why__intro > a { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; color: #181818; text-decoration: none; font: 600 15px/1.4 var(--f-display); border-bottom: 1px solid #b72a21; padding-bottom: 8px; }
+.bsc-aviation .bsc-why__points article { display: flex; gap: 19px; padding: 22px 0; border-bottom: 1px solid #e6e6e6; }
 .bsc-aviation .bsc-why__points article:first-child { padding-top: 0; }
-.bsc-aviation .bsc-why__points article > span { flex: 0 0 48px; height: 48px; display: grid; place-items: center; color: #e4bc67; border: 1px solid #66583b; border-radius: 13px; }
+.bsc-aviation .bsc-why__points article > span { flex: 0 0 48px; height: 48px; display: grid; place-items: center; color: #b72a21; background: #fff6f5; border: 1px solid rgba(183,42,33,.22); border-radius: 13px; }
 .bsc-aviation .bsc-why__points svg { width: 22px; height: 22px; }
-.bsc-aviation .bsc-why__points h3 { font: 600 20px/1.3 var(--f-display); }
-.bsc-aviation .bsc-why__points p { margin-top: 6px; color: #bcbcbc; font: 400 15px/1.6 var(--f-display); }
+.bsc-aviation .bsc-why__points h3 { font: 600 20px/1.3 var(--f-display); color: #141414; }
+.bsc-aviation .bsc-why__points p { margin-top: 6px; color: #555555; font: 400 15px/1.6 var(--f-display); }
 @media (max-width: 900px) {
  .bsc-aviation .bsc-wrap { width: min(100% - 48px, 720px); }
  .bsc-aviation .bsc-hero { padding: 140px 0 70px; min-height: 0; }
@@ -133,4 +130,90 @@
   position: relative;
   z-index: 1;
   margin-top: 0;
+}
+
+/* Department submenu pages: keep all sections on a clean white background with dark readable typography. */
+.css-home.bsc-aviation.av-page .bsc-layout__main > .bsc-section.av-dark {
+  background: #ffffff !important;
+  color: #181818 !important;
+  border-color: #eeeeee !important;
+}
+.css-home.bsc-aviation.av-page .bsc-layout__main > .bsc-section.av-dark h2 {
+  color: #141414 !important;
+}
+.css-home.bsc-aviation.av-page .bsc-layout__main > .bsc-section.av-dark .hr-prose h3,
+.css-home.bsc-aviation.av-page .bsc-layout__main > .bsc-section.av-dark .hr-prose h4 {
+  color: #181818 !important;
+}
+.css-home.bsc-aviation.av-page .bsc-layout__main > .bsc-section.av-dark .hr-prose p,
+.css-home.bsc-aviation.av-page .bsc-layout__main > .bsc-section.av-dark .hr-prose ul:not(.av-ticks) > li,
+.css-home.bsc-aviation.av-page .bsc-layout__main > .bsc-section.av-dark .hr-prose ol:not(.av-ticks) > li {
+  color: #3b3838 !important;
+}
+.css-home.bsc-aviation.av-page .bsc-layout__main > .bsc-section.av-dark .hr-prose strong {
+  color: #141414;
+}
+.css-home.bsc-aviation.av-page .bsc-layout__main > .bsc-section.av-dark .hr-prose .av-cards .av-card h3 {
+  color: #202020 !important;
+}
+.css-home.bsc-aviation.av-page .bsc-layout__main > .bsc-section.av-dark .hr-prose .av-card p {
+  color: #666666 !important;
+}
+.css-home.bsc-aviation.av-page .bsc-layout__main > .bsc-section.av-dark .hr-prose .av-cards .av-card ul > li {
+  color: #555555 !important;
+}
+.css-home.bsc-aviation.av-page .bsc-layout__main > .bsc-section.av-dark .hr-prose a:not(.bsc-button) {
+  color: #b51e20 !important;
+}
+.css-home.bsc-aviation.av-page .bsc-layout__main > .bsc-section.av-dark .hr-cta .bsc-button--dark {
+  background: #191919 !important;
+  color: #ffffff !important;
+  border: 1px solid #191919 !important;
+}
+.css-home.bsc-aviation.av-page .bsc-layout__main > .bsc-section.av-dark .hr-cta .bsc-button--light {
+  background: #ffffff !important;
+  color: #1d1d1d !important;
+  border: 1px solid rgba(0, 0, 0, 0.16) !important;
+}
+
+/* Non-av-page department submenu pages: keep career ladder and admission CTA blocks light as well. */
+.css-home.bsc-aviation.bsc-seo .sc-ladder__col--up {
+  background: #ffffff;
+  color: #1c1c1c;
+  border-color: rgba(183, 42, 33, 0.22);
+}
+.css-home.bsc-aviation.bsc-seo .sc-ladder__col--up .sc-ladder__label {
+  color: #b51e20;
+}
+.css-home.bsc-aviation.bsc-seo .sc-ladder__col--up li {
+  background: #fff5f5;
+  color: #1c1c1c;
+  border: 1px solid rgba(183, 42, 33, 0.14);
+}
+.css-home.bsc-aviation.bsc-seo .sc-ladder__col--up .sc-ladder__note {
+  color: #555555;
+}
+.css-home.bsc-aviation.bsc-seo .lp-cta {
+  background: #ffffff;
+  color: #181818;
+  border: 1px solid #eadfdf;
+  box-shadow: 0 18px 38px -28px rgba(0, 0, 0, 0.22);
+}
+.css-home.bsc-aviation.bsc-seo .lp-cta h3 {
+  color: #141414;
+}
+.css-home.bsc-aviation.bsc-seo .lp-cta h3 mark {
+  background: #b51e20;
+  color: #ffffff;
+}
+.css-home.bsc-aviation.bsc-seo .lp-cta p {
+  color: #4f4f4f;
+}
+.css-home.bsc-aviation.bsc-seo .lp-cta__btn--ghost {
+  color: #181818;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1.5px rgba(24, 24, 24, 0.24);
+}
+.css-home.bsc-aviation.bsc-seo .lp-cta__btn--ghost:hover {
+  background: #f6f6f5;
 }
