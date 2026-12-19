@@ -70,9 +70,12 @@ export function CampusLocationPage({ city }: { city: "chennai" | "coimbatore" })
       <AboutHero
         eyebrow={[label, "ASET College of Science & Technology"]}
         title={["ASET IS A ONLY AVIATION COLLEGE IN TAMIL NADU WITH ITS OWN FLYING TRAINING ORGANISATION (FTO)"]}
-        lede="Explore career-focused programmes in Aviation, Fire & Industrial Safety, Logistics & Shipping, Business Analytics and Management at ASET College. ASET is Tamil Nadu’s only college with its own Flying Training Organisation (FTO), offering students practical aviation exposure and industry-oriented training."
+        lede={[
+          "Explore career-focused programmes in Aviation, Fire & Industrial Safety, Logistics & Shipping, Business Analytics and Management at ASET College.",
+          "ASET is Tamil Nadu’s only college with its own Flying Training Organisation (FTO), offering students practical aviation exposure and industry-oriented training.",
+        ]}
         photo="about-hero-campuses"
-        primary={{ label: "View Our Courses", href: "/admission" }}
+        primary={{ label: "View Our Courses →", href: "/admission" }}
         secondary={{ label: "Get Brochure", href: "/contact" }}
       />
 
@@ -86,7 +89,9 @@ export function CampusLocationPage({ city }: { city: "chennai" | "coimbatore" })
           />
           <div className="ab-prose" data-reveal="up">
             {ABOUT_PARAS.map((p) => (
-              <Rich key={p} text={p} />
+              <p key={p}>
+                <Rich text={p} />
+              </p>
             ))}
           </div>
         </div>
@@ -99,12 +104,7 @@ export function CampusLocationPage({ city }: { city: "chennai" | "coimbatore" })
         </div>
       </section>
 
-      <section className="ab-section" aria-labelledby="location-faq-title">
-        <div className="ab-wrap">
-          <Head title="Frequently Asked Questions" id="location-faq-title" eyebrow="Admissions & Programmes" />
-          <AboutFaq faqs={DOCX_FAQS} />
-        </div>
-      </section>
+      <AboutFaq faqs={DOCX_FAQS} numbered={false} />
 
       <CtaBand
         title={label}
@@ -114,7 +114,7 @@ export function CampusLocationPage({ city }: { city: "chennai" | "coimbatore" })
         secondary={{ label: "WhatsApp Admissions", href: WHATSAPP }}
       />
 
-      <JsonLd data={[collegeJsonLd(), faqJsonLd(DOCX_FAQS)]} />
+      <JsonLd data={[collegeJsonLd(), faqJsonLd(DOCX_FAQS.map(([q, a]) => [q.replace(/^\d+\.\s*/, ""), a]))]} />
     </PageMain>
   );
 }

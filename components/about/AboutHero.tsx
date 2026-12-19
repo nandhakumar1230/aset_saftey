@@ -18,7 +18,7 @@ export function AboutHero({
 }: {
   eyebrow: string[];
   title: string[];
-  lede: string;
+  lede: string | string[];
   primary: Link;
   secondary?: Link;
   photo: string;
@@ -48,7 +48,11 @@ export function AboutHero({
             </span>
           ))}
         </h1>
-        <p className="ab-hero__lede">{lede}</p>
+        {(Array.isArray(lede) ? lede : [lede]).map((p) => (
+          <p key={p} className="ab-hero__lede">
+            {p}
+          </p>
+        ))}
         <div className="ab-btns">
           <a className="ab-btn ab-btn--red" href={primary.href}>
             {primary.label}

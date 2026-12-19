@@ -100,6 +100,9 @@
   .ab-line { display: block; overflow: hidden; padding-bottom: 0.08em; }
   .ab-line > span { display: inline-block; }
   .ab-hero__lede { max-width: 720px; margin: 28px 0 36px; font-size: 19px; line-height: 1.65; color: var(--ab-text); }
+  /* Multi-paragraph lede (location pages): keep the paragraphs as separate lines with a modest gap. */
+  .ab-hero__lede:has(+ .ab-hero__lede) { margin-bottom: 0; }
+  .ab-hero__lede + .ab-hero__lede { margin-top: 14px; }
 
   /* ---------- Stats ---------- */
   .ab-stats { padding: 0; background: #fff; }

@@ -133,23 +133,91 @@ export const COIMBATORE_SEO_BY_ROUTE: Record<string, CoimbatoreOverride> = {
     seoPath: "/mba-human-resource-management-coimbatore",
     file: "management__mba-human-resource-management-coimbatore.html",
   },
-  "/management/mba-marketing": { seoPath: "/mba-marketing-coimbatore" },
-  "/management/mba-systems": { seoPath: "/mba-systems-coimbatore" },
-  "/management/mba-operations": { seoPath: "/mba-operations-coimbatore" },
-  "/management/mba-finance": { seoPath: "/mba-finance-coimbatore" },
+  "/management/mba-marketing": {
+    seoPath: "/mba-marketing-coimbatore",
+    title: "MBA in Marketing in Coimbatore | ASET College",
+    description:
+      "Explore the 2-year MBA in Marketing in Coimbatore at ASET College. Understand industrial markets, B2B marketing, product positioning, channel management and business development.",
+    file: "management__mba-marketing-coimbatore.html",
+  },
+  "/management/mba-systems": {
+    seoPath: "/mba-systems-coimbatore",
+    title: "MBA in Systems in Coimbatore | ASET College",
+    description:
+      "Explore the 2-year MBA in Systems in Coimbatore at ASET College. Understand industrial information systems, ERP, digital transformation and technology management.",
+    file: "management__mba-systems-coimbatore.html",
+  },
+  "/management/mba-operations": {
+    seoPath: "/mba-operations-coimbatore",
+    title: "MBA in Operations in Coimbatore | ASET College",
+    description:
+      "Explore the 2-year MBA in Operations in Coimbatore at ASET College, Saravanampatti. Learn about industrial operations, production planning, supply chain, eligibility and admissions.",
+    file: "management__mba-operations-coimbatore.html",
+  },
+  "/management/mba-finance": {
+    seoPath: "/mba-finance-coimbatore",
+    title: "MBA in Finance in Coimbatore | ASET College",
+    description:
+      "Explore the 2-year MBA in Finance in Coimbatore at ASET College, Saravanampatti. Learn about corporate finance, cost management, capital budgeting, working capital, eligibility and admissions.",
+    file: "management__mba-finance-coimbatore.html",
+  },
   "/management/mba-business-analytics": {
     seoPath: "/mba-business-analytics-coimbatore",
+    title: "MBA in Business Analytics in Coimbatore | ASET College",
     description:
-      "Turn business data into meaningful decisions with ASET College's MBA in Business Analytics in Coimbatore, featuring live projects, internships and industry exposure.",
+      "Explore the two-year MBA in Business Analytics in Coimbatore at ASET College, highlighting KPMG and SAS collaborations, practical projects, internships and live project exposure.",
+    file: "management__mba-business-analytics-coimbatore.html",
   },
 
-  "/commerce/aset-trinity": { seoPath: "/bcom-ca-cma-coimbatore" },
-  "/commerce/aset-vertex": { seoPath: "/bcom-ca-coimbatore" },
-  "/commerce/aset-catalyst": { seoPath: "/bcom-cma-coimbatore" },
-  "/commerce/cs-bcom": { seoPath: "/bcom-cs-coimbatore" },
-  "/commerce/acca-bcom": { seoPath: "/bcom-acca-coimbatore" },
-  "/commerce/aset-nexus": { seoPath: "/mba-ca-coimbatore" },
-  "/commerce/aset-vantage": { seoPath: "/mba-cma-coimbatore" },
+  "/commerce/aset-trinity": {
+    seoPath: "/bcom-ca-cma-coimbatore",
+    title: "ASET Trinity – B.Com with CA and CMA in Coimbatore | ASET College",
+    description:
+      "Explore ASET Trinity – B.Com + CA + CMA at ASET College, Saravanampatti, Coimbatore. Combine undergraduate commerce education with ICAI CA and ICMAI CMA preparation.",
+    file: "commerce__aset-trinity-coimbatore.html",
+  },
+  "/commerce/aset-vertex": {
+    seoPath: "/bcom-ca-coimbatore",
+    title: "ASET Vertex – B.Com with CA in Coimbatore | ASET College",
+    description:
+      "Explore ASET Vertex – B.Com + CA at ASET College, Saravanampatti, Coimbatore. Combine a three-year B.Com degree with Chartered Accountancy (ICAI) preparation.",
+    file: "commerce__aset-vertex-coimbatore.html",
+  },
+  "/commerce/aset-catalyst": {
+    seoPath: "/bcom-cma-coimbatore",
+    title: "ASET Catalyst – B.Com with CMA in Coimbatore | ASET College",
+    description:
+      "Explore ASET Catalyst – B.Com + CMA at ASET College, Saravanampatti, Coimbatore. Combine a three-year B.Com degree with Cost and Management Accountancy (ICMAI) preparation.",
+    file: "commerce__aset-catalyst-coimbatore.html",
+  },
+  "/commerce/cs-bcom": {
+    seoPath: "/bcom-cs-coimbatore",
+    title: "B.Com with CS in Coimbatore | CS + B.Com at ASET College",
+    description:
+      "Explore CS + B.Com at ASET College, Saravanampatti, Coimbatore. Combine a three-year Bachelor of Commerce degree with Company Secretary (ICSI) preparation.",
+    file: "commerce__cs-bcom-coimbatore.html",
+  },
+  "/commerce/acca-bcom": {
+    seoPath: "/bcom-acca-coimbatore",
+    title: "B.Com with ACCA in Coimbatore | ACCA + B.Com at ASET College",
+    description:
+      "Explore B.Com with ACCA at ASET College, Saravanampatti, Coimbatore. Combine a three-year B.Com degree with Association of Chartered Certified Accountants (ACCA) preparation.",
+    file: "commerce__acca-bcom-coimbatore.html",
+  },
+  "/commerce/aset-nexus": {
+    seoPath: "/mba-ca-coimbatore",
+    title: "MBA with CA in Coimbatore | ASET Nexus at ASET College",
+    description:
+      "Explore ASET Nexus – MBA + CA at ASET College, Saravanampatti, Coimbatore. Combine two-year postgraduate management education with the ICAI Chartered Accountancy pathway.",
+    file: "commerce__aset-nexus-coimbatore.html",
+  },
+  "/commerce/aset-vantage": {
+    seoPath: "/mba-cma-coimbatore",
+    title: "MBA with CMA in Coimbatore | ASET Vantage at ASET College",
+    description:
+      "Explore ASET Vantage – MBA + CMA at ASET College, Saravanampatti, Coimbatore. Combine postgraduate management education with ICMAI Cost and Management Accounting.",
+    file: "commerce__aset-vantage-coimbatore.html",
+  },
 
   "/hotel-management/bsc-catering-hotel-administration": {
     seoPath: "/bsc-catering-hotel-administration-coimbatore",
