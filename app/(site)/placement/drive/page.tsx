@@ -49,7 +49,7 @@ export default function PlacementDrivePage() {
         heading="Want to register for upcoming drives?"
         text="Submit your details with our Placement Cell or reach out to our team for guidance."
         primary={{ label: "Student Registration", href: "/placement/registration" }}
-        secondary={WHATSAPP}
+        secondary={{ label: "WhatsApp", href: WHATSAPP, external: true }}
       />
     </PageMain>
   );

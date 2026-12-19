@@ -15,7 +15,7 @@ const ORDER: Field[] = ["name", "mobile", "course", "campus"];
  * offers to send the same details to admissions on WhatsApp, so no enquiry depends on the server alone. Errors are tied to their fields and
  * focus moves to the first invalid one, or to the thank-you heading.
  */
-export function CounsellingForm({ courses, campuses }: { courses: readonly string[]; campuses: readonly string[] }) {
+export function CounsellingForm({ courses, campuses, id = "counselling", defaultCourse }: { courses: readonly string[]; campuses: readonly string[]; id?: string; defaultCourse?: string }) {
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState<null | { wa: string }>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -53,7 +53,7 @@ export function CounsellingForm({ courses, campuses }: { courses: readonly strin
   });
 
   return (
-    <div className="lp-form" id="counselling">
+    <div className="lp-form" id={id}>
       {sent ? (
         <div className="lp-form__thanks" role="status">
           <span className="lp-form__tick" aria-hidden="true">
@@ -83,7 +83,7 @@ export function CounsellingForm({ courses, campuses }: { courses: readonly strin
               <input {...fieldProps("mobile")} type="tel" maxLength={14} inputMode="tel" placeholder="Mobile (+91)" autoComplete="tel-national" aria-label="Mobile number" />
             </Field>
             <Field id="cf-course" error={errors.course} select>
-              <select {...fieldProps("course")} defaultValue="" aria-label="Course interested in">
+              <select {...fieldProps("course")} defaultValue={defaultCourse ?? ""} aria-label="Course interested in">
                 <option value="" disabled>
                   Course interested in
                 </option>

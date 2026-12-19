@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 // About, Admission, Departments, Student and Placement open menus (the last three after asetsafety.ac.in's
 // menus); Blogs is a page; the red Contact button links to the contact page.
 // On a course page, Departments links to the page's own programmes table.
-type DropLink = { label: string; href: string; external?: boolean };
+type DropLink = { label: string; href: string; external?: boolean; items?: { label: string; href: string }[] };
 type NavItem = { label: string; href: string; drop?: DropLink[]; external?: boolean };
 
 const COURSE_PATHS = new Set(DEPARTMENTS.map((d) => d.href));
