@@ -305,6 +305,61 @@ function resolveDepartment(?string $course): ?string {
 // -----------------------------------------------------------------------------
 $env = loadEnvFile();
 $cfg = loadAppConfig();
+
+// Static department pages submit through this PHP endpoint, so enforce the
+// same reCAPTCHA verification used by the full server runtime.
+if ($form === 'counselling') {
+    $recaptchaConfig = is_array($cfg['recaptcha'] ?? null) ? $cfg['recaptcha'] : [];
+    $secretCandidates = [
+        $recaptchaConfig['secret_key'] ?? null,
+        $recaptchaConfig['secretKey'] ?? null,
+        $cfg['RECAPTCHA_SECRET_KEY'] ?? null,
+        $cfg['recaptcha_secret_key'] ?? null,
+        getenv('RECAPTCHA_SECRET_KEY'),
+        $env['RECAPTCHA_SECRET_KEY'] ?? null,
+    ];
+    $recaptchaSecret = '';
+    foreach ($secretCandidates as $candidate) {
+        if (is_string($candidate) && trim($candidate) !== '') {
+            $recaptchaSecret = trim($candidate);
+            break;
+        }
+    }
+    $recaptchaToken = is_string($payload['recaptchaToken'] ?? null)
+        ? trim(substr($payload['recaptchaToken'], 0, 4096))
+        : '';
+
+    if ($recaptchaToken === '') {
+        respond(422, false, 'Please complete the reCAPTCHA check.', $form);
+    }
+    if ($recaptchaSecret === '') {
+        error_log('[contact.php] RECAPTCHA_SECRET_KEY is not configured');
+        respond(503, false, 'Verification is temporarily unavailable. Please try again later.', $form);
+    }
+
+    $verifyContext = stream_context_create([
+        'http' => [
+            'method' => 'POST',
+            'header' => "Content-Type: application/x-www-form-urlencoded\r\n",
+            'content' => http_build_query([
+                'secret' => $recaptchaSecret,
+                'response' => $recaptchaToken,
+            ]),
+            'timeout' => 8,
+            'ignore_errors' => true,
+        ],
+    ]);
+    $verifyBody = @file_get_contents('https://www.google.com/recaptcha/api/siteverify', false, $verifyContext);
+    $verification = is_string($verifyBody) ? json_decode($verifyBody, true) : null;
+    if (!is_array($verification) || ($verification['success'] ?? false) !== true) {
+        if ($verifyBody === false) {
+            error_log('[contact.php] reCAPTCHA verification request failed');
+            respond(503, false, 'Verification is temporarily unavailable. Please try again later.', $form);
+        }
+        respond(422, false, 'The reCAPTCHA check failed. Please try again.', $form);
+    }
+}
+
 $dbConnectError = null;
 $pdo = getDbConnection($cfg, $env, $dbConnectError);
 

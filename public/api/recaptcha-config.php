@@ -25,8 +25,19 @@ foreach ([__DIR__ . '/db-config.php', __DIR__ . '/../db-config.php'] as $configP
     }
 }
 
-$recaptchaConfig = $config['recaptcha'] ?? null;
-$siteKey = is_array($recaptchaConfig) ? ($recaptchaConfig['site_key'] ?? null) : null;
+$recaptchaConfig = $config['recaptcha'] ?? [];
+$siteKey = is_array($recaptchaConfig)
+    ? ($recaptchaConfig['site_key'] ?? $recaptchaConfig['siteKey'] ?? null)
+    : null;
+if (!is_string($siteKey) || trim($siteKey) === '') {
+    $siteKey = $config['NEXT_PUBLIC_RECAPTCHA_SITE_KEY']
+        ?? $config['RECAPTCHA_SITE_KEY']
+        ?? $config['recaptcha_site_key']
+        ?? null;
+}
+if (!is_string($siteKey) || trim($siteKey) === '') {
+    $siteKey = getenv('NEXT_PUBLIC_RECAPTCHA_SITE_KEY') ?: getenv('RECAPTCHA_SITE_KEY');
+}
 if (!is_string($siteKey) || trim($siteKey) === '') {
     http_response_code(503);
     echo json_encode(['ok' => false, 'message' => 'reCAPTCHA is not configured.']);

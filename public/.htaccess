@@ -17,6 +17,9 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # ------------------------------------------------------------------------------
 # 2. Form Submissions & API Routing
 # ------------------------------------------------------------------------------
+# Serve the public reCAPTCHA site key from the PHP config endpoint.
+RewriteRule ^api/recaptcha-config/?$ /api/recaptcha-config.php [QSA,L]
+
 # Route multi-step form submissions to contact.php
 RewriteRule ^api/forms/([a-zA-Z0-9_-]+)/?$ /api/contact.php?form=$1 [QSA,L]
 
