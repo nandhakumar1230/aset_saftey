@@ -100,27 +100,6 @@ export function Footer() {
           <p data-fa="left">
             © {site.year} {site.name}. All Rights Reserved.
           </p>
-          <p className="footer-credit" data-fa="right">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M 9.019 0.816 C 9.108 0.343 9.521 0 10.002 0 C 10.484 0 10.897 0.343 10.985 0.816 L 12.036 6.374 C 12.189 7.183 12.822 7.816 13.63 7.968 L 19.188 9.019 C 19.662 9.108 20.005 9.521 20.005 10.002 C 20.005 10.484 19.662 10.897 19.188 10.985 L 13.63 12.036 C 12.822 12.189 12.189 12.822 12.036 13.63 L 10.985 19.188 C 10.897 19.662 10.484 20.005 10.002 20.005 C 9.521 20.005 9.108 19.662 9.019 19.188 L 7.968 13.63 C 7.816 12.822 7.183 12.189 6.374 12.036 L 0.816 10.985 C 0.343 10.897 0 10.484 0 10.002 C 0 9.521 0.343 9.108 0.816 9.019 L 6.374 7.968 C 7.183 7.816 7.816 7.183 7.968 6.374 Z"
-                transform="translate(1.998 1.998)"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            {site.credit}
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <g fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M 0 0 L 0 12" transform="translate(12 6)" />
-                <path d="M 10.392 0 L 0 6" transform="translate(6.804 9)" />
-                <path d="M 0 0 L 10.392 6" transform="translate(6.804 9)" />
-              </g>
-            </svg>
-          </p>
         </div>
       </div>
       <FooterMotion />

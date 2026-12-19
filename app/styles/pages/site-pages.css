@@ -524,11 +524,11 @@
     /* Forms run edge to edge but keep the page's 20px gutter inside. */
     .sp-formcard { padding: 28px var(--ab-gutter) 32px; }
     .fm-step__intro { line-height: 1.55; }
-    /* Faculty list: the serial number in its own column, the name and role stacked beside it. */
+    /* Faculty list: the serial number in its own column, the name and details stacked beside it. */
     .sp-faculty tr { grid-template-columns: 2.4em minmax(0, 1fr); gap: 2px 8px; align-items: baseline; }
-    .sp-faculty td:first-child { grid-row: 1 / span 2; width: auto; font-family: var(--ab-serif); font-size: 15px; color: var(--red-600); }
+    .sp-faculty td:first-child { grid-row: 1 / span 4; width: auto; font-family: var(--ab-serif); font-size: 15px; color: var(--red-600); }
     .sp-faculty tbody th.ab-staff__name { font-size: 18px; line-height: 1.35; }
-    .sp-faculty td:last-child { grid-column: 2; font-size: 13.5px; line-height: 1.45; letter-spacing: 0.02em; }
+    .sp-faculty td:not(:first-child) { grid-column: 2; font-size: 13.5px; line-height: 1.45; letter-spacing: 0.02em; color: var(--ab-text); }
     /* Events: the long Management quote reads left-aligned behind a red rule. */
     .sp-quote { padding-left: 18px; border-left: 3px solid var(--red); text-align: left; }
     .sp-quote svg { width: 36px; height: 27px; margin: 0 0 14px; }

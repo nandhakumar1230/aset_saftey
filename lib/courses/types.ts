@@ -63,7 +63,7 @@ export type Course = {
   department: string;
   meta: { title: string; description: string };
   hero: {
-    /** Flight-board strip entries, e.g. ["Chennai & Coimbatore", "Department of …", "Admissions open 2026-2027"]. */
+    /** Flight-board strip entries, e.g. ["Chennai & Coimbatore", "Department of …", "Admissions open 2027-2028"]. */
     board: string[];
     /** Two title lines; the second is red, e.g. ["LOGISTICS COLLEGE", "IN CHENNAI"]. */
     titleLines: [string, string];

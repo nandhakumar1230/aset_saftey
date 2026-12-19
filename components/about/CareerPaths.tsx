@@ -42,7 +42,17 @@ export function CareerPaths({ paths }: { paths: CareerPath[] }) {
                 onClick={() => setOpen(isOpen ? -1 : i)}
               >
                 <span className="ab-path__n">{p.n}</span>
-                <span className="ab-path__name">{p.name}</span>
+                <span className="ab-path__name">
+                  {p.highlight && p.name.includes(p.highlight) ? (
+                    <>
+                      {p.name.slice(0, p.name.indexOf(p.highlight))}
+                      <span className="ab-path__highlight">{p.highlight}</span>
+                      {p.name.slice(p.name.indexOf(p.highlight) + p.highlight.length)}
+                    </>
+                  ) : (
+                    p.name
+                  )}
+                </span>
                 <span className="ab-path__plus" aria-hidden="true" />
               </button>
             </h3>

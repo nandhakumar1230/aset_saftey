@@ -12,39 +12,56 @@ import "@/app/styles/pages/site-pages.css";
 
 export const metadata: Metadata = pageMeta(f.meta.title, f.meta.description, "/faculty-name-list");
 
-/** Faculty Name List: kept at the live site's address, so existing links to it still work. */
+function StaffTable({ caption, members }: { caption: string; members: f.StaffMember[] }) {
+  return (
+    <div className="ab-staff sp-staff sp-faculty">
+      <table>
+        <caption className="fm-sr">{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">S.No</th>
+            <th scope="col">Name of the Staff</th>
+            <th scope="col">Qualification</th>
+            <th scope="col">Designation</th>
+            <th scope="col">Experience</th>
+          </tr>
+        </thead>
+        <tbody>
+          {members.map((m, i) => (
+            <tr key={`${m.name}-${i}`}>
+              <td>{i + 1}</td>
+              <th scope="row" className="ab-staff__name">
+                {m.name}
+              </th>
+              <td>{m.qualification}</td>
+              <td>{m.designation}</td>
+              <td>{m.experience}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Faculty & Staff List: Teaching and Non-Teaching staff at ASET College. */
 export default function FacultyPage() {
   return (
     <PageMain css="about" bodyClass="sp-page sp-compact">
-      <JsonLd data={breadcrumbJsonLd([["Faculty Name List", "/faculty-name-list"]])} />
+      <JsonLd data={breadcrumbJsonLd([["Faculty & Staff List", "/faculty-name-list"]])} />
       <AboutHero {...f.hero} photo="about-hero-overview" />
 
-      <section className="ab-section" id="faculty" aria-labelledby="faculty-title">
+      <section className="ab-section" id="teaching-staff" aria-labelledby="teaching-title">
         <div className="ab-wrap">
-          <Head title="Our Teaching Staff" id="faculty-title" eyebrow="Faculty" />
-          <div className="ab-staff sp-staff sp-faculty">
-            <table>
-              <caption className="fm-sr">Faculty of ASET College: name and designation</caption>
-              <thead>
-                <tr>
-                  <th scope="col">S No</th>
-                  <th scope="col">Full name of the faculty</th>
-                  <th scope="col">Designation</th>
-                </tr>
-              </thead>
-              <tbody>
-                {f.faculty.map((m, i) => (
-                  <tr key={i}>
-                    <td>{i + 1}</td>
-                    <th scope="row" className="ab-staff__name">
-                      {m.name}
-                    </th>
-                    <td>{m.designation}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Head title="Teaching Staff" id="teaching-title" eyebrow="Faculty" />
+          <StaffTable caption="Teaching staff of ASET College: name, qualification, designation and experience" members={f.teachingStaff} />
+        </div>
+      </section>
+
+      <section className="ab-section ab-section--tint" id="non-teaching-staff" aria-labelledby="non-teaching-title">
+        <div className="ab-wrap">
+          <Head title="Non-Teaching Staff" id="non-teaching-title" eyebrow="Administration" />
+          <StaffTable caption="Non-teaching administration staff of ASET College: name, qualification, designation and experience" members={f.nonTeachingStaff} />
         </div>
       </section>
 

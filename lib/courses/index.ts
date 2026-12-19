@@ -14,7 +14,7 @@ export const STUDENT_LOGIN = "https://corp58.myclassboard.com/";
 /** The ASET Journal of Management Science, a separate website (opens in a new tab). */
 export const JOURNAL = "https://www.asetjms.in/";
 
-type MenuLink = { label: string; href: string; external?: boolean };
+type MenuLink = { label: string; href: string; external?: boolean; items?: { label: string; href: string }[] };
 
 /** The About us pages, in header menu order, then the student portal and the journal. */
 export const ABOUT: MenuLink[] = [
@@ -22,6 +22,7 @@ export const ABOUT: MenuLink[] = [
   { label: "Campuses", href: "/about/campuses" },
   { label: "Campus Life", href: "/about/campus-life" },
   { label: "Gallery", href: "/about/campus-life#gallery" },
+  { label: "Faculty", href: "/faculty-name-list" },
   { label: "Student Login", href: STUDENT_LOGIN, external: true },
   { label: "Journal", href: JOURNAL, external: true },
 ];
@@ -46,7 +47,11 @@ export const STUDENT: MenuLink[] = [
 
 /** Placement (asetsafety.ac.in's Placement menu; the placement cell is our About page). */
 export const PLACEMENT: MenuLink[] = [
-  { label: "Our Placement Cell", href: "/about/placement" },
+  {
+    label: "Our Placement Cell",
+    href: "/about/placement",
+    items: [{ label: "Placement Drive", href: "/placement/drive" }],
+  },
   { label: "Placement Training", href: "/placement/training" },
   { label: "Internship Program", href: "/placement/internships" },
   { label: "Industrial Visits", href: "/placement/industrial-visits" },

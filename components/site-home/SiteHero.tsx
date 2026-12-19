@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrochureButton } from "./BrochureButton";
 import { SiteCount } from "./SiteCount";
 import { SiteCourses } from "./SiteCourses";
 import { SiteCursorDot } from "./SiteCursorDot";
@@ -128,10 +129,7 @@ export function SiteHero() {
                 <span className="hw-btn__label">View Our Courses</span>
                 <ArrowIcon />
               </Link>
-              <a className="hw-btn hw-btn--outline" href="/brochures/aset-2026.pdf" target="_blank" rel="noopener">
-                <span className="hw-btn__fill" aria-hidden="true" />
-                <span className="hw-btn__label">Get Brochure</span>
-              </a>
+              <BrochureButton brochureUrl="/brochures/aset-2026.pdf" />
             </div>
           </div>
           <div className="hw-bottom">
@@ -228,13 +226,25 @@ export function SiteHero() {
           <div className="hw-contact">
             <div className="hw-contact__item">
               <p className="hw-contact__label">Call Today :</p>
-              <div>
-                <a className="hw-contact__link" href="tel:+919159499974">
-                  +91 91594 99974
-                </a>
-                <a className="hw-contact__link" href="tel:+919159499973">
-                  +91 91594 99973
-                </a>
+              <div className="hw-contact__groups">
+                <div className="hw-contact__group">
+                  <p className="hw-contact__campus">Chennai</p>
+                  <a className="hw-contact__link" href="tel:+919159499973">
+                    +91 91594 99973
+                  </a>
+                  <a className="hw-contact__link" href="tel:+919159499974">
+                    +91 91594 99974
+                  </a>
+                </div>
+                <div className="hw-contact__group">
+                  <p className="hw-contact__campus">Coimbatore</p>
+                  <a className="hw-contact__link" href="tel:+919159499975">
+                    +91 91594 99975
+                  </a>
+                  <a className="hw-contact__link" href="tel:+919159499977">
+                    +91 91594 99977
+                  </a>
+                </div>
               </div>
             </div>
             <div className="hw-contact__item">

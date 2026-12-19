@@ -124,6 +124,26 @@ export const leaders: Leader[] = [
     ],
   },
   {
+    key: "vice-principal",
+    tab: "Vice Principal",
+    role: "Vice Principal Message",
+    name: "Prof. Dr. N. V. Suresh",
+    title: "Vice Principal, ASET College of Science and Technology, Chennai",
+    photo: "/assets/img/about-lead-vice-principal.jpg",
+    photoPosition: "50% 20%",
+    quote: {
+      text: "When a fire alarm rings, there is no time to look up the answer. People act on what they have learned and practised.",
+    },
+    body: [
+      "Dear Students,",
+      "When a fire alarm rings, there is no time to look up the answer. People act on what they have learned and practised. I often think of education in the same way. What you study here should stay with you when your employer, your team or a stranger needs your help.",
+      "At ASET College of Science and Technology, you may be training for work in fire and industrial safety, logistics and shipping, or aviation. Whichever you have chosen, others will depend on you to check things carefully and to speak up when something is wrong.",
+      "You can start building that habit now. Come to class on time. Finish your practical work even when nobody is checking it. If you have not understood a lesson, say so. I would much rather answer the same question twice than have you guess later at a work site.",
+      "College is also the place to find out what you are good at. Take part in a seminar, help organise an event or join a team. You may feel nervous the first time, and that is perfectly normal.",
+      "Our faculty and I are here to guide you. I wish you a safe and successful time at ASET.",
+    ],
+  },
+  {
     // The client's "Director Message" (Website corrections.pdf, 28 Oct 2026, p2), word for word; it replaces the
     // Vice-Principal's message.
     key: "director",
@@ -141,13 +161,14 @@ export const leaders: Leader[] = [
   },
 ];
 
-export type CareerPath = { n: string; name: string; href: string; text: string; programmes: string[] };
+export type CareerPath = { n: string; name: string; highlight?: string; href: string; text: string; programmes: string[] };
 
 /** "Choose Your Career Path": hrefs come from DEPARTMENTS (lib/courses) by label. */
 export const careerPaths: (Omit<CareerPath, "href"> & { dept: string })[] = [
   {
     n: "01",
-    name: "Aviation & Pilot Training",
+    name: "Aviation & Pilot Training - Zero to Cockpit",
+    highlight: "Pilot Training - Zero to Cockpit",
     dept: "Aviation",
     text: "ASET College of Science & Technology offers Aviation and Pilot Training programmes at its Chennai campus, combining academic education with industry exposure and practical aviation training. The programmes include B.Sc. Aviation, BBA Airline & Airport Management, MBA Airline & Airport Management, Commercial Pilot Licence (CPL) training and DGCA Ground Classes.The department's industry engagement includes an MoU with the Airports Authority of India (AAI), providing opportunities for internships and practical exposure. Students also benefit from aviation-related visits and learning activities involving Chennai International Airport, ISRO and Air Traffic Control.For aspiring pilots, ASET provides a connected training pathway through its dedicated approved Flying Training Organisation (FTO), M.R. ASET Aviation Pvt. Ltd., at Thoothukudi. The facility has three aircraft for practical flight training, supporting eligible students in their pilot-training journey.",
     programmes: ["B.Sc Aviation", "BBA Airline & Airport Management", "MBA Airline & Airport Management", "Commercial Pilot License (CPL)", "DGCA Ground Classes"],

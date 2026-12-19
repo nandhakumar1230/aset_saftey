@@ -138,12 +138,40 @@ export function Header() {
                           </div>
                         </div>
                       ) : (
-                        <Link key={dept.href} href={dept.href} prefetch={false} onClick={choose(item.label)} aria-current={dept.href === pathname ? "page" : undefined}>
-                          {dept.label}
-                        </Link>
+                        <div className="nav-sub" key={dept.href}>
+                          <Link className="nav-sub__link" href={dept.href} prefetch={false} onClick={choose(item.label)} aria-current={dept.href === pathname ? "page" : undefined}>
+                            {dept.label}
+                          </Link>
+                        </div>
                       ),
                     )}
                   </div>
+                ) : item.drop.some((d) => d.items?.length) ? (
+                <div className="nav-drop has-submenus">
+                  {item.drop.map((d) =>
+                    d.items?.length ? (
+                      <div className="nav-sub" key={d.href}>
+                        <Link className="nav-sub__link" href={d.href} prefetch={false} onClick={choose(item.label)} aria-current={d.href === pathname ? "page" : undefined}>
+                          {d.label}
+                          <Chevron />
+                        </Link>
+                        <div className="nav-sub__menu">
+                          {d.items.map((sub) => (
+                            <Link key={sub.href} href={sub.href} prefetch={false} onClick={choose(item.label)} aria-current={sub.href === pathname ? "page" : undefined}>
+                              {sub.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="nav-sub" key={d.href}>
+                        <Link className="nav-sub__link" href={d.href} prefetch={false} onClick={choose(item.label)} aria-current={d.href === pathname ? "page" : undefined}>
+                          {d.label}
+                        </Link>
+                      </div>
+                    ),
+                  )}
+                </div>
                 ) : (
                 <div className="nav-drop">
                   {item.drop.map((d) =>
@@ -182,10 +210,10 @@ export function Header() {
         <Link className="nav-cta" href="/contact" prefetch={false} onClick={close}>
           Contact
         </Link>
-        <a className="nav-wa" href={site.whatsapp} target="_blank" aria-label="Chat on WhatsApp" onClick={close}>
+        <a className="nav-wa" href="https://wa.me/917550050281" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" onClick={close}>
           <img src="/assets/img/whatsapp.webp" alt="" width={40} height={38} />
         </a>
-        <a className="nav-phone" href={`tel:${site.phoneHref}`} aria-label={`Call ${site.phone}`}>
+        <a className="nav-phone" href="tel:+917550050281" aria-label="Call +91 75500 50281">
           {/* Phones show just this icon; the number is shown wherever it fits. */}
           <svg className="nav-phone__icon" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -198,7 +226,7 @@ export function Header() {
             />
           </svg>
           <span className="nav-phone__num">
-            <Roll text={site.phone} />
+            <Roll text="+91 75500 50281" />
           </span>
         </a>
         <button

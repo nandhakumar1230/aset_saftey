@@ -229,6 +229,7 @@
   .ab-path__head button { display: grid; grid-template-columns: 96px 1fr 28px; align-items: center; width: 100%; min-height: 64px; padding: 26px 24px; text-align: left; }
   .ab-path__n { font-family: var(--ab-serif); font-size: 40px; line-height: 1; color: var(--red); }
   .ab-path__name { font-family: var(--ab-serif); font-weight: 500; font-size: 30px; line-height: 1.2; transition: transform 0.4s var(--ease); }
+  .ab-path__highlight { color: var(--red); }
   .ab-path.is-open .ab-path__name { transform: translateX(8px); }
   .ab-path__plus { position: relative; width: 22px; height: 22px; }
   .ab-path__plus::before, .ab-path__plus::after { content: ""; position: absolute; left: 0; top: 10px; width: 22px; height: 2px; background: var(--ab-ink); transition: transform 0.4s var(--ease); }

@@ -22,5 +22,6 @@ export const FORM_LABELS: Record<string, string> = {
   registration: "Placement registration",
   alumni: "Alumni registration",
   contact: "Contact enquiry",
+  brochure: "Brochure download",
 };
 export const formLabel = (f: string) => FORM_LABELS[f] ?? f;

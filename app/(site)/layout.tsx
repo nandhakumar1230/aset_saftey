@@ -5,6 +5,7 @@ import { ChatWidget } from "@/components/ChatWidget";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { RibbonBackground } from "@/components/RibbonBackground";
+import { SideTabs } from "@/components/SideTabs";
 import { SiteEffects } from "@/components/SiteEffects";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { pageMeta } from "@/lib/meta";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <Footer />
+        <SideTabs />
         <SmoothScroll />
         <SiteEffects />
         <ChatWidget />
