@@ -10,7 +10,8 @@ import { site } from "@/lib/site";
 // About, Admission, Departments, Student and Placement open menus (the last three after asetsafety.ac.in's
 // menus); Blogs is a page; the red Contact button links to the contact page.
 // On a course page, Departments links to the page's own programmes table.
-type DropLink = { label: string; href: string; external?: boolean };
+type SubLink = { label: string; href: string; external?: boolean };
+type DropLink = { label: string; href: string; external?: boolean; items?: SubLink[] };
 type NavItem = { label: string; href: string; drop?: DropLink[]; external?: boolean };
 
 const COURSE_PATHS = new Set(DEPARTMENTS.map((d) => d.href));
@@ -91,7 +92,8 @@ export function Header() {
     close();
   };
   const onCourse = COURSE_PATHS.has(pathname);
-  const departmentNav = pathname?.endsWith("-coimbatore") ? COIMBATORE_DEPARTMENT_NAV : DEPARTMENT_NAV;
+  const isCoimbatore = pathname === "/coimbatore" || pathname === "/about/coimbatore" || Boolean(pathname?.endsWith("-coimbatore"));
+  const departmentNav = isCoimbatore ? COIMBATORE_DEPARTMENT_NAV : DEPARTMENT_NAV;
   const nav = NAV(onCourse);
 
   return (
@@ -162,6 +164,13 @@ export function Header() {
                             </Link>
                           ))}
                         </div>
+                      </div>
+                    ) : d.external ? (
+                      <div className="nav-sub" key={d.href}>
+                        <a className="nav-sub__link" href={d.href} target="_blank" rel="noopener noreferrer" onClick={choose(item.label)}>
+                          <span>{d.label}</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
                       </div>
                     ) : (
                       <div className="nav-sub" key={d.href}>

@@ -149,6 +149,7 @@ a:hover > .roll::after, a:focus-visible > .roll::after { transform: translateY(-
   .site-nav.is-open .nav-item.is-expanded .nav-drop { display: block; }
   .site-nav.is-open .nav-drop.has-submenus { padding: 0 0 8px; }
   .site-nav.is-open .nav-sub__link { padding: 8px 10px !important; }
+  .site-nav.is-open .nav-sub__link .chev { transform: none; }
   .site-nav.is-open .nav-sub__menu { position: static; width: auto; max-height: none; padding: 0 0 0 12px; margin: 0 0 8px 10px; border: 0; border-left: 1px solid rgba(255, 255, 255, 0.2); border-radius: 0; background: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
   .site-nav.is-open .nav-sub__menu::before { display: none; }
   .site-nav.is-open .nav-cta {

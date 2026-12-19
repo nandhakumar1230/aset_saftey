@@ -16,6 +16,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = new Set(["/", "/about/coimbatore", "/about/examination", "/about/placement"]);
   for (const l of [...DEPARTMENTS, ...ABOUT, ...ADMISSION, ...STUDENT, ...PLACEMENT, ...OTHER]) {
     if (!("external" in l && l.external) && !l.href.includes("#")) paths.add(l.href);
+    if ("items" in l && Array.isArray(l.items)) {
+      for (const sub of l.items) if (!sub.href.includes("#")) paths.add(sub.href);
+    }
   }
   for (const p of ["/aviation/bsc-aviation", "/placement/testimonials", "/student/news", "/faculty-name-list", "/credits"]) paths.add(p);
   for (const course of aviationProgrammes) paths.add(`/aviation/${course.slug}`);

@@ -18,7 +18,14 @@ type MenuLink = { label: string; href: string; external?: boolean; items?: { lab
 
 /** The About us pages, in header menu order, then the student portal and the journal. */
 export const ABOUT: MenuLink[] = [
-  { label: "Overview", href: "/about" },
+  {
+    label: "Overview",
+    href: "/about",
+    items: [
+      { label: "Overview – Chennai", href: "/about" },
+      { label: "Overview – Coimbatore", href: "/coimbatore" },
+    ],
+  },
   { label: "Campuses", href: "/about/campuses" },
   { label: "Campus Life", href: "/about/campus-life" },
   { label: "Gallery", href: "/about/campus-life#gallery" },

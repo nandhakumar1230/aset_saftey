@@ -16,7 +16,7 @@ import { PilotRoute } from "@/components/about/PilotRoute";
 import { Rich } from "@/components/about/Rich";
 import { StatRow } from "@/components/about/StatRow";
 import * as o from "@/lib/about/overview-coimbatore";
-import { CAMPUSES, WHATSAPP, collegeJsonLd, faqJsonLd } from "@/lib/about/shared";
+import { CAMPUSES, collegeJsonLd, faqJsonLd } from "@/lib/about/shared";
 import { img } from "@/lib/assets";
 import { DEPARTMENTS } from "@/lib/courses";
 import { pageMeta } from "@/lib/meta";
@@ -25,12 +25,12 @@ import "@/app/styles/pages/about.css";
 // The CEO's couplet only: Tamil glyphs, loaded on this page alone.
 const tamil = Noto_Serif_Tamil({ subsets: ["tamil"], weight: ["500"], display: "swap" });
 
-export const metadata: Metadata = pageMeta(o.meta.title, o.meta.description, "/about");
+export const metadata: Metadata = pageMeta(o.meta.title, o.meta.description, "/coimbatore");
 
 const paths = o.careerPaths.map(({ dept, ...p }) => ({ ...p, href: DEPARTMENTS.find((d) => d.label === dept)?.href ?? "/" }));
 
-/** About / Overview: who ASET is, its leadership, departments, pilot pathway, partnerships and campuses. */
-export default function AboutPage() {
+/** About / Overview — Coimbatore: who ASET Coimbatore is, its leadership, departments, pilot pathway, partnerships and campuses. */
+export default function CoimbatoreOverviewPage() {
   return (
     <PageMain css="about">
       <AboutHero {...o.hero} photo="about-hero-overview" />
@@ -39,7 +39,7 @@ export default function AboutPage() {
 
       <section className="ab-section" aria-labelledby="why-title">
         <div className="ab-wrap">
-          <Head title={o.why.title} id="why-title" eyebrow="About ASET" />
+          <Head title={o.why.title} id="why-title" eyebrow="About ASET Coimbatore" />
           <div className="ab-split">
             <div className="ab-prose ab-prose--hl" data-reveal="up">
               {o.why.paras.map((p) => (
@@ -49,7 +49,7 @@ export default function AboutPage() {
               ))}
             </div>
             <figure className="ab-split__photo" data-reveal="up">
-              <img src="/assets/img/about-campus-chennai.webp" alt="The ASET College campus in Chennai" width={768} height={512} loading="lazy" />
+              <img src="/assets/img/about-campus-coimbatore.webp" alt="The ASET College campus in Coimbatore" width={768} height={512} loading="lazy" />
             </figure>
           </div>
           <div className="ab-why-content ab-prose" data-reveal="up">
@@ -59,7 +59,7 @@ export default function AboutPage() {
             </ul>
 
             <h3>Industry Exposure &amp; Career Opportunities</h3>
-            <p>ASET College of Science & Technology combines academic learning with practical training and industry exposure. Chennai campus students benefit from monthly industrial visits, expert-led seminars, technical workshops and internship opportunities.</p>
+            <p>ASET College of Science &amp; Technology combines academic learning with practical training and industry exposure. Coimbatore campus students benefit from monthly industrial visits, expert-led seminars, technical workshops and internship opportunities.</p>
             <p>The institution facilitates 100% internship opportunities and provides 100% placement assistance, supported by final-year placement drives and professional development activities. Its industry collaborations include an MoU with the Airports Authority of India (AAI) for internship and industry exposure, and a student exchange MoU with NITTTR for academic development.</p>
             <div className="ab-why-industries">
               {o.why.opportunities.map((industry) => (
@@ -111,7 +111,7 @@ export default function AboutPage() {
                 The three steps at ASET Flying School <span aria-hidden="true">→</span>
               </Link>
             </div>
-            <PilotRoute />
+            <PilotRoute city="coimbatore" />
           </div>
           <div className="ab-box" data-reveal="up">
             <p className="ab-eyebrow">{o.pilot.degree.eyebrow}</p>
@@ -208,7 +208,7 @@ export default function AboutPage() {
 
       <section className="ab-section" aria-labelledby="campuses-title">
         <div className="ab-wrap">
-          <Head title="Our Campuses" id="campuses-title" eyebrow="Chennai & Coimbatore" />
+          <Head title="Our Campuses" id="campuses-title" eyebrow="Coimbatore & Chennai" />
           <ul className="ab-ledger" data-stagger="80">
             {[CAMPUSES.coimbatore, CAMPUSES.chennai].map((c) => (
               <li key={c.key} data-reveal="up">
@@ -242,8 +242,8 @@ export default function AboutPage() {
         title={o.cta.title}
         heading={o.cta.heading}
         text={o.cta.text}
-        primary={{ label: "Apply Now", href: WHATSAPP, external: true }}
-        secondary={{ label: "Call +91 91594 99973", href: "tel:+919159499973" }}
+        primary={{ label: "Apply Now", href: o.COIMBATORE_WHATSAPP, external: true }}
+        secondary={{ label: "Call +91 91594 99975", href: "tel:+919159499975" }}
       />
       <JsonLd data={[collegeJsonLd(), faqJsonLd(o.faqs)]} />
     </PageMain>

@@ -342,7 +342,7 @@ export const campusLine = {
   email: "contact@asetsafety.ac.in",
   web: "www.asetcollege.ac.in",
 };
-export const COIMBATORE_WHATSAPP = campusLine.whatsapp;
+export const COIMBATORE_WHATSAPP = "https://wa.me/919159499975";
 
 export const faqs: Faq[] = [
   [

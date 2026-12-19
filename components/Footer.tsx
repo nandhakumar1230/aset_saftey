@@ -28,7 +28,7 @@ const LOCATION = [{ label: "Coimbatore", href: "/bsc-aviation-training-coimbator
 
 export function Footer() {
   const pathname = usePathname();
-  const showLocation = !(pathname?.endsWith("-coimbatore") ?? false);
+  const showLocation = !(pathname === "/coimbatore" || pathname === "/about/coimbatore" || (pathname?.endsWith("-coimbatore") ?? false));
 
   return (
     <footer className="site-footer">
