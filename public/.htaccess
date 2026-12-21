@@ -26,6 +26,15 @@ RewriteRule ^api/forms/([a-zA-Z0-9_-]+)/?$ /api/contact.php?form=$1 [QSA,L]
 # Route counselling enquiries to contact.php
 RewriteRule ^api/enquiry/?$ /api/contact.php?form=counselling [QSA,L]
 
+# Route brochure lead submissions to contact.php
+RewriteRule ^api/brochure/?$ /api/contact.php?form=brochure [QSA,L]
+
+# Route live-class API requests to live-class.php
+RewriteRule ^api/live-class/active/?$ /api/live-class.php?action=active [QSA,L]
+RewriteRule ^api/live-class/start/?$ /api/live-class.php?action=start [QSA,L]
+RewriteRule ^api/live-class/([^/]+)/end/?$ /api/live-class.php?action=end&id=$1 [QSA,L]
+RewriteRule ^api/live-class/([^/]+)/join/?$ /api/live-class.php?action=join&id=$1 [QSA,L]
+
 # Route analytics ping to 204 No Content
 RewriteRule ^api/t/?$ - [R=204,L]
 

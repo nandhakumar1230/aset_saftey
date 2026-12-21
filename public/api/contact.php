@@ -103,6 +103,7 @@ $allowedFields = [
     'registration' => ['fullName', 'dob', 'nationality', 'gender', 'maritalStatus', 'religion', 'mobile', 'telephone', 'email', 'confirmEmail', 'resume', 'address', 'city', 'postalCode', 'state', 'country', 'school', 'schoolCity', 'schoolCountry', 'highestQualification', 'year', 'programmeLevel', 'discipline', 'preferredCourse'],
     'alumni' => ['name', 'email', 'mobile', 'fatherName', 'batch', 'registrationNumber', 'yearOfPassing'],
     'contact' => ['name', 'mobile', 'email', 'course', 'campus', 'message'],
+    'brochure' => ['name', 'contact', 'city', 'mobile', 'campus', 'course'],
 ];
 
 $form = is_string($payload['form'] ?? null) && $payload['form'] !== ''
@@ -145,7 +146,20 @@ $requiredByForm = [
     'registration' => ['fullName', 'dob', 'nationality', 'gender', 'maritalStatus', 'religion', 'mobile', 'telephone', 'email', 'confirmEmail', 'resume', 'address', 'city', 'postalCode', 'state', 'country', 'school', 'schoolCity', 'schoolCountry', 'highestQualification', 'year', 'programmeLevel', 'discipline', 'preferredCourse'],
     'alumni' => ['name', 'mobile', 'fatherName', 'batch', 'registrationNumber', 'yearOfPassing'],
     'contact' => ['name', 'mobile', 'campus', 'message'],
+    'brochure' => ['name'],
 ];
+
+if ($form === 'brochure') {
+    if (empty($values['mobile']) && !empty($values['contact'])) {
+        $values['mobile'] = $values['contact'];
+    }
+    if (empty($values['campus']) && !empty($values['city'])) {
+        $values['campus'] = $values['city'];
+    }
+    if (empty($values['course'])) {
+        $values['course'] = 'Brochure Download';
+    }
+}
 
 foreach ($requiredByForm[$form] as $field) {
     $value = $values[$field] ?? '';

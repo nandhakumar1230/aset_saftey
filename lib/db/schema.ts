@@ -363,3 +363,43 @@ export const auditLog = mysqlTable(
   },
   (table) => [index("idx_audit_at").on(table.at)],
 );
+
+// -----------------------------------------------------------------------------
+// 7. Live Classes (Google Meet Integration)
+// -----------------------------------------------------------------------------
+export const liveClassStatusEnum = ["LIVE", "ENDED"] as const;
+export type LiveClassStatus = (typeof liveClassStatusEnum)[number];
+
+export const liveClasses = mysqlTable(
+  "live_classes",
+  {
+    id: char("id", { length: 36 }).primaryKey(),
+    title: varchar("title", { length: 255 }).notNull().default("Live Session"),
+    meetingUri: varchar("meeting_uri", { length: 500 }).notNull(),
+    spaceName: varchar("space_name", { length: 255 }).notNull(),
+    status: mysqlEnum("status", liveClassStatusEnum).notNull().default("LIVE"),
+    createdAt: datetime("created_at", { mode: "string", fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+    endedAt: datetime("ended_at", { mode: "string", fsp: 3 }),
+  },
+  (table) => [index("idx_live_classes_status_created").on(table.status, table.createdAt)],
+);
+
+export const liveClassJoins = mysqlTable(
+  "live_class_joins",
+  {
+    id: bigint("id", { mode: "number" }).autoincrement().primaryKey(),
+    classId: char("class_id", { length: 36 })
+      .notNull()
+      .references(() => liveClasses.id, { onDelete: "cascade" }),
+    userId: char("user_id", { length: 36 }).references(() => users.id, {
+      onDelete: "set null",
+    }),
+    userEmail: varchar("user_email", { length: 255 }),
+    joinedAt: datetime("joined_at", { mode: "string", fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+  },
+  (table) => [index("idx_live_class_joins_class").on(table.classId, table.joinedAt)],
+);
