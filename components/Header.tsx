@@ -222,7 +222,7 @@ export function Header() {
         <a className="nav-wa" href="https://wa.me/917550050281" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" onClick={close}>
           <img src="/assets/img/whatsapp.webp" alt="" width={40} height={38} />
         </a>
-        <a className="nav-phone" href="tel:+917550050281" aria-label="Call +91 75500 50281">
+        <a className="nav-phone" href="tel:+917350550281" aria-label="Call +91 73505 50281">
           {/* Phones show just this icon; the number is shown wherever it fits. */}
           <svg className="nav-phone__icon" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -235,7 +235,7 @@ export function Header() {
             />
           </svg>
           <span className="nav-phone__num">
-            <Roll text="+91 75500 50281" />
+            <Roll text="+91 73505 50281" />
           </span>
         </a>
         <button
