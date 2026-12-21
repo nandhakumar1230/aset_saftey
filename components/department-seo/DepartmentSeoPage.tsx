@@ -1,10 +1,9 @@
-import fs from "fs";
-import path from "path";
 import { JsonLd } from "@/components/about/JsonLd";
 import { PageMain } from "@/components/PageMain";
 import { pageMeta } from "@/lib/meta";
 import type { DepartmentSeoEntry } from "@/lib/department-seo/catalog";
 import { localizeHtmlForCoimbatore } from "@/lib/department-seo/coimbatore";
+import { departmentSeoTsxModules } from "@/lib/department-seo/tsx";
 import { DepartmentSeoBody } from "./DepartmentSeoBody";
 import "@/app/styles/pages/home.css";
 import "@/app/styles/pages/landing.css";
@@ -15,10 +14,10 @@ export function departmentSeoMetadata(entry: DepartmentSeoEntry) {
 }
 
 export function DepartmentSeoPage({ entry }: { entry: DepartmentSeoEntry }) {
-  const dir = path.join(process.cwd(), "lib/department-seo/pages");
-  const rawHtml = fs.readFileSync(path.join(dir, entry.file), "utf8");
+  const mod = departmentSeoTsxModules[entry.file];
+  const rawHtml = mod?.html ?? "";
   const html = entry.location === "coimbatore" ? localizeHtmlForCoimbatore(rawHtml, entry) : rawHtml;
-  const css = fs.readFileSync(path.join(dir, entry.file.replace(/\.html$/, ".css")), "utf8");
+  const css = mod?.css ?? "";
   return (
     <PageMain css="home" bodyClass={entry.bodyClass}>
       <style dangerouslySetInnerHTML={{ __html: css }} />

@@ -38,7 +38,7 @@ const HOME_FAQS: [string, string][] = [
 ];
 
 /** FAQ (live "FAQ"): search box filtering a numbered accordion (behaviour from SiteEffects). */
-export function HomeFaq({ items = HOME_FAQS }: { items?: [string, string][] }) {
+export function HomeFaq({ items = HOME_FAQS, numbered = true }: { items?: [string, string][]; numbered?: boolean }) {
   return (
     <section className="faq" id="faq">
       <div className="faq__inner">
@@ -56,7 +56,7 @@ export function HomeFaq({ items = HOME_FAQS }: { items?: [string, string][] }) {
           {items.map(([q, a], i) => (
             <div key={q} className="acc-item faq__item" data-filter-item="">
               <button className="acc-head" type="button">
-                <span className="faq__n">{String(i + 1).padStart(2, "0")}</span>
+                {numbered && <span className="faq__n">{String(i + 1).padStart(2, "0")}</span>}
                 <span className="faq__q">{q}</span>
                 <span className="faq__plus acc-icon acc-icon--plus">
                   <svg viewBox="0 0 10 10" fill="none" aria-hidden="true">

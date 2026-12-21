@@ -29,7 +29,7 @@ export const fireSafety: Course = {
       "NEBOSH · IOSH · HABC",
     ],
     ledes: [
-      "ASET is a fire and safety institute in Chennai and Coimbatore offering a career-focused fire and safety course in Tamil Nadu, from B.Sc and M.Sc programs to an MBA in industrial safety management (MBA industrial management) and diploma courses. Fire and safety admission in Chennai and Coimbatore is open for 2026-27.",
+      "ASET is a fire and safety institute in Chennai and Coimbatore offering a career-focused fire and safety course in Tamil Nadu, from B.Sc and M.Sc programs to an MBA in industrial safety management (MBA industrial management) and diploma courses. Fire and safety admission in Chennai and Coimbatore is open for 2027-2028.",
       "Explore fire and safety courses with practical training: a fire and safety course in Chennai and Coimbatore with placement assistance, a safety engineering course Chennai students can join after 12th or a degree, and preparation for fire and safety jobs in Chennai for fresher candidates.",
     ],
     searches: [
@@ -84,7 +84,7 @@ export const fireSafety: Course = {
       {
         icon: "globe",
         title: "Strong Alumni Network for Fire and Safety Careers Worldwide",
-        text: "ASET’s fire and safety alumni are building careers in Dubai, Singapore and other countries. Join a fire and safety institute in Chennai and Coimbatore with a global network that supports your career. Fire and safety admission in Chennai and Coimbatore is open for 2026-27.",
+        text: "ASET’s fire and safety alumni are building careers in Dubai, Singapore and other countries. Join a fire and safety institute in Chennai and Coimbatore with a global network that supports your career. Fire and safety admission in Chennai and Coimbatore is open for 2027-2028.",
       },
     ],
     art: { src: "/assets/img/fs-why-engine.webp", width: 1600, height: 784, sky: "/assets/3d/fire-sky.webp" },
@@ -224,7 +224,7 @@ export const fireSafety: Course = {
       { title: "Personal counselling", text: "A one-on-one session with our Industrial Safety Head." },
       {
         title: "Enrollment",
-        text: "Secure your seat for 2026-27 at our fire and safety institute in Chennai and Coimbatore. Limited seats per batch.",
+        text: "Secure your seat for 2027-2028 at our fire and safety institute in Chennai and Coimbatore. Limited seats per batch.",
       },
     ],
     ctaWord: "SAFETY",

@@ -7,6 +7,9 @@ import { site } from "@/lib/site";
 /** "Admission process": ASET's four steps (when the page has them), the call to action, and both campuses. */
 export function LandingAdmission({ admission }: { admission: Course["admission"] }) {
   const tel = (n: string) => `tel:${n.replace(/\s/g, "")}`;
+  const campuses = admission.campuses
+    ? CAMPUSES.filter((c) => admission.campuses!.some((name) => c.name.toLowerCase().includes(name.toLowerCase())))
+    : CAMPUSES;
   return (
     <section className="lp-admission" id="admission">
       {admission.steps.length > 0 && (
@@ -48,8 +51,8 @@ export function LandingAdmission({ admission }: { admission: Course["admission"]
           </a>
         </div>
       </div>
-      <div className="lp-campuses">
-        {CAMPUSES.map((c) => (
+      <div className={`lp-campuses${campuses.length === 1 ? " lp-campuses--single" : ""}`}>
+        {campuses.map((c) => (
           <address key={c.name} className="lp-campus">
             <h3>{c.name}</h3>
             <p>

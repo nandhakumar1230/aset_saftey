@@ -194,7 +194,7 @@ export const logistics: Course = {
         text: "Get guided on BBA, MBA in logistics and supply chain management and diploma options that fit your goals.",
       },
       { title: "Personal counselling", text: "A one-on-one session with our Logistics & Shipping Head." },
-      { title: "Enrollment", text: "Secure your seat for 2026-27. Limited seats per batch for practical training." },
+      { title: "Enrollment", text: "Secure your seat for 2027-2028. Limited seats per batch for practical training." },
     ],
     ctaWord: "LOGISTICS",
   },

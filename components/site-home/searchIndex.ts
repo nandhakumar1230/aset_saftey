@@ -15,6 +15,7 @@ import { internships, training, visits } from "@/lib/placement/content";
 import { ALUMNI } from "@/lib/placement/testimonials";
 import * as admission from "@/lib/site-pages/admission";
 import * as contact from "@/lib/site-pages/contact";
+import * as achievements from "@/lib/site-pages/achievements";
 import * as privacy from "@/lib/site-pages/privacy";
 import * as rankHolders from "@/lib/site-pages/rank-holders";
 import * as student from "@/lib/site-pages/student";
@@ -69,6 +70,7 @@ export function buildSearchIndex(posts: ArticleCard[]): SearchEntry[] {
     { title: "Apply Online", url: "/admission/apply", snippet: admission.apply.meta.description, data: admission.apply },
     { title: "Student Events", url: "/student/events", snippet: student.events.meta.description, data: student.events },
     { title: "University Rank Holders", url: "/student/university-rank-holders", snippet: rankHolders.meta.description, data: rankHolders },
+    { title: "Achievements", url: "/student/achievements", snippet: achievements.meta.description, data: achievements },
     { title: "Alumni", url: "/student/alumni", snippet: student.alumni.meta.description, data: student.alumni },
     { title: "News & Events", url: "/student/news", snippet: "International partnerships, summits and milestones from ASET College.", data: news },
     { title: "Blog", url: "/blog", snippet: "Career guides, industry trends and campus stories from ASET College.", data: [] },

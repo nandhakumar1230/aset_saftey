@@ -63,7 +63,7 @@ export type Course = {
   department: string;
   meta: { title: string; description: string };
   hero: {
-    /** Flight-board strip entries, e.g. ["Chennai & Coimbatore", "Department of …", "Admissions open 2026-2027"]. */
+    /** Flight-board strip entries, e.g. ["Chennai & Coimbatore", "Department of …", "Admissions open 2027-2028"]. */
     board: string[];
     /** Two title lines; the second is red, e.g. ["LOGISTICS COLLEGE", "IN CHENNAI"]. */
     titleLines: [string, string];
@@ -81,6 +81,8 @@ export type Course = {
     counsellorSubtitle: string;
     /** Optional photo shown softly behind the hero (pages without a 3D scene). */
     backdrop?: string;
+    /** Optional campus choices for the counselling form (defaults to site.campuses). */
+    campuses?: readonly string[];
   };
   /** Moving logo strip under the hero. */
   logos: { label: string; items: { name: string; src: string }[] };
@@ -114,6 +116,8 @@ export type Course = {
     ctaText?: string;
     /** Extra lines under it, e.g. helpline numbers and hours. */
     ctaLines?: string[];
+    /** Optional campus filter for the campus address cards (defaults to all campuses). */
+    campuses?: readonly string[];
   };
   faqs: [string, string][];
 };

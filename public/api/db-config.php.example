@@ -36,4 +36,18 @@ return [
         'from_name'  => 'ASET College Admissions',
         'alert_to'   => 'admissions@asetsafety.ac.in',
     ],
+
+    // reCAPTCHA v2 checkbox keys. The secret stays server-side and is never
+    // returned by /api/recaptcha-config.
+    'recaptcha' => [
+        'site_key'   => 'your_recaptcha_site_key',
+        'secret_key' => 'your_recaptcha_secret_key',
+    ],
+
+    // Google Meet API OAuth 2.0 credentials for /live-class
+    'google_meet' => [
+        'client_id'     => 'your_google_oauth_client_id',
+        'client_secret' => 'your_google_oauth_client_secret',
+        'refresh_token' => 'your_google_oauth_refresh_token',
+    ],
 ];

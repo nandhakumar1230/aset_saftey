@@ -3,7 +3,7 @@ import { PLACEMENT_PAGES } from "@/lib/placement/pages";
 import { PlIcon } from "./PlIcon";
 
 /** "More from Placement": cards linking the other placement pages (the current one is left out). */
-export function RelatedRail({ current }: { current: string }) {
+export function RelatedRail({ current, exclude = [] }: { current: string; exclude?: string[] }) {
   return (
     <section className="ab-section pl-rail" aria-labelledby="pl-rail-title">
       <div className="ab-wrap">
@@ -14,7 +14,7 @@ export function RelatedRail({ current }: { current: string }) {
           </h2>
         </header>
         <ul className="pl-rail__list">
-          {PLACEMENT_PAGES.filter((p) => p.href !== current).map((p) => (
+          {PLACEMENT_PAGES.filter((p) => p.href !== current && !exclude.includes(p.href)).map((p) => (
             <li key={p.href}>
               <Link className="pl-rail__card" href={p.href} prefetch={false}>
                 <span className="pl-icon">

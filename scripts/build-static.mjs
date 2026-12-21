@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -46,9 +46,11 @@ if (fs.existsSync(postsJsonPath)) {
   console.log(`✓ Search index generated (${searchIndex.length} articles).`);
 }
 
-// 2. Isolate server-only files into server-runtime/
-console.log('📁 Isolating server-runtime files temporarily for static export...');
-fs.mkdirSync(path.join(rootDir, 'server-runtime'), { recursive: true });
+// 2. Temporarily move server-only routes out of Next's app tree. Keep this
+// staging directory separate from server-runtime/, which may contain a user's
+// saved runtime files from an earlier export attempt.
+console.log('📁 Isolating server-only files temporarily for static export...');
+const stagingDir = fs.mkdtempSync(path.join(rootDir, '.static-export-'));
 
 const moves = [
   { src: 'proxy.ts', dest: 'server-runtime/proxy.ts' },
@@ -58,23 +60,24 @@ const moves = [
 ];
 
 const movedList = [];
-for (const { src, dest } of moves) {
-  const srcPath = path.join(rootDir, src);
-  const destPath = path.join(rootDir, dest);
-  if (fs.existsSync(srcPath)) {
-    fs.renameSync(srcPath, destPath);
-    movedList.push({ srcPath, destPath });
-    console.log(`  Moved ${src} -> ${dest}`);
-  }
-}
-
 try {
+  for (const { src, dest } of moves) {
+    const srcPath = path.join(rootDir, src);
+    const destPath = path.join(stagingDir, dest);
+    if (fs.existsSync(srcPath)) {
+      fs.mkdirSync(path.dirname(destPath), { recursive: true });
+      fs.renameSync(srcPath, destPath);
+      movedList.push({ srcPath, destPath });
+      console.log(`  Moved ${src} -> ${dest}`);
+    }
+  }
+
   // 3. Build Next.js static export using webpack (bypasses Turbopack Google Font query parser bug)
   console.log('⚡ Running Next.js static export build...');
   // Clean .next cache to avoid stale font artifacts
   fs.rmSync(path.join(rootDir, '.next'), { recursive: true, force: true });
 
-  execSync('npx next build --webpack', {
+  execFileSync(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['next', 'build', '--webpack'], {
     cwd: rootDir,
     stdio: 'inherit',
     env: {
@@ -107,7 +110,7 @@ try {
     fs.unlinkSync(zipFile);
   }
 
-  execSync('zip -r -q ../cpanel-upload.zip .', { cwd: outDir, stdio: 'inherit' });
+  execFileSync('zip', ['-r', '-q', zipFile, '.'], { cwd: outDir, stdio: 'inherit' });
 
   const stats = fs.statSync(zipFile);
   const mb = (stats.size / (1024 * 1024)).toFixed(1);
@@ -118,8 +121,10 @@ try {
   console.log('🔄 Restoring server files back to app/ for local runtime...');
   for (const { srcPath, destPath } of movedList) {
     if (fs.existsSync(destPath)) {
+      fs.mkdirSync(path.dirname(srcPath), { recursive: true });
       fs.renameSync(destPath, srcPath);
     }
   }
+  fs.rmSync(stagingDir, { recursive: true, force: true });
   console.log('✓ All server files restored to original locations.');
 }

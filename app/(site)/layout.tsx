@@ -5,7 +5,9 @@ import { ChatWidget } from "@/components/ChatWidget";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { RibbonBackground } from "@/components/RibbonBackground";
+import { SideTabs } from "@/components/SideTabs";
 import { SiteEffects } from "@/components/SiteEffects";
+import { LiveClassBanner } from "@/components/live-class/LiveClassBanner";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { pageMeta } from "@/lib/meta";
 import { Antonio, Noto_Serif } from "next/font/google";
@@ -22,8 +24,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`no-js ${antonio.variable} ${notoSerif.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || []; window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'}); function gtag(){dataLayer.push(arguments);} gtag('js', new Date());` }} />
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M3GPG3Q8" />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TPKVQKQ8" />
+        <script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());` }} />
         {/* Scroll reveals start hidden only once JS runs (`js`); without it every section shows as is. */}
         <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.replace("no-js","js")` }} />
       </head>
@@ -32,6 +34,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <Footer />
+        <SideTabs />
+        <LiveClassBanner />
         <SmoothScroll />
         <SiteEffects />
         <ChatWidget />

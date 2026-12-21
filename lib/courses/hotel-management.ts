@@ -11,13 +11,13 @@ export const hotelManagement: School = {
   path: "/hotel-management",
   department: "Hotel Management",
   meta: {
-    title: `Hotel Management Courses in Chennai & Coimbatore | B.Sc Catering & Hotel Administration | ${site.name}`,
+    title: `Hotel Management Courses in Coimbatore | B.Sc Catering & Hotel Administration | ${site.name}`,
     description:
-      "B.Sc Catering & Hotel Administration, MBA Hospitality Management and a Professional Diploma in Aviation & Hospitality at ASET, Chennai and Coimbatore. Hands-on labs, internships and 100% placement support.",
+      "B.Sc Catering & Hotel Administration, MBA Hospitality Management and a Professional Diploma in Aviation & Hospitality at ASET, Coimbatore. Hands-on labs, internships and 100% placement support.",
   },
   hero: {
-    board: ["Chennai & Coimbatore", "Department of Hotel Management & Culinary Arts", "Admissions open 2027-28"],
-    titleLines: ["HOTEL MANAGEMENT COURSES", "IN CHENNAI & COIMBATORE"],
+    board: ["Coimbatore", "Department of Hotel Management & Culinary Arts", "Admissions open 2027-28"],
+    titleLines: ["HOTEL MANAGEMENT COURSES", "IN COIMBATORE"],
     icon: "cloche",
     programmes: ["B.Sc Catering & Hotel Administration", "MBA Hospitality Management", "Short Courses"],
     ledes: [
@@ -25,6 +25,7 @@ export const hotelManagement: School = {
     ],
     brochure: "/brochures/aset-2026.pdf",
     counsellorSubtitle: "ASET College · Hotel Management",
+    campuses: ["Coimbatore"],
   },
   logos: {
     label: "Hotel and hospitality brands in ASET's network",
@@ -176,12 +177,13 @@ export const hotelManagement: School = {
     steps: [],
     ctaWord: "HOSPITALITY",
     ctaText: "Turn your passion into a profession. Call us for more details, or request a call back.",
-    ctaLines: ["Chennai: 91594 99973 / 74 · Coimbatore: 91594 99975 / 77"],
+    ctaLines: ["Coimbatore: 91594 99975 / 77"],
+    campuses: ["Coimbatore"],
   },
   faqs: [
     [
       "What hotel management courses does ASET offer?",
-      "ASET offers B.Sc Catering & Hotel Administration (3 years), the same programme with lateral entry (2 years), MBA Hospitality Management (2 years), and a short autonomous course: the Professional Diploma in Aviation & Hospitality Management (6 months). All are available at the Chennai and Coimbatore campuses.",
+      "ASET offers B.Sc Catering & Hotel Administration (3 years), the same programme with lateral entry (2 years), MBA Hospitality Management (2 years), and a short autonomous course: the Professional Diploma in Aviation & Hospitality Management (6 months). All are available at the Coimbatore campus.",
     ],
     [
       "What is the eligibility for B.Sc Catering & Hotel Administration?",
@@ -221,7 +223,7 @@ export const hotelManagement: School = {
     ],
     [
       "How do I contact the admissions team?",
-      "For Chennai, call 91594 99973 / 74. For Coimbatore, call 91594 99975 / 77. You can also message us on WhatsApp.",
+      "For Coimbatore, call 91594 99975 / 77. You can also message us on WhatsApp.",
     ],
   ],
 };

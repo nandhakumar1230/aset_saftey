@@ -375,6 +375,23 @@
   .rk-sno { width: 4.5em; font-family: var(--ab-serif); font-size: 16px; color: var(--red-600); font-variant-numeric: tabular-nums; }
   .rk-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 1px solid rgba(180, 130, 15, 0.28); border-radius: 999px; background: #fdf6e3; font-weight: 600; font-size: 12.5px; letter-spacing: 0.02em; text-transform: none; color: #8a5a00; }
   .rk-course { font-weight: 600; font-size: 14px; letter-spacing: 0.06em; color: var(--ab-ink); }
+
+  /* ---------- Student Achievements ---------- */
+  .ach-lead { max-width: 780px; margin: 0 auto 40px; padding: 24px 30px; border-left: 3px solid var(--red); background: #fff; box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.25); }
+  .ach-lead p { font-family: var(--ab-serif); font-size: 19px; line-height: 1.6; color: var(--ab-ink); }
+  .ach-lead p + p { margin-top: 10px; font-family: var(--f-sans); font-size: 16px; line-height: 1.65; color: var(--ab-text); }
+  .ach-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 1100px; margin-inline: auto; }
+  .ach-card { display: flex; min-width: 0; }
+  .ach-card__trigger { display: flex; flex-direction: column; width: 100%; padding: 0; border: 0; border-top: 3px solid var(--red); border-radius: 0 0 4px 4px; background: #fff; text-align: left; cursor: pointer; box-shadow: 0 18px 42px -28px rgba(0, 0, 0, 0.3); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); overflow: hidden; }
+  .ach-card__trigger:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -26px rgba(0, 0, 0, 0.38); }
+  .ach-card__trigger:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .ach-card__img { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; background: #ece8e3; overflow: hidden; }
+  .ach-card__img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transition: transform 0.7s var(--ease); }
+  .ach-card__trigger:hover .ach-card__img img { transform: scale(1.03); }
+  .ach-card__trigger:hover .rk-poster__zoom, .ach-card__trigger:focus-visible .rk-poster__zoom { opacity: 1; transform: none; }
+  .ach-card__body { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 20px 22px 22px; }
+  .ach-card__title { font-family: var(--ab-serif); font-weight: 500; font-size: 22px; line-height: 1.25; color: var(--ab-ink); }
+  .ach-card__cap { font-size: 15px; line-height: 1.55; color: var(--ab-text); }
 }
 
 /* JavaScript on: one step at a time, the JS buttons; off: every step, the native submit, no copy buttons. */
@@ -486,6 +503,10 @@
     .rk-batch tr { grid-template-columns: 2.5em minmax(0, 1fr); gap: 4px 10px; padding: 14px 0; }
     .rk-batch .rk-sno { grid-row: 1 / span 3; width: auto; }
     .rk-batch td:not(.rk-sno) { grid-column: 2; }
+    .ach-lead { padding: 18px 20px; margin-bottom: 28px; }
+    .ach-lead p { font-size: 17px; }
+    .ach-grid { grid-template-columns: 1fr; gap: 18px; }
+    .ach-card__body { padding: 18px 18px 20px; }
   }
 }
 
@@ -503,11 +524,11 @@
     /* Forms run edge to edge but keep the page's 20px gutter inside. */
     .sp-formcard { padding: 28px var(--ab-gutter) 32px; }
     .fm-step__intro { line-height: 1.55; }
-    /* Faculty list: the serial number in its own column, the name and role stacked beside it. */
+    /* Faculty list: the serial number in its own column, the name and details stacked beside it. */
     .sp-faculty tr { grid-template-columns: 2.4em minmax(0, 1fr); gap: 2px 8px; align-items: baseline; }
-    .sp-faculty td:first-child { grid-row: 1 / span 2; width: auto; font-family: var(--ab-serif); font-size: 15px; color: var(--red-600); }
+    .sp-faculty td:first-child { grid-row: 1 / span 4; width: auto; font-family: var(--ab-serif); font-size: 15px; color: var(--red-600); }
     .sp-faculty tbody th.ab-staff__name { font-size: 18px; line-height: 1.35; }
-    .sp-faculty td:last-child { grid-column: 2; font-size: 13.5px; line-height: 1.45; letter-spacing: 0.02em; }
+    .sp-faculty td:not(:first-child) { grid-column: 2; font-size: 13.5px; line-height: 1.45; letter-spacing: 0.02em; color: var(--ab-text); }
     /* Events: the long Management quote reads left-aligned behind a red rule. */
     .sp-quote { padding-left: 18px; border-left: 3px solid var(--red); text-align: left; }
     .sp-quote svg { width: 36px; height: 27px; margin: 0 0 14px; }

@@ -124,6 +124,26 @@ export const leaders: Leader[] = [
     ],
   },
   {
+    key: "vice-principal",
+    tab: "Vice Principal",
+    role: "Vice Principal Message",
+    name: "Prof. Dr. N. V. Suresh",
+    title: "Vice Principal, ASET College of Science and Technology, Chennai",
+    photo: "/assets/img/about-lead-vice-principal.jpg",
+    photoPosition: "50% 20%",
+    quote: {
+      text: "When a fire alarm rings, there is no time to look up the answer. People act on what they have learned and practised.",
+    },
+    body: [
+      "Dear Students,",
+      "When a fire alarm rings, there is no time to look up the answer. People act on what they have learned and practised. I often think of education in the same way. What you study here should stay with you when your employer, your team or a stranger needs your help.",
+      "At ASET College of Science and Technology, you may be training for work in fire and industrial safety, logistics and shipping, or aviation. Whichever you have chosen, others will depend on you to check things carefully and to speak up when something is wrong.",
+      "You can start building that habit now. Come to class on time. Finish your practical work even when nobody is checking it. If you have not understood a lesson, say so. I would much rather answer the same question twice than have you guess later at a work site.",
+      "College is also the place to find out what you are good at. Take part in a seminar, help organise an event or join a team. You may feel nervous the first time, and that is perfectly normal.",
+      "Our faculty and I are here to guide you. I wish you a safe and successful time at ASET.",
+    ],
+  },
+  {
     // The client's "Director Message" (Website corrections.pdf, 28 Oct 2026, p2), word for word; it replaces the
     // Vice-Principal's message.
     key: "director",
@@ -141,13 +161,14 @@ export const leaders: Leader[] = [
   },
 ];
 
-export type CareerPath = { n: string; name: string; href: string; text: string; programmes: string[] };
+export type CareerPath = { n: string; name: string; highlight?: string; href: string; text: string; programmes: string[] };
 
 /** "Choose Your Career Path": hrefs come from DEPARTMENTS (lib/courses) by label. */
 export const careerPaths: (Omit<CareerPath, "href"> & { dept: string })[] = [
   {
     n: "01",
-    name: "Aviation & Pilot Training",
+    name: "Aviation & Pilot Training - Zero to Cockpit",
+    highlight: "Pilot Training - Zero to Cockpit",
     dept: "Aviation",
     text: "ASET College of Science & Technology offers Aviation and Pilot Training programmes at its Chennai campus, combining academic education with industry exposure and practical aviation training. The programmes include B.Sc. Aviation, BBA Airline & Airport Management, MBA Airline & Airport Management, Commercial Pilot Licence (CPL) training and DGCA Ground Classes.The department's industry engagement includes an MoU with the Airports Authority of India (AAI), providing opportunities for internships and practical exposure. Students also benefit from aviation-related visits and learning activities involving Chennai International Airport, ISRO and Air Traffic Control.For aspiring pilots, ASET provides a connected training pathway through its dedicated approved Flying Training Organisation (FTO), M.R. ASET Aviation Pvt. Ltd., at Thoothukudi. The facility has three aircraft for practical flight training, supporting eligible students in their pilot-training journey.",
     programmes: ["B.Sc Aviation", "BBA Airline & Airport Management", "MBA Airline & Airport Management", "Commercial Pilot License (CPL)", "DGCA Ground Classes"],
@@ -261,34 +282,29 @@ export const careers: { name: string; icon: string; text: string }[] = [
   {
     name: "Aviation & Pilot Training",
     icon: "plane",
-    text: "Airlines, airport operations, cabin crew, ground handling, cargo, customer service and airport management. Pilot pathway students move towards commercial pilot careers; defence coaching supports AFCAT, NDA and Coast Guard aspirants.",
+    text: "Career pathways in commercial aviation, airline operations, airport management, cabin crew services, ground handling and air cargo. Pilot training students can pursue the commercial pilot licensing pathway, subject to meeting applicable requirements.",
   },
   {
     name: "Industrial Safety",
     icon: "helmet",
-    text: "Safety and fire officer roles in construction, oil & gas, manufacturing, shipping, aviation and power plants, in India and in Gulf countries. **Fire and safety jobs in Chennai for freshers** are available across these sectors, and the **fire and safety salary** depends on role, industry, certification and location.",
+    text: "Career opportunities as safety officers, fire and safety officers, HSE executives and industrial safety supervisors across construction, manufacturing, oil and gas, shipping, aviation and infrastructure.",
   },
   {
     name: "Shipping & Logistics",
     icon: "ship",
-    text: "Logistics executive, shipping coordinator, supply chain executive, warehouse supervisor and freight forwarding roles with port, cargo and e-commerce companies.",
+    text: "Career pathways in logistics coordination, shipping operations, supply chain management, warehouse operations, freight forwarding and cargo management across ports, shipping companies, e-commerce and logistics organisations.",
   },
   {
     name: "Management & Analytics",
     icon: "chart",
-    text: "HR, marketing and finance executives, business analyst, data analyst and business intelligence roles in IT, banking, finance and consulting.",
+    text: "Opportunities in human resources, marketing, business operations, finance, business analysis, logistics management and organisational administration across corporate and service sectors.",
   },
   {
     name: "Commerce",
     icon: "ledger",
-    text: "Chartered accountancy, cost and management accountancy, company secretaryship and ACCA careers in audit, tax, finance and corporate compliance.",
+    text: "Career pathways in accounting, taxation, auditing, financial services, corporate compliance and business administration, supported by commerce education and professional qualification pathways such as CA, CMA, CS and ACCA.",
   },
-  {
-    // ⚑ in the wireframe.
-    name: "Hotel Management",
-    icon: "cloche",
-    text: "Front office, food and beverage, housekeeping, events and guest relations roles in hotels, resorts, airlines and tourism.",
-  },
+
 ];
 
 export const iqac = {
@@ -315,72 +331,48 @@ export const campusLine = {
 
 export const faqs: Faq[] = [
   [
-    "What courses does ASET College offer?",
+    "How does ASET College of Science & Technology support students beyond classroom teaching?",
     "ASET offers programmes in Aviation and Pilot Training, Industrial Safety, Shipping & Logistics, Management Studies, ASET School of Commerce (CA / CMA / CS / ACCA + B.Com), Hotel Management and Information Technology, from certificate and diploma to undergraduate and postgraduate levels, at our Chennai and Coimbatore campuses.",
   ],
   [
-    "Why choose ASET as a fire and safety institute in Chennai and Coimbatore?",
-    "ASET offers fire and safety education in Chennai and Coimbatore with practical training, industrial visits, workshops, experienced mentors and placement support.",
+    "What practical learning opportunities do students receive at ASET?",
+    "Students participate in department-specific practical activities, laboratory sessions, industrial visits and technical workshops. These experiences help them understand how academic concepts are applied in professional environments.",
   ],
   [
-    "What fire and safety courses does ASET offer in Chennai and Coimbatore?",
-    "Our fire and safety courses include a Certificate, Diploma in Fire & Industrial Safety, B.Sc Fire & Industrial Safety Management (also with lateral entry), PG Diploma, M.Sc Industrial Safety & Hygiene and MBA in Environment & Industrial Safety. This also makes ASET a strong option for anyone looking for a safety engineering course in Chennai and Coimbatore. The Diploma and B.Sc programmes are common starting points for students seeking a fire and safety engineering pathway. Short courses such as NEBOSH, IOSH and Lead Auditor are also offered.",
+    "How does ASET College help students understand industry requirements?",
+    "ASET organises monthly industrial visits, expert-led seminars and workshops to familiarise students with workplace practices, industry expectations and developments in their respective fields.",
   ],
   [
-    "What is the fire and safety course fee in Chennai and Coimbatore?",
-    "The fire and safety course in Chennai and Coimbatore fee depends on the programme and its duration. Please call our admissions team or send an enquiry for the current fee structure. Education loans and hostel facilities are available.",
+    "What facilities are available to support practical education at ASET?",
+    "ASET provides air-conditioned smart classrooms, specialised laboratories, aircraft engines, a miniature Chennai Airport model, CADD-enabled computer laboratories and a library with more than 5,000 books.",
   ],
   [
-    "How do I apply for fire and safety admission in Chennai and Coimbatore?",
-    "Eligibility depends on the programme, from SSLC for some diplomas to HSC or a degree for others. Call our admissions team or scan the “To Apply” QR code on our brochure, and a counsellor will guide you through fire and safety admission in Chennai and Coimbatore, eligibility and documents.",
+    "How does ASET help students improve their communication and professional skills?",
+    "Students can participate in Corporate English, spoken Hindi and German language classes, along with bridge courses and outbound training programmes that support communication, confidence and personal development.",
   ],
   [
-    "Does ASET offer fire and safety courses in Chennai and Coimbatore with placement?",
-    "Yes. Our fire and safety course in Chennai and Coimbatore with placement support includes continuous career guidance, industry interaction and recruitment opportunities. ASET maintains 99% placement records across its programmes.",
+    "What academic achievements has ASET College recorded?",
+    "ASET reports more than 100 university rank holders and gold medallists across its academic programmes, along with a network of over 5,000 alumni in India and abroad.",
   ],
   [
-    "What jobs and salary can fire and safety graduates expect?",
-    "Graduates find roles in construction, oil & gas, manufacturing, shipping, aviation and power plants, in India and in Gulf countries. Fire and safety jobs in Chennai for freshers are available across these sectors. The fire and safety salary varies with the role, industry, certifications and location.",
+    "How does ASET support students in preparing for employment?",
+    "ASET provides placement assistance through career guidance, placement preparation, final-year placement drives and professional development activities to help students prepare for recruitment opportunities.",
   ],
   [
-    "Can I study an MBA in industrial safety management at ASET?",
-    "Yes. ASET offers an MBA in Environment & Industrial Safety, a programme that blends management skills with workplace safety. Students interested in an MBA in industrial management can also explore our MBA specialisations in Operations and Systems.",
-  ],
-  [
-    // ⚑ in the wireframe.
-    "Can students from Pondicherry or other parts of Tamil Nadu join?",
-    "Yes. We welcome students from Pondicherry and across Tamil Nadu who are looking for a fire and safety course in Pondicherry or the wider region. Hostel and transport facilities are available.",
-  ],
-  [
-    "Which aviation courses are available at ASET?",
-    "ASET offers B.Sc Aviation, BBA in Airline & Airport Management, MBA in Airline & Airport Management and Pilot Training. If you are searching for BSc aviation colleges in Chennai and Coimbatore, a BSc aviation course in Chennai and Coimbatore, BBA aviation colleges in Chennai and Coimbatore or an aviation course in Chennai and Coimbatore, ASET combines airport internships, in-flight training and industrial visits with placement support.",
-  ],
-  [
-    "What can I do with an MBA in airline and airport management?",
-    "An MBA in airline management, MBA in airport management or MBA in aviation business management prepares you for leadership roles in airline operations, airport management, cargo and ground services, and customer experience. ASET’s MBA in airline airport management covers all of these areas and includes internships through our MoU with the Airport Authority of India.",
-  ],
-  [
-    "Does ASET have its own flying school for pilot training?",
-    "Yes. ASET has its own flying school at Thoothukudi. Pilot training students study the theory papers at our Chennai campus and take flight training at Thoothukudi. B.Sc Aviation students are also taken to Thoothukudi for industrial visits and hands-on maintenance training.",
-  ],
-  [
-    "Which are the best colleges for BBA or MBA in logistics in Chennai and Coimbatore?",
-    "ASET is a popular choice among BBA logistics colleges in Chennai and Coimbatore and MBA logistics colleges in Chennai and Coimbatore. Our MBA in logistics and supply chain management (also searched as MBA supply chain management and logistics, MBA in SCM and logistics or MBA in logistics & supply chain management) is among the MBA shipping and logistics courses in Chennai and Coimbatore, and one of the MBA shipping and logistics colleges in Chennai and Coimbatore to combine tie-ups with the Logistics Sector Skill Council and recruiters such as DHL, Flipkart and Maersk.",
-  ],
-  [
-    "What does the MBA in Business Analytics cover?",
-    // The wireframe repeats "covers covers"; one is kept.
-    "Our MBA business analytics programme brings business analytics in MBA studies to life and covers data science, business intelligence and predictive analytics, with collaborations with SAS and KPMG. Our MBA also offers a Data Analytics specialisation, so if you are comparing MBA data analytics options, an MBA and analytics career, an MBA and data analytics career or a data scientist MBA pathway, ASET fits, and it is one of the business analytics masters programs designed to bridge academics and industry.",
+    "What international learning opportunities are available at ASET?",
+    "ASET provides international academic exposure through institutional collaborations and student exchange initiatives involving countries such as Malaysia, Singapore, Thailand and Indonesia.",
   ],
   [
     // ⚑ in the wireframe.
-    "Does ASET offer Hotel Management and CA, CMA, CS or ACCA with B.Com?",
-    "Yes. ASET School of Commerce offers CA / CMA / CS / ACCA + B.Com, so students can pursue a degree and a professional qualification together. ASET also offers a Hotel Management programme for careers in hospitality.",
+    "What extracurricular activities can students participate in at ASET?",
+    "Students can participate in AERO EXPO, ASET Rhythm Fest, annual sports events, cultural celebrations, student council activities, conferences and alumni gatherings.",
   ],
   [
-    "Is ASET College recognised?",
-    "ASET College of Science & Technology is approved by Alagappa University (AU/DCP/799/897), which holds a NAAC A++ grade, and has 13 years of experience in professional education.",
+    "How does ASET maintain connections with its former students?",
+    "ASET maintains an alumni network of more than 5,000 graduates across India and international destinations. Annual alumni meets and institutional activities provide opportunities for former students to stay connected with the college.",
   ],
+ 
+
 ];
 
 export const cta = {

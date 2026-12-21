@@ -22,7 +22,7 @@ export default function GlobalNotFound() {
   return (
     <html lang="en" className={`no-js ${antonio.variable} ${notoSerif.variable}`} suppressHydrationWarning>
       <head>
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M3GPG3Q8" />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TPKVQKQ8" />
         <script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());` }} />
         <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.replace("no-js","js")` }} />
       </head>

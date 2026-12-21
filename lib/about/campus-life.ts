@@ -45,14 +45,38 @@ export const routine = {
     {
       title: "Expert Lectures",
       text: "Hear from industry professionals and get real insight into your career.",
-      photo: "guest-speaker",
-      alt: "A guest speaker addressing students",
+      photo: "expert-lectures",
+      alt: "ASET Department of Aviation AERONEX stage event with industry guests and students",
       // ⚑ The client asked for "this video" here (28 Oct, p2) but its screenshot is a blank Instagram embed with no
       // link; this is the nearest Instagram link on that page. To confirm with the client.
       reel: { id: "Dd8_xZ1BZr0", path: "p" },
     },
     { title: "Industrial Visits", text: "See how industries actually work, beyond the classroom.", photo: "airport-tower", alt: "Aviation students on an airport visit" },
     { title: "Festival Celebrations", text: "Culture, colour and happiness bring the whole campus together.", photo: "onam-dance", alt: "Students dancing at the Pon Onam celebration" },
+    {
+      title: "International Educational Tours",
+      text: "Global industry exposure and cultural learning trips like our Thailand student tour.",
+      photo: "thailand-tour",
+      alt: "ASET College students during the Thailand Day 04 international educational tour",
+    },
+    {
+      title: "Annual Graduation Day",
+      text: "Celebrating degree and diploma graduates stepping into aviation, safety and logistics careers.",
+      photo: "graduation-day",
+      alt: "ASET College graduates on stage at the 9th Annual Graduation Day ceremony",
+    },
+    {
+      title: "Freshers Quest & Talent Showcase",
+      text: "Welcoming new aviation, logistics and safety students with cultural performances and stage events.",
+      photo: "freshers-quest",
+      alt: "Students performing on stage during ASET College Freshers Quest",
+    },
+    {
+      title: "Student Council & Leadership",
+      text: "Elected student council members leading campus clubs, events and peer initiatives at ASET.",
+      photo: "student-council",
+      alt: "ASET College Student Council members investiture ceremony on stage",
+    },
   ] as PhotoCard[],
 };
 

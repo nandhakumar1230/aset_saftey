@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { BrochureButton } from "./BrochureButton";
 import { SiteCount } from "./SiteCount";
 import { SiteCourses } from "./SiteCourses";
 import { SiteCursorDot } from "./SiteCursorDot";
 import { SiteHeroMotion } from "./SiteHeroMotion";
 import { SiteMarquee } from "./SiteMarquee";
 import { img } from "@/lib/assets";
-import { ABOUT_PARAGRAPHS, COURSES, PARTNERS, SOCIALS, STATS, STORIES } from "@/lib/site-home";
+import { ABOUT_PARAGRAPHS, COIMBATORE_SECTION, COURSES, PARTNERS, SOCIALS, STATS, STORIES } from "@/lib/site-home";
 import { site } from "@/lib/site";
 
 /* Icons copied from the live site's SVGs. */
@@ -40,6 +41,29 @@ function ArrowIcon() {
   return (
     <svg className="hw-btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M5 12h14M12 5l7 7-7 7" />
+    </svg>
+  );
+}
+
+function CheckCircleIcon() {
+  return (
+    <svg className="hw-acc__check" viewBox="0 0 24 24" fill="none" strokeWidth="1.6" aria-hidden="true">
+      <path d="M7 12.5l3 3 7-7" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function MapPinIcon() {
+  return (
+    <svg className="hw-cbe__pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 1 1 16 0Z" />
+      <circle cx="12" cy="10" r="3" />
     </svg>
   );
 }
@@ -128,10 +152,7 @@ export function SiteHero() {
                 <span className="hw-btn__label">View Our Courses</span>
                 <ArrowIcon />
               </Link>
-              <a className="hw-btn hw-btn--outline" href="/brochures/aset-2026.pdf" target="_blank" rel="noopener">
-                <span className="hw-btn__fill" aria-hidden="true" />
-                <span className="hw-btn__label">Get Brochure</span>
-              </a>
+              <BrochureButton brochureUrl="/brochures/aset-2026.pdf" />
             </div>
           </div>
           <div className="hw-bottom">
@@ -177,6 +198,54 @@ export function SiteHero() {
       </div>
 
       <div className="hw__content">
+        <div className="hw-cbe" id="coimbatore-campus" aria-labelledby="hw-cbe-title">
+          <div className="hw-cbe__grid">
+            <div className="hw-cbe__copy">
+              <p className="hw-cbe__eyebrow">
+                <span className="hw-cbe__dot" aria-hidden="true" />
+                <span>{COIMBATORE_SECTION.eyebrow}</span>
+              </p>
+              <h2 className="hw-h2" id="hw-cbe-title">
+                {COIMBATORE_SECTION.title}
+              </h2>
+              <p className="hw-cbe__claim">
+                {COIMBATORE_SECTION.claimPrefix}
+                <mark className="hw-mark hw-mark--red">{COIMBATORE_SECTION.claimHighlight}</mark>
+              </p>
+              {COIMBATORE_SECTION.paragraphs.map((para) => (
+                <p key={para.slice(0, 32)} className="hw-cbe__para">
+                  {para}
+                </p>
+              ))}
+              <ul className="hw-cbe__list">
+                {COIMBATORE_SECTION.highlights.map((item) => (
+                  <li key={item}>
+                    <CheckCircleIcon />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link className="hw-cbe__btn" href={COIMBATORE_SECTION.cta.href}>
+                <span className="hw-cbe__btn-label">{COIMBATORE_SECTION.cta.label}</span>
+                <ArrowIcon />
+              </Link>
+            </div>
+            <figure className="hw-cbe__media">
+              <img
+                src={COIMBATORE_SECTION.image}
+                alt={COIMBATORE_SECTION.imageAlt}
+                width={768}
+                height={512}
+                loading="lazy"
+              />
+              <figcaption className="hw-cbe__caption">
+                <MapPinIcon />
+                <span>{COIMBATORE_SECTION.locationCaption}</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
         <div className="hw-study" id="programmes">
           <h2 className="hw-h2">WHAT CAN YOU STUDY?</h2>
           <p className="hw-study__lede">
@@ -228,13 +297,25 @@ export function SiteHero() {
           <div className="hw-contact">
             <div className="hw-contact__item">
               <p className="hw-contact__label">Call Today :</p>
-              <div>
-                <a className="hw-contact__link" href="tel:+919159499974">
-                  +91 91594 99974
-                </a>
-                <a className="hw-contact__link" href="tel:+919159499973">
-                  +91 91594 99973
-                </a>
+              <div className="hw-contact__groups">
+                <div className="hw-contact__group">
+                  <p className="hw-contact__campus">Chennai</p>
+                  <a className="hw-contact__link" href="tel:+919159499973">
+                    +91 91594 99973
+                  </a>
+                  <a className="hw-contact__link" href="tel:+919159499974">
+                    +91 91594 99974
+                  </a>
+                </div>
+                <div className="hw-contact__group">
+                  <p className="hw-contact__campus">Coimbatore</p>
+                  <a className="hw-contact__link" href="tel:+919159499975">
+                    +91 91594 99975
+                  </a>
+                  <a className="hw-contact__link" href="tel:+919159499977">
+                    +91 91594 99977
+                  </a>
+                </div>
               </div>
             </div>
             <div className="hw-contact__item">

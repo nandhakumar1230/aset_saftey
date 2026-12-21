@@ -5,7 +5,7 @@ export const site = {
   tagline: "Aviation, Logistics, Safety & Business Analytics",
   description:
     "ASET College offers career-focused courses in Aviation, Logistics & Shipping, Fire & Industrial Safety, Business Analytics and Management.",
-  admissionsYear: "2026-2027",
+  admissionsYear: "2027-2028",
   phone: "+91 91594 99973",
   phoneHref: "+919159499973",
   phoneAlt: "+91 91594 99974",
@@ -15,7 +15,7 @@ export const site = {
   university: "Alagappa University",
   // Instagram, X and Facebook as linked from ASET's main website (asetsafety.ac.in).
   social: {
-    instagram: "https://www.instagram.com/aset_college/",
+    instagram: "https://www.instagram.com/aset.college/",
     x: "https://twitter.com/asetsafety",
     facebook: "https://www.facebook.com/asetgroups",
     youtube: "https://www.youtube.com/channel/UCwVsrTjKZ-mGWCMGe32OW2A",
