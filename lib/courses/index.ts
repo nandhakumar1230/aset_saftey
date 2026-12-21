@@ -23,7 +23,7 @@ export const ABOUT: MenuLink[] = [
     href: "/about",
     items: [
       { label: "Overview – Chennai", href: "/about" },
-      { label: "Overview – Coimbatore", href: "/coimbatore" },
+      { label: "Overview – Coimbatore", href: "/about-coimbatore" },
     ],
   },
   { label: "Campuses", href: "/about/campuses" },
