@@ -8,12 +8,20 @@ import { COIMBATORE_DEPARTMENT_NAV, DEPARTMENT_NAV } from "@/lib/courses/departm
 import { site } from "@/lib/site";
 
 // About, Admission, Departments, Student and Placement open menus (the last three after asetsafety.ac.in's
-// menus); Blogs is a page; the red Contact button links to the contact page.
+// menus); Blogs and Articles are pages; the red Contact button links to the contact page.
 // On a course page, Departments links to the page's own programmes table.
 type DropLink = { label: string; href: string; external?: boolean };
 type NavItem = { label: string; href: string; drop?: DropLink[]; external?: boolean };
 
 const COURSE_PATHS = new Set(DEPARTMENTS.map((d) => d.href));
+const ARTICLES: DropLink[] = [
+  { label: "Why Do Flights Get Delayed?", href: "/articles/article-1" },
+  { label: "Beyond the Cockpit", href: "/articles/article-2" },
+  { label: "Airbus vs Boeing 2026", href: "/articles/article-3" },
+  { label: "What Is a Black Box?", href: "/articles/article-4" },
+  { label: "Aviation Courses After 12th", href: "/articles/article-5" },
+  { label: "How Did a Boeing 777-300ER Land", href: "/articles/article-6" },
+];
 const NAV = (onCourse: boolean): NavItem[] => [
   { label: "About", href: "/about", drop: ABOUT },
   { label: "Admission", href: "/admission", drop: ADMISSION },
@@ -21,6 +29,7 @@ const NAV = (onCourse: boolean): NavItem[] => [
   { label: "Student", href: "/student/events", drop: STUDENT },
   { label: "Placement", href: "/about/placement", drop: PLACEMENT },
   { label: "Blogs", href: "/blog" },
+  { label: "Articles", href: "#", drop: ARTICLES },
 ];
 
 /** Hover text roll to a red copy (plain items and the phone number; dropdown parents don't roll). */
