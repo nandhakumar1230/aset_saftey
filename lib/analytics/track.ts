@@ -131,8 +131,7 @@ export async function trackHit(p: TrackHitInput): Promise<boolean> {
     }
 
     return true;
-  } catch (err) {
-    console.error("[analytics] track error:", err);
+  } catch {
     return false;
   }
 }

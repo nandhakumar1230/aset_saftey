@@ -104,7 +104,7 @@ export async function POST(request: Request) {
 
   const ok = await trackHit(hit);
   if (!ok) {
-    return new Response(null, { status: 500 });
+    return noContent();
   }
   return noContent();
 }

@@ -13,8 +13,8 @@ export const AUTH_COOKIE = "aset_staff_session";
 /** Checks if database credentials are provided. */
 export const isDbConfigured = () =>
   Boolean(
-    (DATABASE_URL && !DATABASE_URL.includes("your_mysql_password")) ||
-      (DB_HOST && DB_NAME && DB_USER)
+    (process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("your_mysql_password")) ||
+      (process.env.DB_HOST && process.env.DB_NAME && process.env.DB_USER)
   );
 
 /** Legacy alias to keep existing setup guard components functioning cleanly. */
