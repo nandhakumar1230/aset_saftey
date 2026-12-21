@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
 import { ABOUT, ADMISSION, DEPARTMENTS, PLACEMENT, STUDENT } from "@/lib/courses";
-import { COIMBATORE_DEPARTMENT_NAV, DEPARTMENT_NAV } from "@/lib/courses/department-nav";
+import { DEPARTMENT_NAV } from "@/lib/courses/department-nav";
 import { site } from "@/lib/site";
 
 // About, Admission, Departments, Student and Placement open menus (the last three after asetsafety.ac.in's
@@ -92,8 +92,7 @@ export function Header() {
     close();
   };
   const onCourse = COURSE_PATHS.has(pathname);
-  const isCoimbatore = pathname === "/coimbatore" || pathname === "/about/coimbatore" || Boolean(pathname?.endsWith("-coimbatore"));
-  const departmentNav = isCoimbatore ? COIMBATORE_DEPARTMENT_NAV : DEPARTMENT_NAV;
+  const departmentNav = DEPARTMENT_NAV;
   const nav = NAV(onCourse);
 
   return (
@@ -222,7 +221,7 @@ export function Header() {
         <a className="nav-wa" href="https://wa.me/917550050281" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" onClick={close}>
           <img src="/assets/img/whatsapp.webp" alt="" width={40} height={38} />
         </a>
-        <a className="nav-phone" href="tel:+917350550281" aria-label="Call +91 73505 50281">
+        <a className="nav-phone" href="tel:+919159499973" aria-label="Call +91 91594 99973">
           {/* Phones show just this icon; the number is shown wherever it fits. */}
           <svg className="nav-phone__icon" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -235,7 +234,7 @@ export function Header() {
             />
           </svg>
           <span className="nav-phone__num">
-            <Roll text="+91 73505 50281" />
+            <Roll text="+91 91594 99973" />
           </span>
         </a>
         <button

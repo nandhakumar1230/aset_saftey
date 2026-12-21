@@ -13,7 +13,7 @@ export const dynamic = "force-static";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const paths = new Set(["/", "/about/coimbatore", "/about/examination", "/about/placement"]);
+  const paths = new Set(["/", "/about-coimbatore", "/about/examination", "/about/placement"]);
   for (const l of [...DEPARTMENTS, ...ABOUT, ...ADMISSION, ...STUDENT, ...PLACEMENT, ...OTHER]) {
     if (!("external" in l && l.external) && !l.href.includes("#")) paths.add(l.href);
     if ("items" in l && Array.isArray(l.items)) {

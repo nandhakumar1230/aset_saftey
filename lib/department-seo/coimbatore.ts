@@ -354,7 +354,12 @@ const HOTEL_MANAGEMENT_COIMBATORE_SIDEBAR =
 
 /** Localize a department SEO HTML body for its Coimbatore route. */
 export function localizeHtmlForCoimbatore(html: string, entry: DepartmentSeoEntry): string {
-  if (entry.file.endsWith("-coimbatore.html")) return html;
+  if (entry.file.endsWith("-coimbatore.html")) {
+    return html.replace(
+      /<li class="dept-side__group">\s*<a class="dept-side__dept" href="\/hotel-management"><span>Hotel Management<\/span><\/a>\s*<\/li>/g,
+      HOTEL_MANAGEMENT_COIMBATORE_SIDEBAR,
+    );
+  }
   const placeholders: string[] = [];
   const stash = (value: string): string => {
     const token = `__ASET_BLOCK_${placeholders.length}__`;

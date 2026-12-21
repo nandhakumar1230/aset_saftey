@@ -25,7 +25,7 @@ import "@/app/styles/pages/about.css";
 // The CEO's couplet only: Tamil glyphs, loaded on this page alone.
 const tamil = Noto_Serif_Tamil({ subsets: ["tamil"], weight: ["500"], display: "swap" });
 
-export const metadata: Metadata = pageMeta(o.meta.title, o.meta.description, "/about/coimbatore");
+export const metadata: Metadata = pageMeta(o.meta.title, o.meta.description, "/about-coimbatore");
 
 const paths = o.careerPaths.map(({ dept, ...p }) => ({ ...p, href: DEPARTMENTS.find((d) => d.label === dept)?.href ?? "/" }));
 

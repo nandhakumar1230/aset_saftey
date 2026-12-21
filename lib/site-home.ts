@@ -37,6 +37,28 @@ export const SOCIALS = [
   },
 ];
 
+export const COIMBATORE_SECTION = {
+  eyebrow: "Coimbatore Campus • Saravanampatti",
+  title: "OUR COIMBATORE CAMPUS",
+  claimPrefix: "CAREER-FOCUSED EDUCATION IN ",
+  claimHighlight: "COIMBATORE",
+  paragraphs: [
+    "Study Aviation, Logistics, Fire & Safety, Management, Commerce and Hotel Management at our Saravanampatti campus, with practical training, industry visits and placement support.",
+  ],
+  highlights: [
+    "6 career-focused departments",
+    "Pilot training at ASET’s own FTO",
+    "Internships & placement support",
+  ],
+  image: "/assets/img/about-campus-coimbatore.webp",
+  imageAlt: "ASET College of Science & Technology campus in Saravanampatti, Coimbatore",
+  locationCaption: "Varathaiyangar Palayam, Saravanampatti, Coimbatore – 641 110",
+  cta: {
+    label: "Explore Coimbatore",
+    href: "/about-coimbatore",
+  },
+};
+
 export const COURSES: SiteCourse[] = [
   {
     title: "1. AVIATION, AIRLINE & AIRPORT MANAGEMENT AND PILOT TRAINING",

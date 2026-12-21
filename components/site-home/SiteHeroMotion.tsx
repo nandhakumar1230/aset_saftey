@@ -65,7 +65,7 @@ export function SiteHeroMotion({ video, mobileVideo, poster, mobilePoster }: { v
         hero.style.removeProperty("--hw-mobile-content-start");
         hero.style.removeProperty("--hw-mobile-gloss-start");
       }
-      const next = document.querySelector<HTMLElement>("#programmes");
+      const next = document.querySelector<HTMLElement>(".hw__content") ?? document.querySelector<HTMLElement>("#programmes");
       const top = next ? next.getBoundingClientRect().top + window.scrollY : SCROLL_SECTION;
       end = Math.max(SCROLL_SECTION - window.innerHeight, top - 0.3 * window.innerHeight);
 
