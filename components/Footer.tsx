@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { FooterMotion } from "./FooterMotion";
 import { DEPARTMENTS, JOURNAL } from "@/lib/courses";
 import { site } from "@/lib/site";
@@ -24,11 +23,13 @@ const CONNECT = [
   { label: "YouTube", href: site.social.youtube },
   { label: site.email, href: `mailto:${site.email}` },
 ];
-const LOCATION = [{ label: "Coimbatore", href: "/bsc-aviation-training-coimbatore" }];
+const LOCATION = [
+  { label: "Chennai", href: "/bsc-aviation-training-chennai" },
+  { label: "Coimbatore", href: "/bsc-aviation-training-coimbatore" },
+];
 
 export function Footer() {
-  const pathname = usePathname();
-  const showLocation = pathname === "/about-coimbatore" || !(pathname === "/coimbatore" || (pathname?.endsWith("-coimbatore") ?? false));
+  const showLocation = true;
 
   return (
     <footer className="site-footer">
