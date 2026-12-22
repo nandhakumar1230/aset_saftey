@@ -22,6 +22,7 @@ const ARTICLES: DropLink[] = [
   { label: "What Is a Black Box?", href: "/articles/article-4" },
   { label: "Aviation Courses After 12th", href: "/articles/article-5" },
   { label: "How Did a Boeing 777-300ER Land", href: "/articles/article-6" },
+  { label: "Industrial Safety Site Visit Report", href: "/articles/article-7" },
 ];
 const NAV = (onCourse: boolean): NavItem[] => [
   { label: "About", href: "/about", drop: ABOUT },

@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import fs from "fs";
-import path from "path";
 import { PageMain } from "@/components/PageMain";
 import { DepartmentSeoBody } from "@/components/department-seo/DepartmentSeoBody";
 import { departmentSeoByRoute } from "@/lib/department-seo/catalog";
+import { departmentSeoTsxModules } from "@/lib/department-seo/tsx";
 import { pageMeta } from "@/lib/meta";
 import { article1Html } from "./content";
 
@@ -174,6 +173,7 @@ const ARTICLE_SIDEBAR_ITEMS = [
   { number: 4, title: "What Is a Black Box?" },
   { number: 5, title: "Aviation Courses After 12th" },
   { number: 6, title: "How Did a Boeing 777-300ER Land" },
+  { number: 7, title: "Industrial Safety Site Visit Report" },
 ];
 
 function articleSidebar(articleNumber = 1) {
@@ -214,8 +214,7 @@ export default function Article1Page({
   const { anchored } = article1Toc(articleHtml);
   const sectionCardsRaw = article1SectionCards(anchored);
   const sectionCards = articleNumber === 1 ? article1Polish(sectionCardsRaw) : sectionCardsRaw;
-  const dir = path.join(process.cwd(), "lib/department-seo/pages");
-  const css = fs.readFileSync(path.join(dir, entry.file.replace(/\.html$/, ".css")), "utf8");
+  const css = departmentSeoTsxModules[entry.file]?.css ?? "";
   const fullLayout = `<div class="bsc-layout">${articleSidebar(articleNumber)}${sectionCards}</div>`;
   const bodyClass = `${entry.bodyClass} article-1-page${articleNumber === 2 ? " article-2-page" : ""}`;
   return (
@@ -1245,14 +1244,37 @@ export default function Article1Page({
               .article-1-page .a2-career-overview p,
               .article-1-page .a2-edu-body p,
               .article-1-page .a2-conclusion-body p {
-                text-align: left !important;
                 font-size: 15.5px !important;
                 line-height: 1.65 !important;
               }
-              .article-1-page .hr-prose p,
-              .article-1-page .hr-prose li {
-                text-align: left !important;
-              }
+            }
+            /* Justify all body/card/list text content across desktop, tablet, and mobile (Articles 1-7) */
+            .article-1-page .bsc-hero__intro,
+            .article-1-page .article-1-opening-prose,
+            .article-1-page .article-1-opening-prose p,
+            .article-1-page .a2-hero-intro > p,
+            .article-1-page .hr-prose p:not(.a2-step-title),
+            .article-1-page .hr-prose li,
+            .article-1-page .a1-callout-body p,
+            .article-1-page .a1-step-body p,
+            .article-1-page .a2-edu-body p,
+            .article-1-page .a2-conclusion-body p,
+            .article-1-page .a2-career-overview p,
+            .article-1-page .a2-point-card p,
+            .article-1-page .a2-skill-card p,
+            .article-1-page .a2-role-card p,
+            .article-1-page .a2-icon-card p,
+            .article-1-page .a2-big-card p,
+            .article-1-page .a2-step-body p,
+            .article-1-page .a2-org-item p,
+            .article-1-page .faq__item .acc-body p {
+              text-align: justify !important;
+              text-justify: auto !important;
+              -webkit-hyphens: auto;
+              hyphens: auto;
+              word-spacing: normal;
+            }
+            @media (max-width: 720px) {
               .article-1-page .a1-table-wrap,
               .article-1-page .a2-table-wrap {
                 overflow-x: auto;

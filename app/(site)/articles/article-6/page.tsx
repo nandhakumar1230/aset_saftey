@@ -704,6 +704,13 @@ const article6Css = `
     }
   }
   @media (max-width: 720px) {
+    .article-1-page .a6-layout p,
+    .article-1-page .a6-layout li {
+      text-justify: auto !important;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      word-spacing: normal;
+    }
     .article-1-page .a6-layout #programme-title {
       font-size: clamp(24px, 6.8vw, 34px);
       line-height: 1.1;
