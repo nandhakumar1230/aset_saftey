@@ -9,7 +9,7 @@ export const meta = {
 };
 
 export const hero = {
-  eyebrow: ["13+ YEARS OF ACADEMIC EXPERIENCE", "Chennai & Coimbatore"],
+  eyebrow: ["13+ YEARS OF ACADEMIC EXPERIENCE", "Chennai Campus"],
   title: ["ASET IS TAMIL NADU’S ONLY AVIATION COLLEGE WITH ITS OWN FLYING TRAINING ORGANISATION (FTO)"],
   lede: "ASET College of Science & Technology, with campuses in Chennai, offers programmes in Aviation, Pilot Training, Fire & Industrial Safety, Shipping & Logistics, Commerce and Management Studies. ASET is the only college in Tamil Nadu with its own Flying Training Organisation (FTO), featuring three aircraft for practical flight training at its Thoothukudi flying school.",
   primary: { label: "Apply Now", href: "#counselling" },
@@ -21,7 +21,7 @@ export const stats: Stat[] = [
   { value: "5000", suffix: "+", label: "Alumni in India and abroad" },
   { value: "99", suffix: "%", label: "Placement records" },
   { value: "200", suffix: "+", label: "MoUs and tie-ups" },
-  { value: "200", suffix: "Lacs", label: "Highest Package " },
+  { value: "54", suffix: "Lacs", label: "Highest Package " },
 ];
 
 export const why = {

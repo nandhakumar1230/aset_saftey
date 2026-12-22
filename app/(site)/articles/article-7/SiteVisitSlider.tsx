@@ -13,27 +13,14 @@ export function SiteVisitSlider({ scope = ".a7-layout" }: { scope?: string }) {
     const nextBtn = slider.querySelector<HTMLButtonElement>("[data-a7-next]");
     if (!track) return;
 
-    let paused = false;
     let rafId = 0;
-    let lastTime = 0;
     let animStart = 0;
     let animFrom = 0;
     let animDelta = 0;
     let isAnimating = false;
-    const SPEED_PX_PER_SEC = 44;
-    const GLIDE_DURATION_MS = 560;
+    const GLIDE_DURATION_MS = 220;
 
     const getHalfWidth = () => track.scrollWidth / 2;
-
-    const wrapScroll = () => {
-      const half = getHalfWidth();
-      if (half <= 0) return;
-      if (track.scrollLeft >= half) {
-        track.scrollLeft -= half;
-      } else if (track.scrollLeft < 0) {
-        track.scrollLeft += half;
-      }
-    };
 
     const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
@@ -52,12 +39,7 @@ export function SiteVisitSlider({ scope = ".a7-layout" }: { scope?: string }) {
         if (progress >= 1) {
           isAnimating = false;
         }
-      } else if (lastTime > 0 && !paused) {
-        const dt = Math.min(0.05, (now - lastTime) / 1000);
-        track.scrollLeft += SPEED_PX_PER_SEC * dt;
-        wrapScroll();
       }
-      lastTime = now;
       rafId = window.requestAnimationFrame(tick);
     };
 
@@ -71,36 +53,17 @@ export function SiteVisitSlider({ scope = ".a7-layout" }: { scope?: string }) {
         startPos += half;
         track.scrollLeft = startPos;
       }
+      const queuedTarget = isAnimating ? animFrom + animDelta : startPos;
       animFrom = startPos;
-      animDelta = dir * slideWidth;
+      animDelta = queuedTarget + dir * slideWidth - startPos;
       animStart = performance.now();
       isAnimating = true;
     };
 
     const onPrev = () => stepBy(-1);
     const onNext = () => stepBy(1);
-    const onEnter = () => {
-      paused = true;
-    };
-    const onLeave = () => {
-      paused = false;
-      lastTime = performance.now();
-    };
-    const onTouchStart = () => {
-      paused = true;
-      isAnimating = false;
-    };
-    const onTouchEnd = () => {
-      paused = false;
-      lastTime = performance.now();
-    };
-
     prevBtn?.addEventListener("click", onPrev);
     nextBtn?.addEventListener("click", onNext);
-    slider.addEventListener("mouseenter", onEnter);
-    slider.addEventListener("mouseleave", onLeave);
-    track.addEventListener("touchstart", onTouchStart, { passive: true });
-    track.addEventListener("touchend", onTouchEnd, { passive: true });
 
     rafId = window.requestAnimationFrame(tick);
 
@@ -108,10 +71,6 @@ export function SiteVisitSlider({ scope = ".a7-layout" }: { scope?: string }) {
       window.cancelAnimationFrame(rafId);
       prevBtn?.removeEventListener("click", onPrev);
       nextBtn?.removeEventListener("click", onNext);
-      slider.removeEventListener("mouseenter", onEnter);
-      slider.removeEventListener("mouseleave", onLeave);
-      track.removeEventListener("touchstart", onTouchStart);
-      track.removeEventListener("touchend", onTouchEnd);
     };
   }, [scope]);
 
