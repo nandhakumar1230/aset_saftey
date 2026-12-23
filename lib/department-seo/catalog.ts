@@ -66,8 +66,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/dgca-ground-classes-chennai"
     ],
-    "title": "DGCA Ground Classes in Chennai | RTR Exam and DGCA Exam Preparation",
-    "description": "Prepare for pilot examinations with ASET Safety's six-month DGCA Ground Classes in Chennai, covering Air Navigation, Aviation Meteorology, Air Regulations and RTR preparation.",
+    "title": "DGCA Classes in Chennai | RTR Training in Chennai | DGCA Exam Coaching in Chennai",
+    "description": "Start your pilot career preparation with DGCA Ground Classes at ASET College, Chennai. Learn aviation theory, navigation, meteorology and RTR exam preparation.",
     "bodyClass": "page-home bsc-aviation aviation-programme department-programme bsc-seo av-page",
     "file": "aviation__dgca-ground-classes.html",
     "jsonLd": {
@@ -112,8 +112,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/pilot-training-chennai"
     ],
-    "title": "Pilot Training in Chennai | 3 Years + CPL Programme at ASET",
-    "description": "Pursue the 3 Years + CPL Pilot Training programme at ASET College, with DGCA theory preparation in Chennai and practical flight training at ASET Flying School in Thoothukudi.",
+    "title": "Pilot Training in Chennai | Commercial Pilot Training in Chennai | DGCA Pilot Training in Chennai",
+    "description": "Start your pilot career with ASET College, Chennai, through B.Sc. Aviation, CPL ground training, flight training guidance and expert pilot mentorship.",
     "bodyClass": "page-home bsc-aviation aviation-programme department-programme bsc-seo av-page",
     "file": "aviation__pilot-training.html",
     "jsonLd": {
@@ -204,7 +204,7 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/bcom-ca-cma-chennai"
     ],
-    "title": "B.Com with CA and CMA in Chennai | B.Com CA CMA course in chennai",
+    "title": "B.Com CA and CMA in Chennai | B.Com CA CMA course in chennai",
     "description": "ASET Trinity opens career pathways in accounting and finance with B.Com, CA and CMA preparation, covering taxation, auditing and cost management in Chennai.",
     "bodyClass": "page-home bsc-aviation aviation-programme department-programme bsc-seo av-page",
     "file": "commerce__aset-trinity.html",
@@ -296,8 +296,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/bsc-fire-industrial-safety-lateral-entry-chennai"
     ],
-    "title": "B.Sc. Fire & Industrial Safety Management Lateral Entry in Chennai | ASET College",
-    "description": "Explore the two-year B.Sc. Fire & Industrial Safety Management (Lateral Entry) programme at ASET College, Chennai for eligible diploma and degree holders.",
+    "title": "B.Sc Fire Safety Lateral Entry in Chennai | lateral entry in B.Sc fire & safety in chennai",
+    "description": "Learn fire protection, hazard identification, disaster management and workplace safety through ASET Chennai's B.Sc Fire Safety Lateral Entry programme.",
     "bodyClass": "page-home bsc-aviation safety-programme department-programme bsc-seo av-page",
     "file": "fire-safety__bsc-fire-industrial-safety-lateral-entry.html",
     "jsonLd": {
@@ -319,8 +319,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/bsc-fire-industrial-safety-management-chennai"
     ],
-    "title": "B.Sc. Fire & Industrial Safety Management in Chennai | Fire & Safety College in Chennai",
-    "description": "Study B.Sc. Fire & Industrial Safety Management at ASET College, Chennai. Explore a three-year undergraduate degree in fire prevention, workplace safety and risk assessment.",
+    "title": "B.Sc. Fire & Industrial Safety Management in chennai | BSc Fire and Safety Course in Chennai",
+    "description": "Study fire prevention, occupational safety, risk assessment and disaster management through ASET Chennai's B.Sc. Fire & Industrial Safety Management programme.",
     "bodyClass": "page-home bsc-aviation safety-programme department-programme bsc-seo av-page",
     "file": "fire-safety__bsc-fire-industrial-safety.html",
     "jsonLd": {
@@ -342,8 +342,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/certificate-course-fire-industrial-safety-chennai"
     ],
-    "title": "Certificate Course in Fire & Industrial Safety in Chennai | ASET College",
-    "description": "Explore the one-year Certificate Course in Fire & Industrial Safety at ASET College, Chennai for SSLC and above covering fire prevention and workplace safety.",
+    "title": "Certificate Course in Fire & Industrial Safety in chennai | Certificate Course in Fire Safety in Chennai",
+    "description": "Pursue ASET's Fire & Industrial Safety Certificate Course in Chennai, covering fire prevention, safety audits, occupational health and emergency preparedness.",
     "bodyClass": "page-home bsc-aviation safety-programme department-programme bsc-seo av-page",
     "file": "fire-safety__diploma-course-fire-industrial-safety.html",
     "jsonLd": {
@@ -365,8 +365,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/diploma-fire-industrial-safety-chennai"
     ],
-    "title": "Diploma in Fire & Industrial Safety in Chennai | Fire & Safety Diploma After 10th",
-    "description": "Explore the three-year Diploma in Fire & Industrial Safety at ASET College, Chennai for 10th-pass students covering fire prevention, hazard awareness and workplace safety.",
+    "title": "Diploma in Fire & Industrial Safety in chennai | Diploma Courses in Fire & industrial safety in chennai",
+    "description": "ASET offers a 3-year Diploma in Fire & Industrial Safety in Chennai, covering fire prevention, hazard identification, risk management and emergency response.",
     "bodyClass": "page-home bsc-aviation safety-programme department-programme bsc-seo av-page",
     "file": "fire-safety__diploma-fire-industrial-safety.html",
     "jsonLd": {
@@ -388,8 +388,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/mba-environment-industrial-safety-chennai"
     ],
-    "title": "MBA Environment & Industrial Safety in Chennai | ASET College",
-    "description": "Explore the two-year MBA Environment & Industrial Safety programme at ASET College, Chennai, combining management, environmental responsibility and workplace risk management.",
+    "title": "MBA environment & industrial safety in chennai | mba environment & industrial safety course in chennai",
+    "description": "Build management knowledge in environmental management, industrial safety, risk assessment and workplace protection through ASET's MBA programme in Chennai.",
     "bodyClass": "page-home bsc-aviation safety-programme department-programme bsc-seo av-page",
     "file": "fire-safety__mba-environment-industrial-safety.html",
     "jsonLd": {
@@ -411,8 +411,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/msc-industrial-safety-hygiene-chennai"
     ],
-    "title": "M.Sc. Industrial Safety & Hygiene in Chennai | Postgraduate HSE Course at ASET College",
-    "description": "Explore the two-year M.Sc. Industrial Safety & Hygiene programme at ASET College, Chennai for eligible engineering and science graduates.",
+    "title": "M.Sc. Industrial Safety & Hygiene in chennai | M.Sc Industrial Safety Colleges in Chennai",
+    "description": "Prepare for HSE-related career pathways with ASET Chennai's M.Sc. Industrial Safety & Hygiene programme, covering risk assessment, industrial hygiene and fire safety.",
     "bodyClass": "page-home bsc-aviation safety-programme department-programme bsc-seo av-page",
     "file": "fire-safety__msc-industrial-safety-hygiene.html",
     "jsonLd": {
@@ -434,8 +434,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/pg-diploma-fire-industrial-safety-chennai"
     ],
-    "title": "Postgraduate Diploma in Fire & Industrial Safety in Chennai | ASET College",
-    "description": "Explore the one-year Postgraduate Diploma in Fire & Industrial Safety at ASET College, Chennai for eligible graduates covering fire prevention and workplace risk management.",
+    "title": "PG Diploma in Fire & Industrial Safety in Chennai | PG Diploma in Fire Safety in Chennai | PG Diploma in Industrial Safety in Chennai",
+    "description": "Build knowledge in fire and industrial safety with ASET Chennai's PG Diploma programme, covering fire prevention, industrial risk assessment and workplace safety.",
     "bodyClass": "page-home bsc-aviation safety-programme department-programme bsc-seo av-page",
     "file": "fire-safety__pg-diploma-fire-industrial-safety.html",
     "jsonLd": {
@@ -476,8 +476,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "route": "/hotel-management/bsc-catering-hotel-administration-lateral-entry",
     "seoPath": "",
     "aliases": [],
-    "title": "B.Sc. Catering & Hotel Administration (Lateral Entry) | ASET College",
-    "description": "Explore a lateral-entry pathway in catering and hotel administration for eligible diploma holders at ASET College. Enquire about course details and admissions.",
+    "title": "B.Sc. Hotel Management lateral entry in Coimbatore | Bsc. Catering course lateral entry in Coimbatore",
+    "description": "Build your career in hotel management with ASET College Coimbatore’s two-year B.Sc. lateral-entry programme, covering culinary arts and practical skills.",
     "bodyClass": "page-home bsc-aviation aviation-programme department-programme bsc-seo",
     "file": "hotel-management__bsc-catering-hotel-administration-lateral-entry.html",
     "jsonLd": {
@@ -497,8 +497,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "route": "/hotel-management/bsc-catering-hotel-administration",
     "seoPath": "",
     "aliases": [],
-    "title": "B.Sc. Catering & Hotel Administration | ASET College",
-    "description": "Explore an undergraduate foundation in catering and hotel administration at ASET College. Enquire about course details and admissions.",
+    "title": "Bsc. Catering & Hotel administration in Coimbatore | B.Sc. Hotel Management in Coimbatore | B.Sc. Catering Course in Coimbatore",
+    "description": "Gain practical catering skills at ASET College, Coimbatore, through a B.Sc. programme covering culinary arts, food production and hotel operations.",
     "bodyClass": "page-home bsc-aviation aviation-programme department-programme bsc-seo",
     "file": "hotel-management__bsc-catering-hotel-administration.html",
     "jsonLd": {
@@ -518,8 +518,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "route": "/hotel-management/mba-hospitality-management",
     "seoPath": "",
     "aliases": [],
-    "title": "MBA Hospitality Management | ASET College",
-    "description": "Explore management study for the hospitality industry at ASET College. Enquire about course details and admissions.",
+    "title": "MBA Hospitality Management in coimbatore | MBA Hospitality Management course in coimbatore",
+    "description": "Study hospitality management with ASET College, Coimbatore, through a two-year MBA programme covering hotel administration, leadership and service operations.",
     "bodyClass": "page-home bsc-aviation aviation-programme department-programme bsc-seo",
     "file": "hotel-management__mba-hospitality-management.html",
     "jsonLd": {
@@ -539,8 +539,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "route": "/hotel-management/professional-diploma-aviation-hospitality",
     "seoPath": "",
     "aliases": [],
-    "title": "Professional Diploma in Aviation & Hospitality Management | ASET College",
-    "description": "Explore an autonomous professional diploma covering aviation and hospitality management at ASET College. Enquire about course details and admissions.",
+    "title": "Diploma in Hospitality management in coimbatore | Hospitality management course in coimbatore",
+    "description": "Study aviation and hospitality management at ASET College, Coimbatore, through a six-month diploma in airport services, passenger handling and hotel operations.",
     "bodyClass": "page-home bsc-aviation aviation-programme department-programme bsc-seo",
     "file": "hotel-management__professional-diploma-aviation-hospitality.html",
     "jsonLd": {
@@ -562,8 +562,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/bba-shipping-logistics-chennai"
     ],
-    "title": "BBA Shipping & Logistics in Chennai | BBA Logistics College in Chennai",
-    "description": "Study BBA Shipping & Logistics at ASET College, Chennai. Explore a three-year undergraduate programme covering shipping, warehousing, supply chains and logistics career pathways.",
+    "title": "BBA Logistics and Shipping in Chennai | BBA Logistics and Shipping course in Chennai",
+    "description": "Start your logistics career with BBA Shipping & Logistics at ASET College. Develop skills in air cargo, warehousing, shipping and supply chain operations.",
     "bodyClass": "page-home bsc-aviation logistics-programme department-programme bsc-seo av-page",
     "file": "logistics__bba-shipping-logistics.html",
     "jsonLd": {
@@ -585,8 +585,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/diploma-shipping-logistics-chennai"
     ],
-    "title": "Diploma in Shipping & Logistics in Chennai | Shipping Diploma After 10th",
-    "description": "Study the one-year Diploma in Shipping & Logistics at ASET College, Chennai. Explore shipping, warehousing, cargo movement and logistics after SSLC.",
+    "title": "Diploma in Logistics and Shipping in Chennai | Diploma Courses in Shipping and Logistics Chennai",
+    "description": "ASET Chennai offers a one-year Diploma in Shipping & Logistics after 10th, covering cargo handling, warehousing, freight forwarding and supply chain operations.",
     "bodyClass": "page-home bsc-aviation logistics-programme department-programme bsc-seo av-page",
     "file": "logistics__diploma-shipping-logistics.html",
     "jsonLd": {
@@ -608,8 +608,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/mba-shipping-logistics-chennai"
     ],
-    "title": "MBA Shipping & Logistics in Chennai | MBA Logistics College in Chennai",
-    "description": "Study MBA Shipping & Logistics at ASET College, Chennai. Explore a two-year postgraduate programme covering maritime shipping, supply chains, warehousing and logistics management.",
+    "title": "MBA Logistics and Shipping in Chennai | MBA Shipping Colleges in Chennai | MBA Logistics Colleges in Chennai",
+    "description": "Build knowledge in shipping and logistics with ASET Chennai's MBA programme, covering cargo operations, international trade and supply chain management.",
     "bodyClass": "page-home bsc-aviation logistics-programme department-programme bsc-seo av-page",
     "file": "logistics__mba-shipping-logistics.html",
     "jsonLd": {
@@ -654,8 +654,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/mba-human-resource-management-chennai"
     ],
-    "title": "MBA Human Resource Management in Chennai | MBA HR in Chennai",
-    "description": "Study a two-year MBA in Human Resource Management at ASET College, Chennai and Coimbatore. Explore people management, recruitment and organisational development, and request counselling.",
+    "title": "MBA Human Resources Colleges in Chennai | MBA HR courses in chennai",
+    "description": "Gain people-management skills with ASET's MBA in Human Resource Management, covering recruitment, employee engagement, training and performance management.",
     "bodyClass": "page-home bsc-aviation aviation-programme department-programme bsc-seo av-page",
     "file": "management__mba-human-resource-management.html",
     "jsonLd": {
@@ -677,8 +677,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/mba-marketing-chennai"
     ],
-    "title": "MBA Marketing in Chennai | MBA in Marketing at ASET College",
-    "description": "Study a two-year MBA in Marketing at ASET College, Chennai and Coimbatore. Explore customers, branding, sales and market strategy, and request free counselling.",
+    "title": "MBA marketing course in chennai | MBA marketing in chennai",
+    "description": "Study an MBA in Marketing in Chennai at ASET College, covering market research, consumer behaviour, brand positioning, digital marketing and sales strategies.",
     "bodyClass": "page-home bsc-aviation aviation-programme department-programme bsc-seo av-page",
     "file": "management__mba-marketing.html",
     "jsonLd": {
@@ -700,8 +700,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/mba-systems-chennai"
     ],
-    "title": "MBA Systems in Chennai | MBA in Systems at ASET College",
-    "description": "Study a two-year MBA in Systems at ASET College, Chennai and Coimbatore. Explore business technology and information systems that support how organisations work.",
+    "title": "MBA Systems in Chennai | MBA systems course in chennai",
+    "description": "Pursue an MBA in Systems at ASET College, Chennai, and covering ERP, business technology, information management and IT project coordination across industries.",
     "bodyClass": "page-home bsc-aviation aviation-programme department-programme bsc-seo av-page",
     "file": "management__mba-systems.html",
     "jsonLd": {
@@ -723,8 +723,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/mba-operations-chennai"
     ],
-    "title": "MBA Operations in Chennai | MBA in Operations at ASET College",
-    "description": "Study a two-year MBA in Operations at ASET College, Chennai and Coimbatore. Explore production, process improvement and how organisations plan resources.",
+    "title": "MBA Operations in chennai | MBA operation courses in chennai",
+    "description": "Build business operations skills with ASET College's MBA in Operations, featuring production planning, supply chains, inventory and quality management .",
     "bodyClass": "page-home bsc-aviation aviation-programme department-programme bsc-seo av-page",
     "file": "management__mba-operations.html",
     "jsonLd": {
@@ -746,8 +746,8 @@ export const departmentSeoPages: DepartmentSeoEntry[] = [
     "aliases": [
       "/mba-finance-chennai"
     ],
-    "title": "MBA Finance in Chennai | MBA in Finance at ASET College",
-    "description": "Study a two-year MBA in Finance at ASET College, Chennai and Coimbatore. Explore financial management, corporate finance and how organisations plan money.",
+    "title": "MBA Finance in chennai | MBA finance course in chennai",
+    "description": "ASET College's MBA in Finance includes financial management, investment decisions, corporate finance and business budgeting in Chennai.",
     "bodyClass": "page-home bsc-aviation aviation-programme department-programme bsc-seo av-page",
     "file": "management__mba-finance.html",
     "jsonLd": {

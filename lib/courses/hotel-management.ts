@@ -11,9 +11,9 @@ export const hotelManagement: School = {
   path: "/hotel-management",
   department: "Hotel Management",
   meta: {
-    title: `Hotel Management Courses in Coimbatore | B.Sc Catering & Hotel Administration | ${site.name}`,
+    title: "Hotel Management Colleges in Coimbatore | Hotel Management Courses in Coimbatore",
     description:
-      "B.Sc Catering & Hotel Administration, MBA Hospitality Management and a Professional Diploma in Aviation & Hospitality at ASET, Coimbatore. Hands-on labs, internships and 100% placement support.",
+      "ASET College offers B.Sc., lateral entry, MBA and diploma courses in Catering and Hospitality Management in Coimbatore, with practical industry training.",
   },
   hero: {
     board: ["Coimbatore", "Department of Hotel Management & Culinary Arts", "Admissions open 2027-28"],

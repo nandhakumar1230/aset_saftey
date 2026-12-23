@@ -3,9 +3,9 @@ import { site } from "@/lib/site";
 /** Contact (`/contact`). Source: asetsafety.ac.in /contact-us/, every office as listed. */
 
 export const meta = {
-  title: "Contact Us | ASET College, Chennai & Coimbatore",
+  title: "Aviation College Near Chennai | Aviation College Near Coimbatore",
   description:
-    "Contact ASET College: admission enquiry numbers, the Chennai and Coimbatore campuses, the Chennai city office (Hindi) and our offices in Singapore, Saudi Arabia and Malaysia.",
+    "Searching for an aviation college near you? Contact ASET College at contact@asetsafety.ac.in for course details, admission enquiries and guidance.",
 };
 
 export const hero = {

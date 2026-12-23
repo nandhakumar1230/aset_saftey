@@ -15,7 +15,10 @@ import "@/app/styles/pages/about.css";
 import "@/app/styles/pages/site-pages.css";
 import "@/app/styles/pages/contact-intro.css";
 
-export const metadata: Metadata = pageMeta(c.meta.title, c.meta.description, "/contact");
+export const metadata: Metadata = {
+  ...pageMeta(c.meta.title, c.meta.description, "/contact"),
+  robots: { index: true, follow: true },
+};
 
 const ICONS: Record<string, string> = {
   phone: "M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z",

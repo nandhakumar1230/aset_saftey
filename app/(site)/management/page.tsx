@@ -4,7 +4,10 @@ import { SceneHero } from "@/components/SceneHero";
 import { management } from "@/lib/courses/management";
 import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = pageMeta(management.meta.title, management.meta.description, "/management");
+export const metadata: Metadata = {
+  ...pageMeta(management.meta.title, management.meta.description, "/management"),
+  robots: { index: true, follow: true },
+};
 
 /** ASET Department of Management Studies: the shared course page plus the 3D "from data to decisions". */
 export default function ManagementPage() {

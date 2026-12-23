@@ -3,9 +3,9 @@ import type { Card, Faq, Stat } from "./shared";
 /** About / Overview (`/about`): the wireframe's "About -> overview" page, verbatim. */
 
 export const meta = {
-  title: "About ASET College | Aviation, Fire & Safety, Logistics and Business in Chennai & Coimbatore",
+  title: "Aviation Training in Coimbatore | Aviation Career in Coimbatore",
   description:
-    "ASET College of Science & Technology: 13 years of skill-based education in Chennai and Coimbatore, approved by Alagappa University, with our own flying school at Thoothukudi.",
+    "ASET College Coimbatore offers industry-focused programmes, practical training, 5,000+ alumni, university association, global partnerships and career support.",
 };
 
 export const hero = {

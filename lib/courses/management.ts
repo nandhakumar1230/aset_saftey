@@ -12,9 +12,9 @@ export const management: Course = {
   path: "/management",
   department: "Management Studies",
   meta: {
-    title: `MBA Business Analytics in Chennai and Coimbatore | MBA HR, Marketing, Finance & CA, CMA, CS with B.Com | ${site.name}`,
+    title: "MBA Courses in Chennai | MBA Courses in Coimbatore",
     description:
-      "MBA Business Analytics with KPMG and SAS, MBA in HR, Marketing, Finance, Systems and Operations, and CA, CMA and CS with B.Com at ASET's Department of Management Studies, Chennai and Coimbatore. Get free counselling.",
+      "Human resources, financial planning, marketing strategy and business operation are key specialisations in ASET College's two-year MBA in Chennai and Coimbatore.",
   },
   hero: {
     board: ["Chennai & Coimbatore", "Department of Management Studies", "Admissions open 2027-28"],

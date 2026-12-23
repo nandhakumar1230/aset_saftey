@@ -13,9 +13,9 @@ export const fireSafety: Course = {
   path: "/fire-safety",
   department: "Fire & Industrial Safety",
   meta: {
-    title: "Fire & Industrial Safety Courses in Chennai | Fire Safety Course in Chennai | Industrial Safety Course in Chennai",
+    title: "Fire & Industrial Safety Courses in Chennai | Fire & Industrial Safety Courses in Coimbatore",
     description:
-      "Pursue Fire & Industrial Safety courses in chennai at ASET College with practical training in fire prevention, hazard management and workplace safety.",
+      "Pursue Fire & Industrial Safety courses at ASET College with practical training in fire prevention, hazard management and workplace safety.",
   },
   hero: {
     board: ["Chennai & Coimbatore", "Department of Industrial Safety", "Admissions open 2027-28"],

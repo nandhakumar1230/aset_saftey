@@ -5,7 +5,10 @@ import { SceneHero } from "@/components/SceneHero";
 import { aviation } from "@/lib/courses/aviation";
 import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = pageMeta(aviation.meta.title, aviation.meta.description, "/aviation");
+export const metadata: Metadata = {
+  ...pageMeta(aviation.meta.title, aviation.meta.description, "/aviation"),
+  robots: { index: true, follow: true },
+};
 
 /** ASET Department of Aviation: the shared course page plus the 3D take-off and Zero to Cockpit. */
 export default function AviationPage() {

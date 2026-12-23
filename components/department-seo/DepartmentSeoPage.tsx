@@ -10,7 +10,10 @@ import "@/app/styles/pages/landing.css";
 import "@/app/styles/pages/bsc-aviation.css";
 
 export function departmentSeoMetadata(entry: DepartmentSeoEntry) {
-  return pageMeta(entry.title, entry.description, entry.seoPath || entry.route);
+  return {
+    ...pageMeta(entry.title, entry.description, entry.seoPath || entry.route),
+    robots: { index: true, follow: true },
+  };
 }
 
 export function DepartmentSeoPage({ entry }: { entry: DepartmentSeoEntry }) {

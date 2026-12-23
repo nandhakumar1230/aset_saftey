@@ -12,9 +12,9 @@ export const logistics: Course = {
   path: "/logistics",
   department: "Logistics & Shipping",
   meta: {
-    title: "Logistics & Shipping Courses in Chennai | Import & Export Management Courses in Chennai",
+    title: "Logistics & Shipping Courses in Chennai | Logistics & Shipping Courses in Coimbatore",
     description:
-      "Study Logistics & Shipping courses in chennai at ASET College, with practical learning in supply chains, port operations, warehousing and global trade.",
+      "Study Logistics & Shipping courses at ASET College, with practical learning in supply chains, port operations, warehousing and global trade.",
   },
   hero: {
     board: ["Chennai & Coimbatore", "Department of Logistics & Shipping", "Admissions open 2027-28"],

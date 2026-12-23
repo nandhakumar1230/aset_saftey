@@ -16,241 +16,244 @@ type CoimbatoreOverride = {
 export const COIMBATORE_SEO_BY_ROUTE: Record<string, CoimbatoreOverride> = {
   "/aviation/bsc-aviation": {
     seoPath: "/bsc-aviation-training-coimbatore",
-    title: "B.Sc. Aviation Training in Coimbatore | ASET College",
+    title: "B.Sc Aviation in Coimbatore | B.Sc Aviation Degree in Coimbatore",
     description:
-      "Explore B.Sc. Aviation in Coimbatore at ASET Safety, Saravanampatti. Learn about the three-year duration, PCM eligibility, subject areas, CPL comparison and admission process.",
+      "Pursue a three-year B.Sc. Aviation degree at ASET College in Coimbatore, covering airline operations, airport management, aircraft systems and aviation safety.",
     file: "aviation__bsc-aviation-coimbatore.html",
   },
   "/aviation/pilot-training": {
     seoPath: "/pilot-training-coimbatore",
-    title: "Pilot Training in Coimbatore | 3 Years + CPL Programme at ASET",
+    title: "Pilot Training in Coimbatore | Commercial Pilot Training in coimbatore | DGCA Pilot Training in Coimbatore",
     description:
-      "Pursue the 3 Years + CPL Pilot Training programme in Coimbatore at ASET College, with DGCA theory preparation in Saravanampatti and practical flight training at ASET Flying School in Thoothukudi.",
+      "Start your pilot career with ASET College through B.Sc. Aviation, CPL ground training, flight training guidance and expert pilot mentorship in Coimbatore.",
     file: "aviation__pilot-training-coimbatore.html",
   },
   "/aviation/dgca-ground-classes": {
     seoPath: "/dgca-ground-classes-coimbatore",
-    title: "DGCA Ground Classes for Students in Coimbatore | RTR & DGCA Exam Prep | ASET Safety",
+    title: "DGCA Classes in Coimbatore | RTR Training in Coimbatore | DGCA Exam Coaching in Coimbatore",
     description:
-      "Prepare for pilot examinations with ASET Safety's six-month DGCA Ground Classes, RTR Exam and DGCA Exam Preparation covering Air Navigation, Aviation Meteorology, Air Regulations and RTR.",
+      "Start your pilot career with DGCA Ground Classes at ASET College in Coimbatore. Learn aviation theory, navigation, meteorology and RTR exam preparation.",
     file: "aviation__dgca-ground-classes-coimbatore.html",
   },
   "/aviation/bba-airline-airport-management": {
     seoPath: "/bba-airline-airport-management-coimbatore",
-    title: "BBA Airline & Airport Management in Coimbatore | ASET College",
+    title: "BBA Airline & Airport Management in Coimbatore | BBA Aviation Management in Coimbatore",
     description:
-      "Explore the three-year BBA Airline & Airport Management programme in Coimbatore at ASET College, covering airport operations, airline management, staff coordination and cargo management.",
+      "ASET College offers a three-year BBA programme in coimbatore, covering airline administration, airport services, cargo operations and aviation management.",
     file: "aviation__bba-airline-airport-management-coimbatore.html",
   },
   "/aviation/mba-airline-airport-management": {
     seoPath: "/mba-airline-airport-management-coimbatore",
-    title: "MBA Airline & Airport Management in Coimbatore | ASET College",
+    title: "MBA Airline & Airport Management in Coimbatore | MBA in Aviation Management in Coimbatore",
     description:
-      "Pursue a two-year MBA in Airline & Airport Management in Coimbatore at ASET College. Explore eligibility, airline and airport operations, career areas and admission details.",
+      "Build your career in aviation management with ASET College's MBA in Coimbatore, covering airline operations, airport administration and business management.",
     file: "aviation__mba-airline-airport-management-coimbatore.html",
   },
 
   "/logistics/bba-shipping-logistics": {
     seoPath: "/bba-shipping-logistics-coimbatore",
-    title: "BBA Shipping & Logistics in Coimbatore | ASET College",
+    title: "BBA Logistics and Shipping in Coimbatore | BBA Shipping Colleges in Coimbatore | BBA Logistics Colleges in Coimbatore",
     description:
-      "Explore the three-year BBA Shipping & Logistics programme at ASET College, Saravanampatti, Coimbatore covering shipping, warehousing, transportation and supply chain management.",
+      "Start your logistics career with BBA Shipping & Logistics at ASET Coimbatore. Develop skills in air cargo, warehousing, shipping and supply chain operations.",
     file: "logistics__bba-shipping-logistics-coimbatore.html",
   },
   "/logistics/mba-shipping-logistics": {
     seoPath: "/mba-shipping-logistics-coimbatore",
-    title: "MBA Shipping & Logistics in Coimbatore | ASET College",
+    title: "MBA Shipping Colleges in Coimbatore | MBA Logistics Colleges in Coimbatore",
     description:
-      "Pursue a two-year MBA in Shipping & Logistics at ASET College, Coimbatore. Explore supply chain management, maritime logistics, warehousing, eligibility and admissions.",
+      "Build knowledge in shipping and logistics with ASET Coimbatore's MBA programme, covering cargo operations, international trade and supply chain management.",
     file: "logistics__mba-shipping-logistics-coimbatore.html",
   },
   "/logistics/diploma-shipping-logistics": {
     seoPath: "/diploma-shipping-logistics-coimbatore",
-    title: "Diploma in Shipping & Logistics in Coimbatore | ASET College",
+    title: "Diploma in Logistics and Shipping in Coimbatore | Diploma Courses in Shipping and Logistics Coimbatore",
     description:
-      "Explore ASET College's one-year Diploma in Shipping & Logistics after 10th (SSLC) in Coimbatore covering shipping, warehousing, inventory and supply chain fundamentals.",
+      "ASET Coimbatore offers a one-year Diploma in Shipping & Logistics after 10th, helping students learn about cargo handling, warehousing and freight forwarding.",
     file: "logistics__diploma-shipping-logistics-coimbatore.html",
   },
 
   "/fire-safety/bsc-fire-industrial-safety": {
     seoPath: "/bsc-fire-industrial-safety-management-coimbatore",
-    title: "B.Sc. Fire & Industrial Safety Management in Coimbatore | ASET College",
+    title: "B.Sc. Fire & Industrial Safety Management in Coimbatore | BSc Fire and Safety Course in Coimbatore",
     description:
-      "Study B.Sc. Fire & Industrial Safety Management at ASET College, Saravanampatti, Coimbatore. Explore the three-year undergraduate degree in fire prevention, workplace safety and risk management.",
+      "Study fire prevention, industrial safety, risk assessment & disaster management through ASET College's B.Sc. Fire & Industrial Safety Management in Coimbatore.",
     courseName: "B.Sc. Fire & Industrial Safety Management",
     file: "fire-safety__bsc-fire-industrial-safety-coimbatore.html",
   },
   "/fire-safety/bsc-fire-industrial-safety-lateral-entry": {
     seoPath: "/bsc-fire-industrial-safety-lateral-entry-coimbatore",
-    title: "B.Sc. Fire & Industrial Safety Management Lateral Entry in Coimbatore | ASET College",
+    title: "B.Sc Fire Safety Lateral Entry in Coimbatore | lateral entry in B.Sc fire & safety in Coimbatore",
     description:
-      "Explore the two-year B.Sc. Fire & Industrial Safety Management (Lateral Entry) programme at ASET College, Saravanampatti, Coimbatore for eligible diploma and degree holders.",
+      "Learn fire protection, hazard identification, disaster management and workplace safety through ASET Coimbatore's B.Sc Fire Safety Lateral Entry programme.",
     courseName: "B.Sc. Fire & Industrial Safety Management (Lateral Entry)",
     file: "fire-safety__bsc-fire-industrial-safety-lateral-entry-coimbatore.html",
   },
   "/fire-safety/msc-industrial-safety-hygiene": {
     seoPath: "/msc-industrial-safety-hygiene-coimbatore",
-    title: "M.Sc. Industrial Safety & Hygiene in Coimbatore | ASET College",
+    title: "M.Sc. Industrial Safety & Hygiene in Coimbatore | M.Sc Industrial Safety Colleges in Coimbatore",
     description:
-      "Explore the two-year M.Sc. Industrial Safety & Hygiene postgraduate programme at ASET College, Saravanampatti, Coimbatore for eligible B.E./B.Tech graduates.",
+      "Prepare for HSE careers with ASET College's M.Sc. Industrial Safety & Hygiene programme, covering risk assessment and occupational hygiene in Coimbatore.",
     courseName: "M.Sc. Industrial Safety & Hygiene",
     file: "fire-safety__msc-industrial-safety-hygiene-coimbatore.html",
   },
   "/fire-safety/mba-environment-industrial-safety": {
     seoPath: "/mba-environment-industrial-safety-coimbatore",
-    title: "MBA Environment & Industrial Safety in Coimbatore | ASET College",
+    title: "MBA environment & industrial safety in Coimbatore | mba environment & industrial safety course in Coimbatore",
     description:
-      "Explore the two-year MBA Environment & Industrial Safety programme at ASET College, Saravanampatti, Coimbatore, combining environmental management and workplace safety.",
+      "Build management knowledge in environmental management, industrial safety, risk assessment and workplace protection through ASET's MBA programme in Coimbatore.",
     courseName: "MBA Environment & Industrial Safety",
     file: "fire-safety__mba-environment-industrial-safety-coimbatore.html",
   },
   "/fire-safety/diploma-fire-industrial-safety": {
     seoPath: "/diploma-fire-industrial-safety-coimbatore",
-    title: "Diploma in Fire & Industrial Safety in Coimbatore | Fire & Safety Diploma After 10th",
+    title: "Diploma in Fire & Industrial Safety in Coimbatore | Diploma Courses in Fire & industrial safety in Coimbatore",
     description:
-      "Explore the three-year Diploma in Fire & Industrial Safety at ASET College, Saravanampatti, Coimbatore for 10th-pass students covering fire prevention, hazard awareness and workplace safety.",
+      "ASET offers a 3-year Diploma in Fire & Industrial Safety in Coimbatore, covering fire prevention, hazard identification, risk management and emergency response.",
     courseName: "Diploma in Fire & Industrial Safety",
     file: "fire-safety__diploma-fire-industrial-safety-coimbatore.html",
   },
   "/fire-safety/pg-diploma-fire-industrial-safety": {
     seoPath: "/pg-diploma-fire-industrial-safety-coimbatore",
-    title: "Postgraduate Diploma in Fire & Industrial Safety in Coimbatore | ASET College",
+    title: "PG Diploma in Fire & Industrial Safety in Coimbatore | PG Diploma in Fire Safety in Coimbatore | PG Diploma in Industrial Safety in Coimbatore",
     description:
-      "Explore the one-year Postgraduate Diploma in Fire & Industrial Safety at ASET College, Saravanampatti, Coimbatore for eligible graduates covering industrial hazards, machinery safety and fire prevention.",
+      "Build knowledge in fire and industrial safety with ASET's 1-year PG Diploma, covering fire prevention, machinery safety and risk assessment in Coimbatore.",
     courseName: "Postgraduate Diploma in Fire & Industrial Safety",
     file: "fire-safety__pg-diploma-fire-industrial-safety-coimbatore.html",
   },
   "/fire-safety/diploma-course-fire-industrial-safety": {
     seoPath: "/certificate-course-fire-industrial-safety-coimbatore",
-    title: "Certificate Course in Fire & Industrial Safety in Coimbatore | ASET College",
+    title: "Certificate Course in Fire & Industrial Safety in Coimbatore | Certificate Course in Fire Safety in Coimbatore",
     description:
-      "Explore the one-year Certificate Course in Fire & Industrial Safety at ASET College, Saravanampatti, Coimbatore for SSLC and above covering fire prevention and workplace safety.",
+      "Pursue ASET's Fire & Industrial Safety Certificate Course in Coimbatore, covering fire prevention, safety check, occupational health and emergency preparedness.",
     courseName: "Certificate Course in Fire & Industrial Safety",
     file: "fire-safety__diploma-course-fire-industrial-safety-coimbatore.html",
   },
 
   "/management/mba-human-resource-management": {
     seoPath: "/mba-human-resource-management-coimbatore",
+    title: "MBA Human Resources Colleges in Coimbatore | MBA HR courses in Coimbatore",
+    description:
+      "Gain people-management skills with ASET's MBA in Human Resource Management, covering recruitment, employee engagement, training and performance management.",
     file: "management__mba-human-resource-management-coimbatore.html",
   },
   "/management/mba-marketing": {
     seoPath: "/mba-marketing-coimbatore",
-    title: "MBA in Marketing in Coimbatore | ASET College",
+    title: "MBA marketing course in Coimbatore | MBA marketing in Coimbatore",
     description:
-      "Explore the 2-year MBA in Marketing in Coimbatore at ASET College. Understand industrial markets, B2B marketing, product positioning, channel management and business development.",
+      "Study an MBA in Marketing at ASET College Coimbatore, covering industrial marketing, market research, product positioning, B2B sales and business development.",
     file: "management__mba-marketing-coimbatore.html",
   },
   "/management/mba-systems": {
     seoPath: "/mba-systems-coimbatore",
-    title: "MBA in Systems in Coimbatore | ASET College",
+    title: "MBA Systems in Coimbatore | MBA systems course in Coimbatore",
     description:
-      "Explore the 2-year MBA in Systems in Coimbatore at ASET College. Understand industrial information systems, ERP, digital transformation and technology management.",
+      "Pursue an MBA in Systems at ASET College Coimbatore, exploring ERP, business technology, information management and IT project coordination across industries.",
     file: "management__mba-systems-coimbatore.html",
   },
   "/management/mba-operations": {
     seoPath: "/mba-operations-coimbatore",
-    title: "MBA in Operations in Coimbatore | ASET College",
+    title: "MBA Operations in Coimbatore | MBA operation courses in Coimbatore",
     description:
-      "Explore the 2-year MBA in Operations in Coimbatore at ASET College, Saravanampatti. Learn about industrial operations, production planning, supply chain, eligibility and admissions.",
+      "Build operations skills with ASET College Coimbatore's MBA in Operations, featuring production planning, supply chains, inventory and quality management.",
     file: "management__mba-operations-coimbatore.html",
   },
   "/management/mba-finance": {
     seoPath: "/mba-finance-coimbatore",
-    title: "MBA in Finance in Coimbatore | ASET College",
+    title: "MBA Finance in Coimbatore | MBA finance course in Coimbatore",
     description:
-      "Explore the 2-year MBA in Finance in Coimbatore at ASET College, Saravanampatti. Learn about corporate finance, cost management, capital budgeting, working capital, eligibility and admissions.",
+      "ASET College Coimbatore's MBA in Finance covers financial management, investment decisions, corporate finance, business budgeting and working capital planning.",
     file: "management__mba-finance-coimbatore.html",
   },
   "/management/mba-business-analytics": {
     seoPath: "/mba-business-analytics-coimbatore",
-    title: "MBA in Business Analytics in Coimbatore | ASET College",
+    title: "MBA Business Analytics in Coimbatore | Postgraduate Business Analytics in Coimbatore",
     description:
-      "Explore the two-year MBA in Business Analytics in Coimbatore at ASET College, highlighting KPMG and SAS collaborations, practical projects, internships and live project exposure.",
+      "Turn business data into better decisions with ASET College Coimbatore's MBA in Business Analytics, featuring live projects, internships and industry exposure.",
     file: "management__mba-business-analytics-coimbatore.html",
   },
 
   "/commerce/aset-trinity": {
     seoPath: "/bcom-ca-cma-coimbatore",
-    title: "ASET Trinity – B.Com with CA and CMA in Coimbatore | ASET College",
+    title: "B.Com CA and CMA in Coimbatore | B.Com CA CMA course in Coimbatore",
     description:
-      "Explore ASET Trinity – B.Com + CA + CMA at ASET College, Saravanampatti, Coimbatore. Combine undergraduate commerce education with ICAI CA and ICMAI CMA preparation.",
+      "ASET Trinity opens career pathways in accounting and finance with B.Com, CA and CMA preparation, covering taxation, auditing and cost management in Coimbatore.",
     file: "commerce__aset-trinity-coimbatore.html",
   },
   "/commerce/aset-vertex": {
     seoPath: "/bcom-ca-coimbatore",
-    title: "ASET Vertex – B.Com with CA in Coimbatore | ASET College",
+    title: "B.Com CA in Coimbatore | B.Com CA colleges in Coimbatore",
     description:
-      "Explore ASET Vertex – B.Com + CA at ASET College, Saravanampatti, Coimbatore. Combine a three-year B.Com degree with Chartered Accountancy (ICAI) preparation.",
+      "Pursue ASET Vertex at ASET College Coimbatore, combining B.Com with CA preparation, faculty guidance and learning in accounting, auditing, taxation and finance.",
     file: "commerce__aset-vertex-coimbatore.html",
   },
   "/commerce/aset-catalyst": {
     seoPath: "/bcom-cma-coimbatore",
-    title: "ASET Catalyst – B.Com with CMA in Coimbatore | ASET College",
+    title: "B.Com CMA course in Coimbatore | B.Com CMA Colleges in Coimbatore",
     description:
-      "Explore ASET Catalyst – B.Com + CMA at ASET College, Saravanampatti, Coimbatore. Combine a three-year B.Com degree with Cost and Management Accountancy (ICMAI) preparation.",
+      "Build management accounting knowledge with ASET's B.Com with CMA, featuring ICMAI preparation, cost management and financial decision-making in Coimbatore.",
     file: "commerce__aset-catalyst-coimbatore.html",
   },
   "/commerce/cs-bcom": {
     seoPath: "/bcom-cs-coimbatore",
-    title: "B.Com with CS in Coimbatore | CS + B.Com at ASET College",
+    title: "B.com CS in Coimbatore | B.com CS course in Coimbatore",
     description:
-      "Explore CS + B.Com at ASET College, Saravanampatti, Coimbatore. Combine a three-year Bachelor of Commerce degree with Company Secretary (ICSI) preparation.",
+      "Start a Company Secretary career with ASET College, Coimbatore, through B.Com with CS, commerce studies, ICSI preparation, company law and corporate governance.",
     file: "commerce__cs-bcom-coimbatore.html",
   },
   "/commerce/acca-bcom": {
     seoPath: "/bcom-acca-coimbatore",
-    title: "B.Com with ACCA in Coimbatore | ACCA + B.Com at ASET College",
+    title: "B.Com ACCA in Coimbatore | B.Com ACCA course in Coimbatore",
     description:
-      "Explore B.Com with ACCA at ASET College, Saravanampatti, Coimbatore. Combine a three-year B.Com degree with Association of Chartered Certified Accountants (ACCA) preparation.",
+      "Gain finance knowledge with ASET College's three-year B.Com with ACCA programme in Coimbatore, covering accounting, auditing, taxation and financial management.",
     file: "commerce__acca-bcom-coimbatore.html",
   },
   "/commerce/aset-nexus": {
     seoPath: "/mba-ca-coimbatore",
-    title: "MBA with CA in Coimbatore | ASET Nexus at ASET College",
+    title: "MBA CA in Coimbatore | MBA CA course in Coimbatore",
     description:
-      "Explore ASET Nexus – MBA + CA at ASET College, Saravanampatti, Coimbatore. Combine two-year postgraduate management education with the ICAI Chartered Accountancy pathway.",
+      "Study management and finance with ASET Nexus, a two-year MBA + CA programme covering accounting, auditing, taxation and business strategy in Coimbatore.",
     file: "commerce__aset-nexus-coimbatore.html",
   },
   "/commerce/aset-vantage": {
     seoPath: "/mba-cma-coimbatore",
-    title: "MBA with CMA in Coimbatore | ASET Vantage at ASET College",
+    title: "MBA CMA in Coimbatore | MBA CMA courses in Coimbatore",
     description:
-      "Explore ASET Vantage – MBA + CMA at ASET College, Saravanampatti, Coimbatore. Combine postgraduate management education with ICMAI Cost and Management Accounting.",
+      "Pursue a two-year MBA with CMA at ASET College, Coimbatore, and develop knowledge in business management, cost accounting, financial planning and budgeting.",
     file: "commerce__aset-vantage-coimbatore.html",
   },
 
   "/hotel-management/bsc-catering-hotel-administration": {
     seoPath: "/bsc-catering-hotel-administration-coimbatore",
-    title: "B.Sc. Catering & Hotel Administration in Coimbatore | ASET College",
+    title: "Bsc. Catering & Hotel administration in Coimbatore | B.Sc. Hotel Management in Coimbatore | B.Sc. Catering Course in Coimbatore",
     description:
-      "Explore an undergraduate foundation in catering and hotel administration at ASET College, Coimbatore. Enquire about course details and admissions.",
+      "Gain practical catering skills at ASET College, Coimbatore, through a B.Sc. programme covering culinary arts, food production and hotel operations",
     courseName: "B.Sc. Catering & Hotel Administration",
     file: "hotel-management__bsc-catering-hotel-administration-coimbatore.html",
     bodyClass: "page-home bsc-aviation aviation-programme department-programme bsc-seo av-page",
   },
   "/hotel-management/bsc-catering-hotel-administration-lateral-entry": {
     seoPath: "/bsc-catering-hotel-administration-lateral-entry-coimbatore",
-    title: "B.Sc. Catering & Hotel Administration (Lateral Entry) in Coimbatore | ASET College",
+    title: "B.Sc. Hotel Management lateral entry in Coimbatore | Bsc. Catering course lateral entry in Coimbatore",
     description:
-      "Explore a lateral-entry pathway in catering and hotel administration for eligible diploma holders at ASET College, Coimbatore. Enquire about course details and admissions.",
+      "Build your career in hotel management with ASET College Coimbatore’s two-year B.Sc. lateral-entry programme, covering culinary arts and practical skills.",
     courseName: "B.Sc. Catering & Hotel Administration (Lateral Entry)",
     file: "hotel-management__bsc-catering-hotel-administration-lateral-entry-coimbatore.html",
     bodyClass: "page-home bsc-aviation aviation-programme department-programme bsc-seo av-page",
   },
   "/hotel-management/mba-hospitality-management": {
     seoPath: "/mba-hospitality-management-coimbatore",
-    title: "MBA Hospitality Management in Coimbatore | ASET College",
+    title: "MBA Hospitality Management in coimbatore | MBA Hospitality Management course in coimbatore",
     description:
-      "Explore management study for the hospitality industry at ASET College, Coimbatore. Enquire about course details and admissions.",
+      "Study hospitality management with ASET College, Coimbatore, through a two-year MBA programme covering hotel administration, leadership and service operations.",
     courseName: "MBA Hospitality Management",
     file: "hotel-management__mba-hospitality-management-coimbatore.html",
     bodyClass: "page-home bsc-aviation aviation-programme department-programme bsc-seo av-page",
   },
   "/hotel-management/professional-diploma-aviation-hospitality": {
     seoPath: "/professional-diploma-aviation-hospitality-management-coimbatore",
-    title: "Professional Diploma in Aviation & Hospitality Management in Coimbatore | ASET College",
+    title: "Diploma in Hospitality management in coimbatore | Hospitality management course in coimbatore",
     description:
-      "Explore an autonomous professional diploma covering aviation and hospitality management at ASET College, Coimbatore. Enquire about course details and admissions.",
+      "Study aviation and hospitality management at ASET College, Coimbatore, through a six-month diploma in airport services, passenger handling and hotel operations.",
     courseName: "Professional Diploma in Aviation & Hospitality Management",
     file: "hotel-management__professional-diploma-aviation-hospitality-coimbatore.html",
     bodyClass: "page-home bsc-aviation aviation-programme department-programme bsc-seo av-page",

@@ -12,7 +12,7 @@ export const aviation: Course = {
   path: "/aviation",
   department: "Aviation",
   meta: {
-    title: "Best Aviation College in Chennai | Aviation Management Courses in Chennai | Airline Management Courses in Chennai",
+    title: "Aviation Management Courses in Chennai | Aviation Management Courses in Coimbatore | Aviation Academy in chennai , coimbatore",
     description:
       "ASET College offers BBA, MBA and B.Sc. programmes in aviation and airport management, combining academic learning with practical industry exposure.",
   },
@@ -75,47 +75,47 @@ export const aviation: Course = {
     title: "AVIATION COURSES WE OFFER",
     department: "Department of Aviation",
     items: [
-  {
-    id: "bsc",
-    name: "B.Sc. Aviation",
-    full: "B.Sc. in Aviation",
-    duration: "3 Years",
-    eligibility: ["PCM in HSC"],
-    href: "/aviation/bsc-aviation",
-  },
-  {
-    id: "pilot",
-    name: "Pilot Training",
-    full: "B.Sc. Aviation with Pilot CPL Training (Zero to Cockpit Program)",
-    duration: "3 Years + CPL",
-    eligibility: ["PCM in HSC"],
-    href: "/aviation/pilot-training",
-  },
-  {
-    id: "dgca",
-    name: "DGCA Ground Classes, RTR Exam, DGCA Exam Preparation",
-    full: "DGCA Ground Classes, RTR Exam, DGCA Exam Preparation",
-    duration: "6 Months",
-    eligibility: ["PCM in HSC"],
-    href: "/aviation/dgca-ground-classes",
-  },
-  {
-    id: "bba",
-    name: "BBA Airline & Airport Management",
-    full: "BBA in Airline & Airport Management",
-    duration: "3 Years",
-    eligibility: ["HSC"],
-    href: "/aviation/bba-airline-airport-management",
-  },
-  {
-    id: "mba",
-    name: "MBA Airline & Airport Management",
-    full: "MBA in Airlines & Airport Management",
-    duration: "2 Years",
-    eligibility: ["Any Degree"],
-    href: "/aviation/mba-airline-airport-management",
-  },
-],
+      {
+        id: "bsc",
+        name: "B.Sc. Aviation",
+        full: "B.Sc. in Aviation",
+        duration: "3 Years",
+        eligibility: ["PCM in HSC"],
+        href: "/aviation/bsc-aviation",
+      },
+      {
+        id: "pilot",
+        name: "Pilot Training",
+        full: "B.Sc. Aviation with Pilot CPL Training (Zero to Cockpit Program)",
+        duration: "3 Years + CPL",
+        eligibility: ["PCM in HSC"],
+        href: "/aviation/pilot-training",
+      },
+      {
+        id: "dgca",
+        name: "DGCA Ground Classes, RTR Exam, DGCA Exam Preparation",
+        full: "DGCA Ground Classes, RTR Exam, DGCA Exam Preparation",
+        duration: "6 Months",
+        eligibility: ["PCM in HSC"],
+        href: "/aviation/dgca-ground-classes",
+      },
+      {
+        id: "bba",
+        name: "BBA Airline & Airport Management",
+        full: "BBA in Airline & Airport Management",
+        duration: "3 Years",
+        eligibility: ["HSC"],
+        href: "/aviation/bba-airline-airport-management",
+      },
+      {
+        id: "mba",
+        name: "MBA Airline & Airport Management",
+        full: "MBA in Airlines & Airport Management",
+        duration: "2 Years",
+        eligibility: ["Any Degree"],
+        href: "/aviation/mba-airline-airport-management",
+      },
+    ],
   },
   beyond: {
     eyebrow: "Practical learning",
@@ -192,47 +192,47 @@ export const aviation: Course = {
     ctaWord: "AVIATION",
   },
   faqs: [
-  [
-    "Why do students choose ASET Aviation College for aviation studies?",
-    "Students choose ASET Aviation College because the college focuses more on practical aviation learning rather than only classroom teaching. ASET provides industry exposure, airport visits, in-flight training, aviation labs, placement support, and skill development programs that help students become confident aviation professionals.",
+    [
+      "Why do students choose ASET Aviation College for aviation studies?",
+      "Students choose ASET Aviation College because the college focuses more on practical aviation learning rather than only classroom teaching. ASET provides industry exposure, airport visits, in-flight training, aviation labs, placement support, and skill development programs that help students become confident aviation professionals.",
+    ],
+    [
+      "Does ASET Aviation College provide in-flight training for students?",
+      "Yes. ASET Aviation College provides in-flight training opportunities for aviation students. Students have experienced training exposure through flights connecting cities like Chennai, Bangalore, Goa, Delhi, and other locations to understand airline operations practically.",
+    ],
+    [
+      "Does ASET Aviation College provide real aviation industry exposure?",
+      "Yes. ASET Aviation College gives real aviation industry exposure through airport visits, industrial training, airline exposure programs, in-flight experience, and interaction with aviation professionals. Students learn how the aviation industry actually works.",
+    ],
+    [
+      "Does ASET Aviation College provide placement support for aviation students?",
+      "Yes. ASET Aviation College strongly focuses on placement and career development. The placement team continuously works with aviation industries, airlines, airports, logistics companies, and service sectors to create career opportunities for students.",
+    ],
+    [
+      "What practical facilities are available in the aviation department?",
+      "ASET Aviation Department has advanced practical learning facilities including working aircraft engine models, miniature airport models, RC aircraft, aviation operation models, simulation equipment, and modern aviation laboratory facilities for hands-on training.",
+    ],
+    [
+      "Does ASET Aviation College provide international exposure opportunities?",
+      "Yes. ASET Aviation College provides international exposure opportunities through educational tours, industrial visits, and global learning experiences. Students have visited countries like Dubai, Malaysia, and Thailand for exposure programs.",
+    ],
+    [
+      "Can students join aviation courses after completing 12th standard?",
+      "Yes. Students who have completed Higher Secondary Education can apply for aviation courses at ASET Aviation College.",
+    ],
+    [
+      "What kind of jobs can students get after studying aviation at ASET?",
+      "Students can build careers in airlines, airport operations, airline ticketing, aviation hospitality and airport management.",
+    ],
+    [
+      "Does ASET Aviation College provide interview and placement training?",
+      "Yes. Students receive aptitude training, mock interviews, communication training, resume preparation support, and corporate skill development programs before placements.",
+    ],
+    [
+      "Does ASET Aviation College help students improve communication and personality skills?",
+      "Yes. Along with aviation subjects, ASET also provides communication skills training, personality development sessions, interview preparation, grooming training, and soft skill development programs to improve student confidence.",
+    ],
   ],
-  [
-    "Does ASET Aviation College provide in-flight training for students?",
-    "Yes. ASET Aviation College provides in-flight training opportunities for aviation students. Students have experienced training exposure through flights connecting cities like Chennai, Bangalore, Goa, Delhi, and other locations to understand airline operations practically.",
-  ],
-  [
-    "Does ASET Aviation College provide real aviation industry exposure?",
-    "Yes. ASET Aviation College gives real aviation industry exposure through airport visits, industrial training, airline exposure programs, in-flight experience, and interaction with aviation professionals. Students learn how the aviation industry actually works.",
-  ],
-  [
-    "Does ASET Aviation College provide placement support for aviation students?",
-    "Yes. ASET Aviation College strongly focuses on placement and career development. The placement team continuously works with aviation industries, airlines, airports, logistics companies, and service sectors to create career opportunities for students.",
-  ],
-  [
-    "What practical facilities are available in the aviation department?",
-    "ASET Aviation Department has advanced practical learning facilities including working aircraft engine models, miniature airport models, RC aircraft, aviation operation models, simulation equipment, and modern aviation laboratory facilities for hands-on training.",
-  ],
-  [
-    "Does ASET Aviation College provide international exposure opportunities?",
-    "Yes. ASET Aviation College provides international exposure opportunities through educational tours, industrial visits, and global learning experiences. Students have visited countries like Dubai, Malaysia, and Thailand for exposure programs.",
-  ],
-  [
-    "Can students join aviation courses after completing 12th standard?",
-    "Yes. Students who have completed Higher Secondary Education can apply for aviation courses at ASET Aviation College.",
-  ],
-  [
-    "What kind of jobs can students get after studying aviation at ASET?",
-    "Students can build careers in airlines, airport operations, airline ticketing, aviation hospitality and airport management.",
-  ],
-  [
-    "Does ASET Aviation College provide interview and placement training?",
-    "Yes. Students receive aptitude training, mock interviews, communication training, resume preparation support, and corporate skill development programs before placements.",
-  ],
-  [
-    "Does ASET Aviation College help students improve communication and personality skills?",
-    "Yes. Along with aviation subjects, ASET also provides communication skills training, personality development sessions, interview preparation, grooming training, and soft skill development programs to improve student confidence.",
-  ],
-],
 };
 
 /** Flagship pilot programme (ASET's pilot training page): aviation only, shown after the programmes table. */

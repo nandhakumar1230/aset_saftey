@@ -19,9 +19,14 @@ import { site, SITE_URL } from "@/lib/site";
 import "@/app/styles/pages/site-home.css";
 
 // Title and description of the live asetcollege.ac.in home page.
-export const metadata: Metadata = pageMeta(
-  "ASET College | Aviation, Logistics, Safety & Business Analytics",
-  "ASET College offers career-focused courses in Aviation, Logistics & Shipping, Fire & Industrial Safety, Business Analytics and Management.", "/");
+export const metadata: Metadata = {
+  ...pageMeta(
+    "Aviation College in Chennai | Aviation Courses in Chennai | Aviation Institute in Chennai",
+    "Build your career with ASET College through aviation courses in chennai with specialised programmes in airport management, logistics, shipping and safety.",
+    "/",
+  ),
+  robots: { index: true, follow: true },
+};
 
 // Faces this page uses beyond the site-wide ones (app/layout.tsx), self-hosted by next/font; site-home.css
 // reads the variables. Antonio is loaded again here for its regular (400) weight.

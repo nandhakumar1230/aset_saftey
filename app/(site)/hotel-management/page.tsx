@@ -4,7 +4,10 @@ import { SchoolPage } from "@/components/SchoolPage";
 import { hotelManagement } from "@/lib/courses/hotel-management";
 import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = pageMeta(hotelManagement.meta.title, hotelManagement.meta.description, "/hotel-management");
+export const metadata: Metadata = {
+  ...pageMeta(hotelManagement.meta.title, hotelManagement.meta.description, "/hotel-management"),
+  robots: { index: true, follow: true },
+};
 
 /** ASET Department of Hotel Management & Culinary Arts. */
 export default function HotelManagementPage() {
