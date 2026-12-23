@@ -134,8 +134,14 @@ export function SiteReels({ reels }: { reels: Reel[] }) {
       if (e.button !== 0) return;
       press = { id: e.pointerId, start: e.clientX, x0: x, dragging: false };
     };
+    const showCursor = (e: PointerEvent) => {
+      if (!cursor || !fine || e.pointerType !== "mouse") return;
+      if (e.clientX === 0 && e.clientY === 0) return;
+      cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      cursor.classList.add("is-on");
+    };
     const onMove = (e: PointerEvent) => {
-      if (cursor && fine) cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      showCursor(e);
       if (!press || e.pointerId !== press.id) return;
       const dx = e.clientX - press.start;
       if (!press.dragging && Math.abs(dx) > DRAG_START) {
@@ -155,8 +161,9 @@ export function SiteReels({ reels }: { reels: Reel[] }) {
       e.stopPropagation();
       e.preventDefault();
     };
-    const onEnter = () => cursor?.classList.toggle("is-on", fine);
+    const onEnter = (e: PointerEvent) => showCursor(e);
     const onLeave = () => cursor?.classList.remove("is-on");
+    const onScroll = () => cursor?.classList.remove("is-on");
     strip.addEventListener("pointerdown", onDown);
     strip.addEventListener("pointermove", onMove);
     strip.addEventListener("pointerup", onUp);
@@ -164,6 +171,7 @@ export function SiteReels({ reels }: { reels: Reel[] }) {
     strip.addEventListener("click", onClick, true);
     strip.addEventListener("pointerenter", onEnter);
     strip.addEventListener("pointerleave", onLeave);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
       strip.removeEventListener("pointerdown", onDown);
@@ -173,6 +181,7 @@ export function SiteReels({ reels }: { reels: Reel[] }) {
       strip.removeEventListener("click", onClick, true);
       strip.removeEventListener("pointerenter", onEnter);
       strip.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
