@@ -2,6 +2,7 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { getUtmParams } from "@/lib/leads/utm";
 
 /*
  * First-party analytics for the public site (ingest: app/api/t/route.ts; dashboard: the admin). Two cookies:
@@ -91,6 +92,7 @@ export function Analytics() {
     };
 
     const send = (h: Hit) => {
+      getUtmParams();
       let vid = readCookie(VID);
       const isNewVisitor = !vid;
       if (!vid) vid = uuid();

@@ -50,4 +50,7 @@ return [
         'client_secret' => 'your_google_oauth_client_secret',
         'refresh_token' => 'your_google_oauth_refresh_token',
     ],
+
+    // Optional: override CRM lead capture endpoint URL
+    'crm_capture_url' => 'https://api.asetsafety.ac.in/api/capture/leads/b982b19723c02d73c493921eb37afddbd4110794',
 ];

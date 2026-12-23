@@ -29,6 +29,9 @@ RewriteRule ^api/enquiry/?$ /api/contact.php?form=counselling [QSA,L]
 # Route brochure lead submissions to contact.php
 RewriteRule ^api/brochure/?$ /api/contact.php?form=brochure [QSA,L]
 
+# Route dedicated CRM lead forwarding endpoint
+RewriteRule ^api/crm/lead/?$ /api/crm-lead.php [QSA,L]
+
 # Route live-class API requests to live-class.php
 RewriteRule ^api/live-class/active/?$ /api/live-class.php?action=active [QSA,L]
 RewriteRule ^api/live-class/start/?$ /api/live-class.php?action=start [QSA,L]

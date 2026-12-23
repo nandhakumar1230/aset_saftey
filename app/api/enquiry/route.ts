@@ -1,4 +1,5 @@
 import { after } from "next/server";
+import { forwardLeadToCrm } from "@/lib/leads/crm";
 import { HONEYPOT } from "@/lib/leads/honeypot";
 import { saveLead } from "@/lib/leads/save";
 
@@ -42,12 +43,25 @@ export async function POST(request: Request) {
   });
 
   const hook = process.env.LEAD_WEBHOOK_URL;
-  if (hook && !(saved.saved && saved.spam)) {
+  if (!(saved.saved && saved.spam)) {
     after(async () => {
-      try {
-        await fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead), signal: AbortSignal.timeout(8000) });
-      } catch {
-        // A copy only: the enquiry is already saved (and the visitor can send it on WhatsApp).
+      await forwardLeadToCrm({
+        name: lead.name,
+        phone: lead.mobile,
+        course: lead.course,
+        city: lead.campus,
+        utm_source: field("utm_source"),
+        utm_medium: field("utm_medium"),
+        utm_campaign: field("utm_campaign"),
+        source_form: "counselling",
+        page: lead.page,
+      });
+      if (hook) {
+        try {
+          await fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead), signal: AbortSignal.timeout(8000) });
+        } catch {
+          // A copy only: the enquiry is already saved (and the visitor can send it on WhatsApp).
+        }
       }
     });
   }

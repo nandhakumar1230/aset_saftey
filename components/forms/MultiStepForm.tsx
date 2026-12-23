@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { HONEYPOT, allFields, checkField, type FormField as Field, type FormSchema, type FormValues } from "@/lib/site-pages/forms";
 import { site } from "@/lib/site";
+import { getUtmParams } from "@/lib/leads/utm";
 import { FormField, fileSize } from "./FormField";
 
 type Status = "idle" | "sending" | "sent" | "failed";
@@ -162,6 +163,9 @@ export function MultiStepForm({ schema, done, instanceId }: { schema: FormSchema
       else body.append(f.name, v);
     }
     body.append("page", location.pathname);
+    for (const [k, v] of Object.entries(getUtmParams())) {
+      if (v) body.append(k, v);
+    }
     body.append(HONEYPOT, formRef.current?.querySelector<HTMLInputElement>(`[name="${HONEYPOT}"]`)?.value ?? "");
     try {
       const res = await fetch(`/api/forms/${name}`, { method: "POST", headers: { Accept: "application/json" }, body });

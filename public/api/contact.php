@@ -1171,6 +1171,25 @@ if (!$dbSaved) {
     ]);
 }
 
+// Forward non-blocking copy to ASET CRM (never disturbs existing DB/email flow)
+$crmHelper = __DIR__ . '/crm-lead.php';
+if (file_exists($crmHelper)) {
+    require_once $crmHelper;
+    $crmPayload = [
+        'name' => $values['name'] ?? ($values['applicantName'] ?? ($values['fullName'] ?? '')),
+        'phone' => $values['mobile'] ?? ($values['contact'] ?? ''),
+        'email' => $values['email'] ?? '',
+        'course' => $values['course'] ?? ($values['preferredCourse'] ?? ''),
+        'city' => $values['city'] ?? ($values['campus'] ?? ''),
+        'message' => $values['message'] ?? '',
+        'utm_source' => $payload['utm_source'] ?? ($_GET['utm_source'] ?? ''),
+        'utm_medium' => $payload['utm_medium'] ?? ($_GET['utm_medium'] ?? ''),
+        'utm_campaign' => $payload['utm_campaign'] ?? ($_GET['utm_campaign'] ?? ''),
+        'source_form' => $form,
+    ];
+    crm_forward_lead($crmPayload, $cfg, $env);
+}
+
 // If DB succeeded, log warning if email alert failed, but report 200 to user
 if (!$mailSent && !empty($mailError)) {
     error_log("[contact.php] Lead saved ({$leadId}), but email delivery failed: {$mailError}");

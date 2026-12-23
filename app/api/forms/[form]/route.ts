@@ -1,5 +1,6 @@
 import { after } from "next/server";
 import { checkUpload, type CheckedFile } from "@/lib/leads/files";
+import { forwardLeadToCrm } from "@/lib/leads/crm";
 import { saveLead } from "@/lib/leads/save";
 import { FORMS, HONEYPOT, allFields, checkForm, type FormName, type FormValues } from "@/lib/site-pages/forms";
 
@@ -40,6 +41,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ form: stri
   const uploads: Record<string, File> = {};
   let honeypot = false;
   let page: string | null = null;
+  const utm: Record<string, string> = {};
   try {
     if (json) {
       const body = (await request.json()) as Record<string, unknown>;
@@ -49,6 +51,9 @@ export async function POST(request: Request, ctx: { params: Promise<{ form: stri
       }
       honeypot = typeof body[HONEYPOT] === "string" && body[HONEYPOT] !== "";
       page = typeof body.page === "string" ? body.page : null;
+      for (const k of ["utm_source", "utm_medium", "utm_campaign"]) {
+        if (typeof body[k] === "string" && body[k].trim()) utm[k] = body[k].trim().slice(0, 200);
+      }
     } else {
       const data = await request.formData();
       for (const f of allFields(schema)) {
@@ -65,6 +70,10 @@ export async function POST(request: Request, ctx: { params: Promise<{ form: stri
       honeypot = String(data.get(HONEYPOT) ?? "") !== "";
       const p = data.get("page");
       page = typeof p === "string" ? p : null;
+      for (const k of ["utm_source", "utm_medium", "utm_campaign"]) {
+        const v = data.get(k);
+        if (typeof v === "string" && v.trim()) utm[k] = v.trim().slice(0, 200);
+      }
     }
   } catch {
     return native ? back(request, `${form}-error`) : Response.json({ ok: false, error: "Unreadable submission" }, { status: 400 });
@@ -102,17 +111,32 @@ export async function POST(request: Request, ctx: { params: Promise<{ form: stri
   });
 
   const hook = process.env.FORMS_WEBHOOK_URL;
-  if (hook && !(saved.saved && saved.spam)) {
+  if (!(saved.saved && saved.spam)) {
     after(async () => {
-      try {
-        await fetch(hook, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ form, at: new Date().toISOString(), id: saved.saved ? saved.id : undefined, data: values }),
-          signal: AbortSignal.timeout(8000),
-        });
-      } catch {
-        // A copy only: a failed forward never fails the visitor's submission.
+      await forwardLeadToCrm({
+        name: str(pick.name) ?? "",
+        phone: str(pick.phone),
+        email: str(pick.email),
+        course: str(pick.course),
+        city: (typeof values.city === "string" ? values.city : "") || str(pick.campus),
+        message: str(pick.message),
+        utm_source: utm.utm_source,
+        utm_medium: utm.utm_medium,
+        utm_campaign: utm.utm_campaign,
+        source_form: form,
+        page,
+      });
+      if (hook) {
+        try {
+          await fetch(hook, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ form, at: new Date().toISOString(), id: saved.saved ? saved.id : undefined, data: values }),
+            signal: AbortSignal.timeout(8000),
+          });
+        } catch {
+          // A copy only: a failed forward never fails the visitor's submission.
+        }
       }
     });
   }

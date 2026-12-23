@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { HONEYPOT } from "@/lib/leads/honeypot";
+import { getUtmParams } from "@/lib/leads/utm";
 
 type Errors = Partial<Record<"name" | "contact" | "city", string>>;
 
@@ -59,6 +60,7 @@ export function BrochureButton({ brochureUrl }: { brochureUrl: string }) {
       return;
     }
 
+    const utm = getUtmParams();
     setSubmitting(true);
     try {
       await fetch("/api/brochure", {
@@ -69,6 +71,7 @@ export function BrochureButton({ brochureUrl }: { brochureUrl: string }) {
           contact: mobile,
           city,
           page: window.location.pathname,
+          ...utm,
           [HONEYPOT]: value(HONEYPOT),
         }),
         keepalive: true,

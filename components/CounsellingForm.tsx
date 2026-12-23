@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { site } from "@/lib/site";
 import { HONEYPOT } from "@/lib/leads/honeypot";
+import { getUtmParams } from "@/lib/leads/utm";
 
 type Errors = Partial<Record<"name" | "mobile" | "course" | "campus", string>>;
 
@@ -41,7 +42,8 @@ export function CounsellingForm({ courses, campuses, id = "counselling", default
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    const lead = { name: value("name"), mobile, course: value("course"), campus: value("campus"), page: location.pathname, [HONEYPOT]: value(HONEYPOT) };
+    const utm = getUtmParams();
+    const lead = { name: value("name"), mobile, course: value("course"), campus: value("campus"), page: location.pathname, ...utm, [HONEYPOT]: value(HONEYPOT) };
     void fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead), keepalive: true }).catch(() => {});
     const text = `Hello ASET admissions, I would like free counselling.\nName: ${lead.name}\nMobile: ${lead.mobile}\nCourse: ${lead.course}\nCampus: ${lead.campus}`;
     setSent({ wa: `${site.whatsapp}?text=${encodeURIComponent(text)}` });
