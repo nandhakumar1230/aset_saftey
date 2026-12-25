@@ -11,7 +11,7 @@ const noop = () => () => {};
  * The article grid: category chips, a search over titles and excerpts, and "Load more". Without scripts every
  * card is listed (the filters need JS); with them, twelve at a time.
  */
-export function BlogIndex({ posts, all, categories }: { posts: Card[]; all: Card[]; categories: readonly string[] }) {
+export function BlogIndex({ posts, all, categories, basePath = "/blog" }: { posts: Card[]; all: Card[]; categories: readonly string[]; basePath?: string }) {
   const [cat, setCat] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE);
@@ -79,7 +79,7 @@ export function BlogIndex({ posts, all, categories }: { posts: Card[]; all: Card
         <ul className="bl-grid">
           {visible.map((p) => (
             <li key={p.slug}>
-              <PostCard post={p} />
+              <PostCard post={p} basePath={basePath} />
             </li>
           ))}
         </ul>

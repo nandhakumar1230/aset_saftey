@@ -3,7 +3,7 @@ import Link from "next/link";
 import { formatDate, type PostCard as Card } from "@/lib/blog";
 
 /** A blog card: image, category, title, date, reading time and excerpt. The whole card is the link. */
-export function PostCard({ post, heading = "h3", eager = false }: { post: Card; heading?: "h2" | "h3"; eager?: boolean }) {
+export function PostCard({ post, heading = "h3", eager = false, basePath = "/blog" }: { post: Card; heading?: "h2" | "h3"; eager?: boolean; basePath?: string }) {
   const Title = heading;
   return (
     <article className="bl-card">
@@ -28,7 +28,7 @@ export function PostCard({ post, heading = "h3", eager = false }: { post: Card; 
       <div className="bl-card__body">
         <p className="bl-card__cat">{post.category}</p>
         <Title className="bl-card__title">
-          <Link href={`/blog/${post.slug}`} prefetch={false}>
+          <Link href={`${basePath}/${post.slug}`} prefetch={false}>
             {post.title}
           </Link>
         </Title>
