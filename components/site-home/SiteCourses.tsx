@@ -10,8 +10,10 @@ export type SiteCourse = {
   bullets: ReactNode[];
   /** Image shown in the pointer-following preview while the item is hovered. */
   preview: string;
-  /** Our department page for the course (live links nowhere). */
+  /** Our Chennai department page for the course. */
   href: string;
+  /** Our Coimbatore department page for the course. */
+  coimbatoreHref: string;
 };
 
 function Chevron() {
@@ -117,10 +119,16 @@ export function SiteCourses({ courses }: { courses: SiteCourse[] }) {
                     </li>
                   ))}
                 </ul>
-                <Link className="hw-acc__btn" href={c.href}>
-                  <span className="hw-acc__btn-fill" aria-hidden="true" />
-                  <h4>View Department</h4>
-                </Link>
+                <div className="hw-acc__btns">
+                  <Link className="hw-acc__btn" href={c.href}>
+                    <span className="hw-acc__btn-fill" aria-hidden="true" />
+                    <h4>View Chennai Department</h4>
+                  </Link>
+                  <Link className="hw-acc__btn" href={c.coimbatoreHref}>
+                    <span className="hw-acc__btn-fill" aria-hidden="true" />
+                    <h4>View Coimbatore Department</h4>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

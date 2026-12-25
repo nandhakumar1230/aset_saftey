@@ -3,7 +3,7 @@ import type { Card, Faq, Stat } from "./shared";
 /** About / Overview (`/about`): the wireframe's "About -> overview" page, verbatim. */
 
 export const meta = {
-  title: "Aviation Training in Coimbatore | Aviation Career in Coimbatore",
+  title: "Aviation College in Coimbatore | Aviation Institute in Coimbatore | Aviation Courses in Coimbatore",
   description:
     "ASET College Coimbatore offers industry-focused programmes, practical training, 5,000+ alumni, university association, global partnerships and career support.",
 };

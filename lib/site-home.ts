@@ -78,6 +78,7 @@ export const COURSES: SiteCourse[] = [
     ],
     preview: img("home-course-aviation"),
     href: "/aviation",
+    coimbatoreHref: "/bsc-aviation-training-coimbatore",
   },
   {
     title: "2. LOGISTICS & SHIPPING",
@@ -96,6 +97,7 @@ export const COURSES: SiteCourse[] = [
     ],
     preview: img("lg-port-visit"),
     href: "/logistics",
+    coimbatoreHref: "/bba-shipping-logistics-coimbatore",
   },
   {
     title: "3.FIRE & INDUSTRIAL SAFETY",
@@ -115,6 +117,7 @@ export const COURSES: SiteCourse[] = [
     ],
     preview: img("home-course-fire"),
     href: "/fire-safety",
+    coimbatoreHref: "/bsc-fire-industrial-safety-management-coimbatore",
   },
   {
     title: "4. BUSINESS ANALYTICS",
@@ -134,6 +137,7 @@ export const COURSES: SiteCourse[] = [
     ],
     preview: img("home-course-analytics"),
     href: "/management",
+    coimbatoreHref: "/mba-business-analytics-coimbatore",
   },
   {
     title: "5. CA / CMA / CS / ACCA + B.COM",
@@ -151,6 +155,7 @@ export const COURSES: SiteCourse[] = [
     ],
     preview: img("mg-ca-class"),
     href: "/commerce",
+    coimbatoreHref: "/bcom-ca-cma-coimbatore",
   },
   {
     title: "6. HOTEL MANAGEMENT",
@@ -168,6 +173,7 @@ export const COURSES: SiteCourse[] = [
     ],
     preview: img("hm-scene-still"),
     href: "/hotel-management",
+    coimbatoreHref: "/bsc-catering-hotel-administration-coimbatore",
   },
 ];
 
