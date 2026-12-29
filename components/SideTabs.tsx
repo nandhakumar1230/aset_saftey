@@ -2,8 +2,8 @@ import Link from "next/link";
 
 const TABS = [
   { label: "Pilot Training", href: "/pilot-training-chennai" },
-  { label: "Aviator Hunt", href: "/aviation" },
-  { label: "Admissions Open 2027", href: "/admission/apply" },
+  { label: "Coimbatore Campus", href: "/coimbatore" },
+  { label: "Admissions Open 2027", href: "/#counselling" },
 ] as const;
 
 /**

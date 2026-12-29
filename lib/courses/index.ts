@@ -16,6 +16,12 @@ export const JOURNAL = "https://www.asetjms.in/";
 
 type MenuLink = { label: string; href: string; external?: boolean; items?: { label: string; href: string }[] };
 
+/** Campus pages in header menu order. */
+export const CAMPUS: MenuLink[] = [
+  { label: "Chennai", href: "/chennai" },
+  { label: "Coimbatore", href: "/coimbatore" },
+];
+
 /** The About us pages, in header menu order, then the student portal and the journal. */
 export const ABOUT: MenuLink[] = [
   {

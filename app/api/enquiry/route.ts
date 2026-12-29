@@ -1,6 +1,7 @@
 import { after } from "next/server";
 import { forwardLeadToCrm } from "@/lib/leads/crm";
 import { HONEYPOT } from "@/lib/leads/honeypot";
+import { verifyRecaptchaToken } from "@/lib/leads/recaptcha";
 import { saveLead } from "@/lib/leads/save";
 
 /**
@@ -30,6 +31,10 @@ export async function POST(request: Request) {
     at: new Date().toISOString(),
   };
   if (!lead.name || !/^\d{10}$/.test(lead.mobile)) return Response.json({ ok: false }, { status: 422 });
+  if (field(HONEYPOT) === "") {
+    const captcha = await verifyRecaptchaToken(body.recaptchaToken);
+    if (!captcha.ok) return Response.json({ ok: false, error: captcha.error }, { status: captcha.status });
+  }
 
   const saved = await saveLead(request, {
     form: "counselling",

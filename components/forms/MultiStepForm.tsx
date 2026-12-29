@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { HONEYPOT, allFields, checkField, type FormField as Field, type FormSchema, type FormValues } from "@/lib/site-pages/forms";
 import { site } from "@/lib/site";
 import { getUtmParams } from "@/lib/leads/utm";
 import { FormField, fileSize } from "./FormField";
+import { RecaptchaWidget, type RecaptchaStatus } from "./RecaptchaWidget";
 
 type Status = "idle" | "sending" | "sent" | "failed";
 
@@ -33,7 +34,16 @@ export function MultiStepForm({ schema, done, instanceId }: { schema: FormSchema
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [say, setSay] = useState("");
+  const [recaptchaToken, setRecaptchaToken] = useState("");
+  const [recaptchaReset, setRecaptchaReset] = useState(0);
+  const [recaptchaStatus, setRecaptchaStatus] = useState<RecaptchaStatus>("loading");
+  const [recaptchaError, setRecaptchaError] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+
+  const handleRecaptchaChange = useCallback((token: string) => {
+    setRecaptchaToken(token);
+    if (token) setRecaptchaError("");
+  }, []);
   const headRef = useRef<HTMLHeadingElement>(null);
   const doneRef = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
@@ -151,6 +161,12 @@ export function MultiStepForm({ schema, done, instanceId }: { schema: FormSchema
         return;
       }
     }
+    if (recaptchaStatus === "ready" && !recaptchaToken) {
+      setRecaptchaError("Please complete the reCAPTCHA check.");
+      setSay("Please complete the reCAPTCHA check.");
+      return;
+    }
+    setRecaptchaError("");
     setStatus("sending");
     setSay("Sending…");
     const body = new FormData();
@@ -163,17 +179,20 @@ export function MultiStepForm({ schema, done, instanceId }: { schema: FormSchema
       else body.append(f.name, v);
     }
     body.append("page", location.pathname);
+    if (recaptchaToken) body.append("recaptchaToken", recaptchaToken);
     for (const [k, v] of Object.entries(getUtmParams())) {
       if (v) body.append(k, v);
     }
     body.append(HONEYPOT, formRef.current?.querySelector<HTMLInputElement>(`[name="${HONEYPOT}"]`)?.value ?? "");
     try {
       const res = await fetch(`/api/forms/${name}`, { method: "POST", headers: { Accept: "application/json" }, body });
-      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; errors?: Record<string, string> };
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; message?: string; errors?: Record<string, string> };
       if (res.status === 422 && json.errors && Object.keys(json.errors).length) {
         // The server found a problem the browser didn't (e.g. a file that isn't really an image): show it.
         const bad = json.errors;
         setStatus("idle");
+        setRecaptchaToken("");
+        setRecaptchaReset((n) => n + 1);
         setErrors((prev) => ({ ...prev, ...bad }));
         const at = steps.findIndex((s) => s.groups.some((g) => g.fields.some((f) => bad[f.name])));
         const first = allFields(schema).find((f) => bad[f.name]);
@@ -182,10 +201,20 @@ export function MultiStepForm({ schema, done, instanceId }: { schema: FormSchema
         setTimeout(() => first && formRef.current?.querySelector<HTMLElement>(`#${idOf(first)}`)?.focus(), 50);
         return;
       }
+      if (res.status === 422 && (json.error || json.message)) {
+        setStatus("idle");
+        setRecaptchaToken("");
+        setRecaptchaReset((n) => n + 1);
+        setRecaptchaError(json.error || json.message || "Please complete the reCAPTCHA check.");
+        setSay(json.error || json.message || "Please complete the reCAPTCHA check.");
+        return;
+      }
       if (!res.ok || !json.ok) throw new Error(String(res.status));
       setStatus("sent");
       setSay("");
     } catch {
+      setRecaptchaToken("");
+      setRecaptchaReset((n) => n + 1);
       setStatus("failed");
     }
   };
@@ -383,6 +412,17 @@ export function MultiStepForm({ schema, done, instanceId }: { schema: FormSchema
         {status === "failed" && (
           <div className="fm-alert" role="alert">
             We couldn&apos;t send your form just now. Please try again, or call <a href={`tel:${site.phoneHref}`}>+91 91594 99973 / 74</a>.
+          </div>
+        )}
+
+        {(isReview || step === last) && (
+          <div className="fm-recaptcha">
+            <RecaptchaWidget resetKey={recaptchaReset} onChange={handleRecaptchaChange} onStatusChange={setRecaptchaStatus} />
+            {recaptchaError && (
+              <p className="fm-error" role="alert">
+                {recaptchaError}
+              </p>
+            )}
           </div>
         )}
 

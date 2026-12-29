@@ -63,7 +63,7 @@ export function LandingHero({ course }: { course: Pick<Course, "hero" | "program
             {hero.ledes[0]}
           </p>
           <div className="lp-hero__btns lp-in" style={{ "--d": 4 } as CSSProperties}>
-            <a className="lp-apply" href="#counselling">
+            <a className="lp-apply" href="/#counselling">
               <span>Apply Now</span>
               <span className="lp-apply__icon" aria-hidden="true">
                 <CourseIcon name={hero.icon} />

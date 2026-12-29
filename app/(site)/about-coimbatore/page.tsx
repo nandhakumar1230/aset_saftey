@@ -131,7 +131,7 @@ export default function AboutCoimbatorePage() {
             ))}
           </ul>
           <div className="ab-btns ab-btns--center" data-reveal="up">
-            <a className="ab-btn ab-btn--red" href="#counselling">
+            <a className="ab-btn ab-btn--red" href="/#counselling">
               Enquire Now
             </a>
             <BrochureButton brochureUrl="/brochures/aset-2026.pdf" className="ab-btn ab-btn--line">
@@ -246,7 +246,7 @@ export default function AboutCoimbatorePage() {
         title={o.cta.title}
         heading={o.cta.heading}
         text={o.cta.text}
-        primary={{ label: "Apply Now", href: o.COIMBATORE_WHATSAPP, external: true }}
+        primary={{ label: "Apply Now", href: "/#counselling" }}
         secondary={{ label: "Call +91 91594 99975", href: "tel:+919159499975" }}
       />
       <JsonLd data={[collegeJsonLd(), faqJsonLd(o.faqs)]} />

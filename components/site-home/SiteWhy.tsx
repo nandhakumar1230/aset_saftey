@@ -76,10 +76,16 @@ export function SiteWhy() {
                 </li>
               ))}
             </ol>
-            <a className="hy-card__btn" href="#programmes">
-              <span className="hy-card__btn-fill" aria-hidden="true" />
-              <h4>View departments</h4>
-            </a>
+            <div className="hy-card__btns">
+              <a className="hy-card__btn" href="#programmes">
+                <span className="hy-card__btn-fill" aria-hidden="true" />
+                <h4>View departments</h4>
+              </a>
+              <a className="hy-card__btn hy-card__btn--solid" href="#counselling">
+                <span className="hy-card__btn-fill" aria-hidden="true" />
+                <h4>Apply Now</h4>
+              </a>
+            </div>
             <img className="hy-card__quote" src={img("home-why-quote")} alt="" />
           </div>
         </div>

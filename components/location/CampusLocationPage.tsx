@@ -110,7 +110,7 @@ export function CampusLocationPage({ city }: { city: "chennai" | "coimbatore" })
         title={label}
         heading={`Enquire for ${label} Admissions`}
         text="Contact our admissions team for information about available courses, eligibility criteria, admission procedures, fees and required documents."
-        primary={{ label: "Apply Now", href: "/admission/apply" }}
+        primary={{ label: "Apply Now", href: "/#counselling" }}
         secondary={{ label: "WhatsApp Admissions", href: WHATSAPP }}
       />
 

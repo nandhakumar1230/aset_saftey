@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
-import { ABOUT, ADMISSION, DEPARTMENTS, PLACEMENT, STUDENT } from "@/lib/courses";
+import { ABOUT, ADMISSION, CAMPUS, DEPARTMENTS, PLACEMENT, STUDENT } from "@/lib/courses";
 import { DEPARTMENT_NAV } from "@/lib/courses/department-nav";
 import { site } from "@/lib/site";
 
@@ -18,6 +18,7 @@ const COURSE_PATHS = new Set(DEPARTMENTS.map((d) => d.href));
 const NAV = (onCourse: boolean): NavItem[] => [
   { label: "About", href: "/about", drop: ABOUT },
   { label: "Admission", href: "/admission", drop: ADMISSION },
+  { label: "Campus", href: "/chennai", drop: CAMPUS },
   { label: "Departments", href: onCourse ? "#programmes" : "/#programmes", drop: DEPARTMENTS },
   { label: "Student", href: "/student/events", drop: STUDENT },
   { label: "Placement", href: "/about/placement", drop: PLACEMENT },
@@ -216,6 +217,9 @@ export function Header() {
             ),
           )}
         </ul>
+        <Link className="nav-apply" href="/#counselling" prefetch={false} onClick={close}>
+          Apply Now
+        </Link>
         <Link className="nav-cta" href="/contact" prefetch={false} onClick={close}>
           Contact
         </Link>

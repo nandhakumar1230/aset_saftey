@@ -152,6 +152,11 @@ export function SiteHero() {
                 <span className="hw-btn__label">View Our Courses</span>
                 <ArrowIcon />
               </Link>
+              <a className="hw-btn hw-btn--apply" href="#counselling">
+                <span className="hw-btn__fill" aria-hidden="true" />
+                <span className="hw-btn__label">Apply Now</span>
+                <ArrowIcon />
+              </a>
               <BrochureButton brochureUrl="/brochures/aset-2026.pdf" />
             </div>
           </div>
@@ -334,9 +339,14 @@ export function SiteHero() {
               </a>
             ))}
           </div>
-          <Link className="hw-readmore" href="/about">
-            <h4>Read More</h4>
-          </Link>
+          <div className="hw-about__actions">
+            <Link className="hw-readmore" href="/about">
+              <h4>Read More</h4>
+            </Link>
+            <a className="hw-readmore hw-readmore--outline" href="#counselling">
+              <h4>Apply Now</h4>
+            </a>
+          </div>
         </div>
       </div>
       <SiteCursorDot />

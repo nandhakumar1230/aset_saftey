@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { RecaptchaWidget, type RecaptchaStatus } from "@/components/forms/RecaptchaWidget";
 import { site } from "@/lib/site";
 import { HONEYPOT } from "@/lib/leads/honeypot";
 import { getUtmParams } from "@/lib/leads/utm";
@@ -19,8 +20,17 @@ const ORDER: Field[] = ["name", "mobile", "course", "campus"];
 export function CounsellingForm({ courses, campuses, id = "counselling", defaultCourse }: { courses: readonly string[]; campuses: readonly string[]; id?: string; defaultCourse?: string }) {
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState<null | { wa: string }>(null);
+  const [recaptchaToken, setRecaptchaToken] = useState("");
+  const [recaptchaReset, setRecaptchaReset] = useState(0);
+  const [recaptchaStatus, setRecaptchaStatus] = useState<RecaptchaStatus>("loading");
+  const [recaptchaError, setRecaptchaError] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const thanksRef = useRef<HTMLHeadingElement>(null);
+
+  const handleRecaptchaChange = useCallback((token: string) => {
+    setRecaptchaToken(token);
+    if (token) setRecaptchaError("");
+  }, []);
 
   useEffect(() => {
     if (sent) thanksRef.current?.focus();
@@ -42,9 +52,16 @@ export function CounsellingForm({ courses, campuses, id = "counselling", default
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
+    if (recaptchaStatus === "ready" && !recaptchaToken) {
+      setRecaptchaError("Please complete the reCAPTCHA check.");
+      return;
+    }
+    setRecaptchaError("");
     const utm = getUtmParams();
-    const lead = { name: value("name"), mobile, course: value("course"), campus: value("campus"), page: location.pathname, ...utm, [HONEYPOT]: value(HONEYPOT) };
+    const lead = { name: value("name"), mobile, course: value("course"), campus: value("campus"), page: location.pathname, recaptchaToken, ...utm, [HONEYPOT]: value(HONEYPOT) };
     void fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead), keepalive: true }).catch(() => {});
+    setRecaptchaToken("");
+    setRecaptchaReset((n) => n + 1);
     const text = `Hello ASET admissions, I would like free counselling.\nName: ${lead.name}\nMobile: ${lead.mobile}\nCourse: ${lead.course}\nCampus: ${lead.campus}`;
     setSent({ wa: `${site.whatsapp}?text=${encodeURIComponent(text)}` });
   };
@@ -105,8 +122,14 @@ export function CounsellingForm({ courses, campuses, id = "counselling", default
               </select>
             </Field>
           </div>
+          <RecaptchaWidget resetKey={recaptchaReset} onChange={handleRecaptchaChange} onStatusChange={setRecaptchaStatus} />
+          {recaptchaError && (
+            <p className="lp-form__error" role="alert">
+              {recaptchaError}
+            </p>
+          )}
           <button className="lp-form__submit" type="submit">
-            Request a Call Back
+            Get More Info
           </button>
         </form>
       )}

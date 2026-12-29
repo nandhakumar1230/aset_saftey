@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { getUtmParams } from "@/lib/leads/utm";
 
 /** The public programme page, with its sidebar, counselling form, FAQ and reveal motion. */
 export function DepartmentSeoBody({ html }: { html: string }) {
@@ -105,15 +106,15 @@ export function DepartmentSeoBody({ html }: { html: string }) {
         });
       fetch("/api/recaptcha-config", { headers: { Accept: "application/json" } })
         .then((response) => {
-          if (!response.ok) throw new Error("reCAPTCHA is not configured.");
+          if (!response.ok) return null;
           return response.json();
         })
         .then((config) => {
-          if (!config || !config.siteKey) throw new Error("reCAPTCHA is not configured.");
+          if (!config || !config.siteKey) return null;
           return loadScript().then(() => config.siteKey as string);
         })
         .then((siteKey) => {
-          if (dead) return;
+          if (dead || !siteKey) return;
           const w = window as unknown as RecaptchaWindow;
           w.grecaptcha?.ready(() => {
             if (dead || !box.isConnected || !w.grecaptcha) return;
@@ -132,8 +133,8 @@ export function DepartmentSeoBody({ html }: { html: string }) {
             });
           });
         })
-        .catch((err: Error) => {
-          if (!dead) showError(err.message || "The reCAPTCHA configuration could not be loaded.");
+        .catch(() => {
+          // Silently skip reCAPTCHA if config/script is unavailable so the form stays usable.
         });
 
       const onSubmit = (event: Event) => {
@@ -150,6 +151,7 @@ export function DepartmentSeoBody({ html }: { html: string }) {
           pathname: location.pathname,
           recaptchaToken: token,
           aset_hp: String(data.get("aset_hp") || ""),
+          ...getUtmParams(),
         };
         if (!payload.name || !payload.mobile || !payload.campus) {
           showError("Please complete your name, mobile number and campus.");

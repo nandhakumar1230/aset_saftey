@@ -1,6 +1,7 @@
 import { after } from "next/server";
 import { checkUpload, type CheckedFile } from "@/lib/leads/files";
 import { forwardLeadToCrm } from "@/lib/leads/crm";
+import { verifyRecaptchaToken } from "@/lib/leads/recaptcha";
 import { saveLead } from "@/lib/leads/save";
 import { FORMS, HONEYPOT, allFields, checkForm, type FormName, type FormValues } from "@/lib/site-pages/forms";
 
@@ -41,6 +42,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ form: stri
   const uploads: Record<string, File> = {};
   let honeypot = false;
   let page: string | null = null;
+  let recaptchaToken = "";
   const utm: Record<string, string> = {};
   try {
     if (json) {
@@ -50,6 +52,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ form: stri
         values[f.name] = f.type === "checkboxes" ? (Array.isArray(v) ? v.map(String) : []) : typeof v === "string" ? v : "";
       }
       honeypot = typeof body[HONEYPOT] === "string" && body[HONEYPOT] !== "";
+      recaptchaToken = typeof body.recaptchaToken === "string" ? body.recaptchaToken : "";
       page = typeof body.page === "string" ? body.page : null;
       for (const k of ["utm_source", "utm_medium", "utm_campaign"]) {
         if (typeof body[k] === "string" && body[k].trim()) utm[k] = body[k].trim().slice(0, 200);
@@ -68,6 +71,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ form: stri
         }
       }
       honeypot = String(data.get(HONEYPOT) ?? "") !== "";
+      recaptchaToken = String(data.get("recaptchaToken") ?? "");
       const p = data.get("page");
       page = typeof p === "string" ? p : null;
       for (const k of ["utm_source", "utm_medium", "utm_campaign"]) {
@@ -92,6 +96,13 @@ export async function POST(request: Request, ctx: { params: Promise<{ form: stri
   if (Object.keys(errors).length) {
     if (native) return back(request, `${form}-error`);
     return Response.json({ ok: false, errors }, { status: 422 });
+  }
+  if (!honeypot) {
+    const captcha = await verifyRecaptchaToken(recaptchaToken);
+    if (!captcha.ok) {
+      if (native) return back(request, `${form}-error`);
+      return Response.json({ ok: false, error: captcha.error }, { status: captcha.status });
+    }
   }
 
   const pick = PICK[form as FormName];

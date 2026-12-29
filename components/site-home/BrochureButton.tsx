@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { RecaptchaWidget, type RecaptchaStatus } from "@/components/forms/RecaptchaWidget";
 import { HONEYPOT } from "@/lib/leads/honeypot";
 import { getUtmParams } from "@/lib/leads/utm";
 
@@ -23,8 +24,17 @@ export function BrochureButton({
   const [open, setOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
+  const [recaptchaToken, setRecaptchaToken] = useState("");
+  const [recaptchaReset, setRecaptchaReset] = useState(0);
+  const [recaptchaStatus, setRecaptchaStatus] = useState<RecaptchaStatus>("loading");
+  const [recaptchaError, setRecaptchaError] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
+
+  const handleRecaptchaChange = useCallback((token: string) => {
+    setRecaptchaToken(token);
+    if (token) setRecaptchaError("");
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -45,6 +55,9 @@ export function BrochureButton({
     setOpen(false);
     setSubmitting(false);
     setErrors({});
+    setRecaptchaToken("");
+    setRecaptchaError("");
+    setRecaptchaReset((n) => n + 1);
   };
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -67,6 +80,11 @@ export function BrochureButton({
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
+    if (recaptchaStatus === "ready" && !recaptchaToken) {
+      setRecaptchaError("Please complete the reCAPTCHA check.");
+      return;
+    }
+    setRecaptchaError("");
 
     const utm = getUtmParams();
     setSubmitting(true);
@@ -79,6 +97,7 @@ export function BrochureButton({
           contact: mobile,
           city,
           page: window.location.pathname,
+          recaptchaToken,
           ...utm,
           [HONEYPOT]: value(HONEYPOT),
         }),
@@ -185,6 +204,8 @@ export function BrochureButton({
                   />
                   {errors.city && <p className="hw-brochure-error">{errors.city}</p>}
                 </div>
+                <RecaptchaWidget resetKey={recaptchaReset} onChange={handleRecaptchaChange} onStatusChange={setRecaptchaStatus} />
+                {recaptchaError && <p className="hw-brochure-error" role="alert">{recaptchaError}</p>}
                 <button type="submit" className="hw-brochure-submit" disabled={submitting}>
                   {submitting ? "Opening Brochure..." : "View Brochure PDF"}
                 </button>

@@ -46,7 +46,17 @@ function loadRecaptcha(): Promise<void> {
   return scriptPromise;
 }
 
-export function RecaptchaWidget({ resetKey, onChange }: { resetKey: number; onChange: (token: string) => void }) {
+export type RecaptchaStatus = "loading" | "ready" | "unconfigured" | "error";
+
+export function RecaptchaWidget({
+  resetKey,
+  onChange,
+  onStatusChange,
+}: {
+  resetKey: number;
+  onChange: (token: string) => void;
+  onStatusChange?: (status: RecaptchaStatus) => void;
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [loadError, setLoadError] = useState("");
   const [siteKey, setSiteKey] = useState("");
@@ -54,6 +64,7 @@ export function RecaptchaWidget({ resetKey, onChange }: { resetKey: number; onCh
 
   useEffect(() => {
     const controller = new AbortController();
+    onStatusChange?.("loading");
 
     const loadSiteKey = async () => {
       try {
@@ -62,22 +73,27 @@ export function RecaptchaWidget({ resetKey, onChange }: { resetKey: number; onCh
           headers: { Accept: "application/json" },
           signal: controller.signal,
         });
-        if (!response.ok) throw new Error("reCAPTCHA is not configured. Please contact the site administrator.");
+        if (!response.ok) {
+          onStatusChange?.("unconfigured");
+          return;
+        }
 
         const config: unknown = await response.json();
         if (!config || typeof config !== "object" || !("siteKey" in config) || typeof config.siteKey !== "string" || !config.siteKey.trim()) {
-          throw new Error("reCAPTCHA is not configured. Please contact the site administrator.");
+          onStatusChange?.("unconfigured");
+          return;
         }
         setSiteKey(config.siteKey.trim());
       } catch (error) {
         if (controller.signal.aborted) return;
+        onStatusChange?.("error");
         setConfigError(error instanceof Error ? error.message : "The reCAPTCHA configuration could not be loaded.");
       }
     };
 
     void loadSiteKey();
     return () => controller.abort();
-  }, []);
+  }, [onStatusChange]);
 
   useEffect(() => {
     if (!siteKey) return;
@@ -90,7 +106,10 @@ export function RecaptchaWidget({ resetKey, onChange }: { resetKey: number; onCh
       .then(() => {
         const recaptcha = window.grecaptcha;
         if (!recaptcha) {
-          if (active) setLoadError("Google reCAPTCHA could not be initialized.");
+          if (active) {
+            onStatusChange?.("error");
+            setLoadError("Google reCAPTCHA could not be initialized.");
+          }
           return;
         }
         recaptcha.ready(() => {
@@ -101,10 +120,14 @@ export function RecaptchaWidget({ resetKey, onChange }: { resetKey: number; onCh
             "expired-callback": () => onChange(""),
             "error-callback": () => onChange(""),
           });
+          onStatusChange?.("ready");
         });
       })
       .catch((error: unknown) => {
-        if (active) setLoadError(error instanceof Error ? error.message : "Google reCAPTCHA could not be loaded.");
+        if (active) {
+          onStatusChange?.("error");
+          setLoadError(error instanceof Error ? error.message : "Google reCAPTCHA could not be loaded.");
+        }
       });
 
     return () => {
@@ -112,7 +135,9 @@ export function RecaptchaWidget({ resetKey, onChange }: { resetKey: number; onCh
       if (widgetId !== undefined) window.grecaptcha?.reset(widgetId);
       container?.replaceChildren();
     };
-  }, [onChange, resetKey, siteKey]);
+  }, [onChange, onStatusChange, resetKey, siteKey]);
+
+  if (!siteKey && !configError && !loadError) return null;
 
   return (
     <div className="lp-recaptcha">

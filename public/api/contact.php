@@ -320,9 +320,8 @@ function resolveDepartment(?string $course): ?string {
 $env = loadEnvFile();
 $cfg = loadAppConfig();
 
-// Static department pages submit through this PHP endpoint, so enforce the
-// same reCAPTCHA verification used by the full server runtime.
-if ($form === 'counselling') {
+// Enforce Google reCAPTCHA verification across all public forms when a secret key is configured.
+if (in_array($form, ['counselling', 'brochure', 'apply', 'registration', 'alumni', 'contact'], true)) {
     $recaptchaConfig = is_array($cfg['recaptcha'] ?? null) ? $cfg['recaptcha'] : [];
     $secretCandidates = [
         $recaptchaConfig['secret_key'] ?? null,

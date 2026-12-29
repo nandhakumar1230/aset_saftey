@@ -47,7 +47,7 @@ export function SiteAdmission() {
               />
             </strong>
           </p>
-          <p className="ha__branch" id="counselling" data-blur-block="">
+          <p className="ha__branch" data-blur-block="">
             <strong>
               <Words lines={["Chennai Branch"]} />
             </strong>
@@ -73,6 +73,9 @@ export function SiteAdmission() {
               />
             </strong>
           </p>
+          <a className="ha__apply" href="#counselling">
+            Apply Now <span aria-hidden="true">→</span>
+          </a>
         </div>
         <div className="ha__tickers">
           {COLUMNS.map((col, c) => (

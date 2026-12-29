@@ -3,6 +3,7 @@ import { Antonio, Geist, Poppins } from "next/font/google";
 import { PageMain } from "@/components/PageMain";
 import { JsonLd } from "@/components/about/JsonLd";
 import { SiteAdmission } from "@/components/site-home/SiteAdmission";
+import { SiteApply } from "@/components/site-home/SiteApply";
 import { SiteBlurWords } from "@/components/site-home/SiteBlurWords";
 import { SiteCampus } from "@/components/site-home/SiteCampus";
 import { SiteFaq } from "@/components/site-home/SiteFaq";
@@ -43,6 +44,7 @@ export default function HomePage() {
       <SiteSearch />
       <SiteWhy />
       <SiteAdmission />
+      <SiteApply />
       <SiteStoriesSection />
       <SiteVoices />
       <SiteVision />
