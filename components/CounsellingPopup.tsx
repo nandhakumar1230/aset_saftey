@@ -33,13 +33,12 @@ export function CounsellingPopup() {
   const defaultCourse = departmentForPath(pathname);
 
   useEffect(() => {
-    if (window.sessionStorage.getItem(SHOWN_KEY)) return;
+    if (pathname === "/live-class") return;
     const timer = window.setTimeout(() => {
-      window.sessionStorage.setItem(SHOWN_KEY, "true");
       setOpen(true);
     }, 3000);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const dialog = dialogRef.current;

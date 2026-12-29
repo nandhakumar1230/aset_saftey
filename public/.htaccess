@@ -4,6 +4,7 @@
 # ==============================================================================
 
 Options -MultiViews
+DirectorySlash Off
 RewriteEngine On
 RewriteBase /
 
@@ -63,6 +64,11 @@ RewriteRule ^(home2|home3|old-home)/?$ / [R=301,L]
 # ------------------------------------------------------------------------------
 # 4. Clean HTML URL Resolution
 # ------------------------------------------------------------------------------
+# Redirect trailing-slash URLs to non-trailing-slash when a matching .html file exists
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
 # If requesting /about, serve /about.html if it exists
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+?)/?$ $1.html [L]

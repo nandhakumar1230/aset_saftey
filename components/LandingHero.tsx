@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { CounsellingForm } from "./CounsellingForm";
 import { CourseIcon, TicketIcon } from "./CourseIcons";
 import { ScrollCue } from "./ScrollCue";
+import { BrochureButton } from "./site-home/BrochureButton";
 import type { Course } from "@/lib/courses/types";
 import { img } from "@/lib/assets";
 import { site } from "@/lib/site";
@@ -68,10 +69,17 @@ export function LandingHero({ course }: { course: Pick<Course, "hero" | "program
                 <CourseIcon name={hero.icon} />
               </span>
             </a>
-            <a className="lp-pass" href={hero.brochure ?? "#counselling"} {...(hero.brochure ? { download: "" } : {})}>
-              <TicketIcon className="lp-pass__icon" />
-              <span>Download Brochure</span>
-            </a>
+            {hero.brochure ? (
+              <BrochureButton brochureUrl={hero.brochure} className="lp-pass">
+                <TicketIcon className="lp-pass__icon" />
+                <span>Download Brochure</span>
+              </BrochureButton>
+            ) : (
+              <a className="lp-pass" href="#counselling">
+                <TicketIcon className="lp-pass__icon" />
+                <span>Download Brochure</span>
+              </a>
+            )}
             <a className="lp-wa" href={site.whatsapp} target="_blank" rel="noopener" aria-label="Chat with admissions on WhatsApp">
               <img src="/assets/img/whatsapp.webp" alt="" />
             </a>

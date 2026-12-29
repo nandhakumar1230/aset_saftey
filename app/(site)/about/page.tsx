@@ -15,6 +15,7 @@ import { PhotoStrip } from "@/components/about/PhotoStrip";
 import { PilotRoute } from "@/components/about/PilotRoute";
 import { Rich } from "@/components/about/Rich";
 import { StatRow } from "@/components/about/StatRow";
+import { BrochureButton } from "@/components/site-home/BrochureButton";
 import * as o from "@/lib/about/overview";
 import { CAMPUSES, WHATSAPP, collegeJsonLd, faqJsonLd } from "@/lib/about/shared";
 import { img } from "@/lib/assets";
@@ -133,9 +134,9 @@ export default function AboutPage() {
             <a className="ab-btn ab-btn--red" href="#counselling">
               Enquire Now
             </a>
-            <a className="ab-btn ab-btn--line" href="/brochures/aset-2026.pdf" download>
+            <BrochureButton brochureUrl="/brochures/aset-2026.pdf" className="ab-btn ab-btn--line">
               Download Brochure
-            </a>
+            </BrochureButton>
           </div>
         </div>
       </section>

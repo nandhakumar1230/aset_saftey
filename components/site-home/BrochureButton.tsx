@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { HONEYPOT } from "@/lib/leads/honeypot";
 import { getUtmParams } from "@/lib/leads/utm";
@@ -11,7 +11,15 @@ type Errors = Partial<Record<"name" | "contact" | "city", string>>;
  * "Get Brochure" button in the hero: opens a modal collecting the visitor's name,
  * contact number, and city, logs the enquiry, and opens the brochure PDF.
  */
-export function BrochureButton({ brochureUrl }: { brochureUrl: string }) {
+export function BrochureButton({
+  brochureUrl,
+  className,
+  children,
+}: {
+  brochureUrl: string;
+  className?: string;
+  children?: ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
@@ -90,9 +98,13 @@ export function BrochureButton({ brochureUrl }: { brochureUrl: string }) {
 
   return (
     <>
-      <button type="button" className="hw-btn hw-btn--outline" onClick={() => setOpen(true)}>
-        <span className="hw-btn__fill" aria-hidden="true" />
-        <span className="hw-btn__label">Get Brochure</span>
+      <button type="button" className={className ?? "hw-btn hw-btn--outline"} onClick={() => setOpen(true)}>
+        {children ?? (
+          <>
+            <span className="hw-btn__fill" aria-hidden="true" />
+            <span className="hw-btn__label">Get Brochure</span>
+          </>
+        )}
       </button>
 
       {open &&

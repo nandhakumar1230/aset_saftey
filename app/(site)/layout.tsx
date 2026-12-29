@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Analytics } from "@/components/Analytics";
 import { ChatWidget } from "@/components/ChatWidget";
+import { CounsellingPopup } from "@/components/CounsellingPopup";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { RibbonBackground } from "@/components/RibbonBackground";
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <SideTabs />
         <LiveClassBanner />
+        <CounsellingPopup />
         <SmoothScroll />
         <SiteEffects />
         <ChatWidget />
