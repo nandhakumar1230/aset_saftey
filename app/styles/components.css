@@ -656,6 +656,72 @@ body :is(.ct-hero, .ct-form-sec) { background: transparent; }
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
+.aset-counselling-dialog--poster {
+  width: fit-content;
+  max-width: min(460px, calc(100vw - 24px));
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+}
+.aset-counselling-dialog__poster-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 14px 18px;
+  gap: 14px;
+  max-height: calc(100vh - 24px);
+}
+.aset-counselling-dialog--poster .aset-counselling-dialog__close {
+  top: 22px;
+  right: 22px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: #fff;
+  color: var(--red, #d71920);
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.aset-counselling-dialog__poster-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: min(64vh, 560px);
+  max-height: calc(100vh - 104px);
+  object-fit: contain;
+  border-radius: 10px;
+  background: #fff;
+}
+.aset-counselling-dialog__poster-actions {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background: #fff;
+}
+.aset-counselling-dialog__apply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 168px;
+  height: 42px;
+  padding: 0 34px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--red, #d71920);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -6px rgba(215, 25, 32, 0.55);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.aset-counselling-dialog__apply:hover {
+  background: #b5141a;
+  transform: translateY(-1px);
+}
 .aset-counselling-dialog__panel {
   position: relative;
   padding: 28px 26px 26px;

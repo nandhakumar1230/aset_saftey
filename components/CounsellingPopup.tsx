@@ -1,36 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
-import { CounsellingForm } from "@/components/CounsellingForm";
-import { site } from "@/lib/site";
-
-const DEPARTMENTS = [
-  "Aviation",
-  "Logistics & Shipping",
-  "Fire & Industrial Safety",
-  "Management Studies",
-  "Commerce",
-  "Hotel Management",
-] as const;
-const SHOWN_KEY = "aset-counselling-popup-shown";
-
-function departmentForPath(pathname: string) {
-  if (pathname.startsWith("/aviation")) return "Aviation";
-  if (pathname.startsWith("/logistics")) return "Logistics & Shipping";
-  if (pathname.startsWith("/fire-safety")) return "Fire & Industrial Safety";
-  if (pathname.startsWith("/management")) return "Management Studies";
-  if (pathname.startsWith("/commerce")) return "Commerce";
-  if (pathname.startsWith("/hotel-management")) return "Hotel Management";
-  return undefined;
-}
+import { usePathname, useRouter } from "next/navigation";
 
 export function CounsellingPopup() {
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const defaultCourse = departmentForPath(pathname);
 
   useEffect(() => {
     if (pathname === "/live-class") return;
@@ -51,23 +29,46 @@ export function CounsellingPopup() {
     }
   }, [open]);
 
+  const handleApplyNow = () => {
+    dialogRef.current?.close();
+    if (pathname === "/") {
+      document.getElementById("counselling")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    router.push("/#counselling");
+  };
+
   return (
     <dialog
       ref={dialogRef}
-      className="aset-counselling-dialog"
-      aria-label="Request free counselling"
+      className="aset-counselling-dialog aset-counselling-dialog--poster"
+      aria-label="Admissions Open 2027-2028"
       onClose={() => setOpen(false)}
       onClick={(event) => {
         if (event.target === event.currentTarget) dialogRef.current?.close();
       }}
     >
       {open && (
-        <section className="aset-counselling-dialog__panel css-home">
-          <button ref={closeRef} type="button" className="aset-counselling-dialog__close" onClick={() => dialogRef.current?.close()} aria-label="Close counselling form">
+        <section className="aset-counselling-dialog__poster-panel">
+          <button
+            ref={closeRef}
+            type="button"
+            className="aset-counselling-dialog__close"
+            onClick={() => dialogRef.current?.close()}
+            aria-label="Close admissions popup"
+          >
             <span aria-hidden="true">&times;</span>
           </button>
-          <p className="aset-counselling-dialog__eyebrow">ASET College Admissions</p>
-          <CounsellingForm id="counselling-popup" courses={DEPARTMENTS} campuses={site.campuses} defaultCourse={defaultCourse} />
+          <img
+            src="/assets/img/admissions-popup-2027.jpg"
+            alt="ASET College Admissions Open 2027-2028 — Courses Offered in Aviation, Fire & Industrial Safety, Airline & Airport Management, Shipping & Logistics, Commerce and Hotel Management"
+            className="aset-counselling-dialog__poster-img"
+          />
+          <div className="aset-counselling-dialog__poster-actions">
+            <button type="button" className="aset-counselling-dialog__apply" onClick={handleApplyNow}>
+              Apply Now
+            </button>
+          </div>
         </section>
       )}
     </dialog>
